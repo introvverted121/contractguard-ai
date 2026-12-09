@@ -101,5 +101,8 @@ class FakeGateway:
             out = [f"第{i + 1}页文本" for i in range(len(images))]
         return "\n\n".join(out), Usage(prompt_tokens=200, completion_tokens=80)
 
+    async def ping_chat(self) -> None:
+        return None
+
     async def aclose(self) -> None:
         self.closed = True

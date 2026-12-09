@@ -1,9 +1,11 @@
+import asyncio
 import logging
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.api.routes_audit import router as audit_router
 from app.api.routes_misc import router as misc_router
 from app.core.kb import load_kb
 from app.security.log_filter import SecretRedactingFilter
@@ -25,6 +27,7 @@ def create_app() -> FastAPI:
 
     app = FastAPI(title="ContractGuard AI", version="0.1.0")
     app.state.settings = settings
+    app.state.audit_semaphore = asyncio.Semaphore(settings.max_concurrent_audits)
     kb_dir = settings.kb_dir
     if (kb_dir / "build" / "chunks.json").exists() or (
         (kb_dir / "sources").exists() and (kb_dir / "traps.yaml").exists()
@@ -52,4 +55,5 @@ def create_app() -> FastAPI:
         )
 
     app.include_router(misc_router)
+    app.include_router(audit_router)
     return app

@@ -2,7 +2,7 @@
   {
     "event": "meta",
     "data": {
-      "request_id": "128a990c1691",
+      "request_id": "14c882dd0427",
       "contract_type": "rental",
       "retrieval_mode": "bm25_enhanced_fallback",
       "chat_model": "fake-chat"
@@ -491,7 +491,7 @@
         "prompt_tokens": 300,
         "completion_tokens": 150
       },
-      "latency_ms": 17
+      "latency_ms": 16
     }
   },
   {

@@ -2,15 +2,32 @@ import base64
 import json
 import re
 from collections.abc import AsyncIterator
+from dataclasses import dataclass
 from typing import Any, Protocol, TypeVar
 
 from openai import AsyncOpenAI
 from pydantic import BaseModel, ValidationError
 
-from app.api.deps import EndpointConfig, LLMConfig
 from app.models import Usage
 
 T = TypeVar("T", bound=BaseModel)
+
+
+@dataclass(frozen=True)
+class EndpointConfig:
+    base_url: str
+    api_key: str
+    model: str
+
+    def __repr__(self) -> str:
+        return f"EndpointConfig(base_url={self.base_url!r}, api_key='***', model={self.model!r})"
+
+
+@dataclass
+class LLMConfig:
+    chat: EndpointConfig
+    vision: EndpointConfig | None = None
+    embed: EndpointConfig | None = None
 
 _FENCE_RE = re.compile(r"^```(?:json)?\s*\n?(.*?)\n?```\s*$", re.DOTALL | re.IGNORECASE)
 
@@ -54,6 +71,8 @@ class LLMGateway(Protocol):
         images: list[tuple[bytes, str]],
         prompt: str,
     ) -> tuple[str, Usage]: ...
+
+    async def ping_chat(self) -> None: ...
 
     async def aclose(self) -> None: ...
 
@@ -249,6 +268,13 @@ class OpenAICompatGateway:
             text = (resp.choices[0].message.content or "").strip() if resp.choices else ""
             pages.append(text)
         return "\n\n".join(pages), total_usage
+
+    async def ping_chat(self) -> None:
+        await self._chat_client.chat.completions.create(
+            model=self._config.chat.model,
+            messages=[{"role": "user", "content": "hi"}],
+            max_tokens=1,
+        )
 
     async def aclose(self) -> None:
         for client in (self._chat_client, self._vision_client, self._embed_client):

@@ -118,7 +118,22 @@ _待 Task 19 完成后补充。_
 
 ## 冒烟记录
 
-_待后续接口与知识库冒烟后记录真实 Token 消耗、延迟与问题观察。_
+### 1. 静态法条向量构建（2026-12-09）
+- **平台与模型**：硅基流动 `BAAI/bge-m3`（1024 维）
+- **产物**：`knowledge/build/embeddings_siliconflow_bge-m3.npz`，体积 `220.92 KB`，矩阵 shape `(87, 1024)`，已完成 L2 范数校验。
+
+### 2. Task 10：BYOK 连通性测试与 SSE 审查全链路真实冒烟（2026-12-09）
+- **测试输入**：`backend/tests/fixtures/rental_smoke.json`（租房合同 `contract_type="rental"`）
+- **平台与模型**：硅基流动 `Qwen/Qwen2.5-72B-Instruct`（Chat）+ `BAAI/bge-m3`（Embed）
+- **接口返回**：
+  - `GET /api/v1/health`：`200 {"status": "ok", "kb_chunks": 87}`
+  - `POST /api/v1/byok/test`：`200 {"chat_ok": true, "embed_ok": true, "vision_configured": false, "retrieval_mode": "hybrid", "error": null}`
+  - `POST /api/v1/audit`：`200`，响应头 `X-Accel-Buffering: no`，实际检索模式 `hybrid`
+- **状态机与校验观测**：
+  - Triage（`12.44s`）检出 7 条疑似条款（`c004/c006/c007/c008/c009/c010/c012`）与 3 条确定性规则（`deposit_forfeit_unconditional`、`rental_penalty_high`、`injury_exemption_void`）
+  - 7 条深审全部 `verified=True`，其中 `c009` 实际触发 1 次定向自修正重试（`retried=True`）并校验通过，最终法条编造率为 `0%`
+  - 缺失条款检出 `rental_deposit_refund_deadline`；整体风险 `high`（`high=5, medium=2, low=0, safe=8`）
+- **性能与成本**：`prompt_tokens=7,755`、`completion_tokens=3,477`，合计 **`11,232` Tokens**（落在 8k~18k 预期区间），端到端耗时 **`39,825 ms`**（约 39.8s）。
 
 ---
 

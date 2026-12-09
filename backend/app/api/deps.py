@@ -1,26 +1,10 @@
-from dataclasses import dataclass
+from typing import Annotated
 
-from fastapi import HTTPException, Request
+from fastapi import Depends, HTTPException, Request
 
+from app.core.llm import EndpointConfig, LLMConfig, LLMGateway, OpenAICompatGateway
 from app.security.ssrf import UnsafeURLError, validate_base_url
 from app.settings import get_settings
-
-
-@dataclass(frozen=True)
-class EndpointConfig:
-    base_url: str
-    api_key: str
-    model: str
-
-    def __repr__(self) -> str:
-        return f"EndpointConfig(base_url={self.base_url!r}, api_key='***', model={self.model!r})"
-
-
-@dataclass
-class LLMConfig:
-    chat: EndpointConfig
-    vision: EndpointConfig | None = None
-    embed: EndpointConfig | None = None
 
 
 def _clean_header(request: Request, name: str) -> str:
@@ -71,3 +55,8 @@ async def get_llm_config(request: Request) -> LLMConfig:
         embed_ep = EndpointConfig(base_url=e_url, api_key=e_key, model=embed_model)
 
     return LLMConfig(chat=chat_ep, vision=vision_ep, embed=embed_ep)
+
+
+async def get_gateway(cfg: Annotated[LLMConfig, Depends(get_llm_config)]) -> LLMGateway:
+    """FastAPI 依赖注入点，测试可通过 dependency_overrides 替换为 FakeGateway。"""
+    return OpenAICompatGateway(cfg)
