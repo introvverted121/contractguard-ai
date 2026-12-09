@@ -1,0 +1,1348 @@
+[
+  {
+    "chunk_id": "civil_code-151",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第一百五十一条",
+    "article_num": 151,
+    "domain": [
+      "general"
+    ],
+    "risk_tags": [
+      "format_clause"
+    ],
+    "content": "一方利用对方处于危困状态、缺乏判断能力等情形，致使民事法律行为成立时显失公平的，受损害方有权请求人民法院或者仲裁机构予以撤销。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-496",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第四百九十六条",
+    "article_num": 496,
+    "domain": [
+      "general"
+    ],
+    "risk_tags": [
+      "format_clause"
+    ],
+    "content": "格式条款是当事人为了重复使用而预先拟定，并在订立合同时未与对方协商的条款。\n采用格式条款订立合同的，提供格式条款的一方应当遵循公平原则确定当事人之间的权利和义务，并采取合理的方式提示对方注意免除或者减轻其责任等与对方有重大利害关系的条款，按照对方的要求，对该条款予以说明。提供格式条款的一方未履行提示或者说明义务，致使对方没有注意或者理解与其有重大利害关系的条款的，对方可以主张该条款不成为合同的内容。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-497",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第四百九十七条",
+    "article_num": 497,
+    "domain": [
+      "general"
+    ],
+    "risk_tags": [
+      "format_clause"
+    ],
+    "content": "有下列情形之一的，该格式条款无效：\n（一）具有本法第一编第六章第三节和本法第五百零六条规定的无效情形；\n（二）提供格式条款一方不合理地免除或者减轻其责任、加重对方责任、限制对方主要权利；\n（三）提供格式条款一方排除对方主要权利。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-498",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第四百九十八条",
+    "article_num": 498,
+    "domain": [
+      "general"
+    ],
+    "risk_tags": [
+      "format_clause"
+    ],
+    "content": "对格式条款的理解发生争议的，应当按照通常理解予以解释。对格式条款有两种以上解释的，应当作出不利于提供格式条款一方的解释。格式条款和非格式条款不一致的，应当采用非格式条款。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-506",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第五百零六条",
+    "article_num": 506,
+    "domain": [
+      "general"
+    ],
+    "risk_tags": [
+      "penalty",
+      "injury_exemption"
+    ],
+    "content": "合同中的下列免责条款无效：\n（一）造成对方人身损害的；\n（二）因故意或者重大过失造成对方财产损失的。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-577",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第五百七十七条",
+    "article_num": 577,
+    "domain": [
+      "general"
+    ],
+    "risk_tags": [
+      "penalty"
+    ],
+    "content": "当事人一方不履行合同义务或者履行合同义务不符合约定的，应当承担继续履行、采取补救措施或者赔偿损失等违约责任。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-584",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第五百八十四条",
+    "article_num": 584,
+    "domain": [
+      "general"
+    ],
+    "risk_tags": [
+      "penalty"
+    ],
+    "content": "当事人一方不履行合同义务或者履行合同义务不符合约定，造成对方损失的，损失赔偿额应当相当于因违约所造成的损失，包括合同履行后可以获得的利益；但是，不得超过违约一方订立合同时预见到或者应当预见到的因违约可能造成的损失。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-585",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第五百八十五条",
+    "article_num": 585,
+    "domain": [
+      "general"
+    ],
+    "risk_tags": [
+      "penalty"
+    ],
+    "content": "当事人可以约定一方违约时应当根据违约情况向对方支付一定数额的违约金，也可以约定因违约产生的损失赔偿额的计算方法。\n约定的违约金低于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以增加；约定的违约金过分高于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以适当减少。\n当事人就迟延履行约定违约金的，违约方支付违约金后，还应当履行债务。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-703",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百零三条",
+    "article_num": 703,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "租赁合同是出租人将租赁物交付承租人使用、收益，承租人支付租金的合同。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-704",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百零四条",
+    "article_num": 704,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "repair"
+    ],
+    "content": "租赁合同的内容一般包括租赁物的名称、数量、用途、租赁期限、租金及其支付期限和方式、租赁物维修等条款。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-705",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百零五条",
+    "article_num": 705,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "租赁期限不得超过二十年。超过二十年的，超过部分无效。\n租赁期限届满，当事人可以续订租赁合同；但是，约定的租赁期限自续订之日起不得超过二十年。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-706",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百零六条",
+    "article_num": 706,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "当事人未依照法律、行政法规规定办理租赁合同登记备案手续的，不影响合同的效力。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-707",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百零七条",
+    "article_num": 707,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "租赁期限六个月以上的，应当采用书面形式。当事人未采用书面形式，无法确定租赁期限的，视为不定期租赁。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-708",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百零八条",
+    "article_num": 708,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "出租人应当按照约定将租赁物交付承租人，并在租赁期限内保持租赁物符合约定的用途。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-709",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百零九条",
+    "article_num": 709,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "承租人应当按照约定的方法使用租赁物。对租赁物的使用方法没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，应当根据租赁物的性质使用。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-710",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百一十条",
+    "article_num": 710,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "penalty"
+    ],
+    "content": "承租人按照约定的方法或者根据租赁物的性质使用租赁物，致使租赁物受到损耗的，不承担赔偿责任。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-711",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百一十一条",
+    "article_num": 711,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "penalty",
+      "termination"
+    ],
+    "content": "承租人未按照约定的方法或者未根据租赁物的性质使用租赁物，致使租赁物受到损失的，出租人可以解除合同并请求赔偿损失。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-712",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百一十二条",
+    "article_num": 712,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "repair"
+    ],
+    "content": "出租人应当履行租赁物的维修义务，但是当事人另有约定的除外。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-713",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百一十三条",
+    "article_num": 713,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "repair"
+    ],
+    "content": "承租人在租赁物需要维修时可以请求出租人在合理期限内维修。出租人未履行维修义务的，承租人可以自行维修，维修费用由出租人负担。因维修租赁物影响承租人使用的，应当相应减少租金或者延长租期。\n因承租人的过错致使租赁物需要维修的，出租人不承担前款规定的维修义务。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-714",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百一十四条",
+    "article_num": 714,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "penalty"
+    ],
+    "content": "承租人应当妥善保管租赁物，因保管不善造成租赁物毁损、灭失的，应当承担赔偿责任。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-715",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百一十五条",
+    "article_num": 715,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "penalty"
+    ],
+    "content": "承租人经出租人同意，可以对租赁物进行改善或者增设他物。\n承租人未经出租人同意，对租赁物进行改善或者增设他物的，出租人可以请求承租人恢复原状或者赔偿损失。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-716",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百一十六条",
+    "article_num": 716,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "penalty",
+      "sublease",
+      "termination"
+    ],
+    "content": "承租人经出租人同意，可以将租赁物转租给第三人。承租人转租的，承租人与出租人之间的租赁合同继续有效；第三人造成租赁物损失的，承租人应当赔偿损失。\n承租人未经出租人同意转租的，出租人可以解除合同。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-717",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百一十七条",
+    "article_num": 717,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "sublease"
+    ],
+    "content": "承租人经出租人同意将租赁物转租给第三人，转租期限超过承租人剩余租赁期限的，超过部分的约定对出租人不具有法律约束力，但是出租人与承租人另有约定的除外。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-718",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百一十八条",
+    "article_num": 718,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "sublease"
+    ],
+    "content": "出租人知道或者应当知道承租人转租，但是在六个月内未提出异议的，视为出租人同意转租。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-719",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百一十九条",
+    "article_num": 719,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "penalty",
+      "sublease"
+    ],
+    "content": "承租人拖欠租金的，次承租人可以代承租人支付其欠付的租金和违约金，但是转租合同对出租人不具有法律约束力的除外。\n次承租人代为支付的租金和违约金，可以充抵次承租人应当向承租人支付的租金；超出其应付的租金数额的，可以向承租人追偿。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-720",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百二十条",
+    "article_num": 720,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "在租赁期限内因占有、使用租赁物获得的收益，归承租人所有，但是当事人另有约定的除外。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-721",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百二十一条",
+    "article_num": 721,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "承租人应当按照约定的期限支付租金。对支付租金的期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定，租赁期限不满一年的，应当在租赁期限届满时支付；租赁期限一年以上的，应当在每届满一年时支付，剩余期限不满一年的，应当在租赁期限届满时支付。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-722",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百二十二条",
+    "article_num": 722,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "termination"
+    ],
+    "content": "承租人无正当理由未支付或者迟延支付租金的，出租人可以请求承租人在合理期限内支付；承租人逾期不支付的，出租人可以解除合同。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-723",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百二十三条",
+    "article_num": 723,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "因第三人主张权利，致使承租人不能对租赁物使用、收益的，承租人可以请求减少租金或者不支付租金。\n第三人主张权利的，承租人应当及时通知出租人。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-724",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百二十四条",
+    "article_num": 724,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "deposit",
+      "termination"
+    ],
+    "content": "有下列情形之一，非因承租人原因致使租赁物无法使用的，承租人可以解除合同：\n（一）租赁物被司法机关或者行政机关依法查封、扣押；\n（二）租赁物权属有争议；\n（三）租赁物具有违反法律、行政法规关于使用条件的强制性规定情形。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-725",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百二十五条",
+    "article_num": 725,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "租赁物在承租人按照租赁合同占有期限内发生所有权变动的，不影响租赁合同的效力。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-726",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百二十六条",
+    "article_num": 726,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "出租人出卖租赁房屋的，应当在出卖之前的合理期限内通知承租人，承租人享有以同等条件优先购买的权利；但是，房屋按份共有人行使优先购买权或者出租人将房屋出卖给近亲属的除外。\n出租人履行通知义务后，承租人在十五日内未明确表示购买的，视为承租人放弃优先购买权。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-727",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百二十七条",
+    "article_num": 727,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "出租人委托拍卖人拍卖租赁房屋的，应当在拍卖五日前通知承租人。承租人未参加拍卖的，视为放弃优先购买权。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-728",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百二十八条",
+    "article_num": 728,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "penalty"
+    ],
+    "content": "出租人未通知承租人或者有其他妨害承租人行使优先购买权情形的，承租人可以请求出租人承担赔偿责任。但是，出租人与第三人订立的房屋买卖合同的效力不受影响。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-729",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百二十九条",
+    "article_num": 729,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "termination"
+    ],
+    "content": "因不可归责于承租人的事由，致使租赁物部分或者全部毁损、灭失的，承租人可以请求减少租金或者不支付租金；因租赁物部分或者全部毁损、灭失，致使不能实现合同目的的，承租人可以解除合同。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-730",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百三十条",
+    "article_num": 730,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "termination"
+    ],
+    "content": "当事人对租赁期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，视为不定期租赁；当事人可以随时解除合同，但是应当在合理期限之前通知对方。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-731",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百三十一条",
+    "article_num": 731,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "injury_exemption",
+      "termination"
+    ],
+    "content": "租赁物危及承租人的安全或者健康的，即使承租人订立合同时明知该租赁物质量不合格，承租人仍然可以随时解除合同。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-732",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百三十二条",
+    "article_num": 732,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "承租人在房屋租赁期限内死亡的，与其生前共同居住的人或者共同经营人可以按照原租赁合同租赁该房屋。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-733",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百三十三条",
+    "article_num": 733,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "租赁期限届满，承租人应当返还租赁物。返还的租赁物应当符合按照约定或者根据租赁物的性质使用后的状态。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code-734",
+    "law_name": "中华人民共和国民法典",
+    "law_key": "civil_code",
+    "article_no": "第七百三十四条",
+    "article_num": 734,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "租赁期限届满，承租人继续使用租赁物，出租人没有提出异议的，原租赁合同继续有效，但是租赁期限为不定期。\n租赁期限届满，房屋承租人享有以同等条件优先承租的权利。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/2025mfdxcy_mfdql/202505/t20250507_518708.html"
+  },
+  {
+    "chunk_id": "civil_code_contract_interp-65",
+    "law_name": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+    "law_key": "civil_code_contract_interp",
+    "article_no": "第六十五条",
+    "article_num": 65,
+    "domain": [
+      "general"
+    ],
+    "risk_tags": [
+      "penalty"
+    ],
+    "content": "当事人主张约定的违约金过分高于违约造成的损失，请求予以适当减少的，人民法院应当以民法典第五百八十四条规定的损失为基础，兼顾合同主体、交易类型、合同的履行情况、当事人的过错程度、履约背景等因素，遵循公平原则和诚信原则进行衡量，并作出裁判。\n约定的违约金超过造成损失的百分之三十的，人民法院一般可以认定为过分高于造成的损失。\n恶意违约的当事人一方请求减少违约金的，人民法院一般不予支持。",
+    "source_url": "https://www.court.gov.cn/fabu/xiangqing/419382.html"
+  },
+  {
+    "chunk_id": "commodity_housing_rental_measures-6",
+    "law_name": "商品房屋租赁管理办法",
+    "law_key": "commodity_housing_rental_measures",
+    "article_no": "第六条",
+    "article_num": 6,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "injury_exemption"
+    ],
+    "content": "有下列情形之一的房屋不得出租：\n（一）属于违法建筑的；\n（二）不符合安全、防灾等工程建设强制性标准的；\n（三）违反规定改变房屋使用性质的；\n（四）法律、法规规定禁止出租的其他情形。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/201102/t20110225_144920.html"
+  },
+  {
+    "chunk_id": "commodity_housing_rental_measures-8",
+    "law_name": "商品房屋租赁管理办法",
+    "law_key": "commodity_housing_rental_measures",
+    "article_no": "第八条",
+    "article_num": 8,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "出租住房的，应当以原设计的房间为最小出租单位，人均租住建筑面积不得低于当地人民政府规定的最低标准。\n厨房、卫生间、阳台和地下储藏室不得出租供人员居住。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/201102/t20110225_144920.html"
+  },
+  {
+    "chunk_id": "commodity_housing_rental_measures-9",
+    "law_name": "商品房屋租赁管理办法",
+    "law_key": "commodity_housing_rental_measures",
+    "article_no": "第九条",
+    "article_num": 9,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "penalty",
+      "injury_exemption",
+      "repair"
+    ],
+    "content": "出租人应当按照合同约定履行房屋的维修义务并确保房屋和室内设施安全。未及时修复损坏的房屋，影响承租人正常使用的，应当按照约定承担赔偿责任或者减少租金。\n房屋租赁合同期内，出租人不得单方面随意提高租金水平。",
+    "source_url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/201102/t20110225_144920.html"
+  },
+  {
+    "chunk_id": "housing_rental_regulation-10",
+    "law_name": "住房租赁条例",
+    "law_key": "housing_rental_regulation",
+    "article_no": "第十条",
+    "article_num": 10,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "deposit"
+    ],
+    "content": "出租人收取押金的，应当在住房租赁合同中约定押金的数额、返还时间以及扣减押金的情形等事项。除住房租赁合同约定的情形以外，出租人无正当理由不得扣减押金。",
+    "source_url": "https://www.mee.gov.cn/zcwj/gwywj/202507/t20250722_1123995.shtml"
+  },
+  {
+    "chunk_id": "housing_rental_regulation-12",
+    "law_name": "住房租赁条例",
+    "law_key": "housing_rental_regulation",
+    "article_no": "第十二条",
+    "article_num": 12,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "termination"
+    ],
+    "content": "出租人依法解除住房租赁合同的，应当通知承租人，并为承租人腾退租赁住房留出合理时间。\n出租人不得采取暴力、威胁或者其他非法方式迫使承租人解除住房租赁合同或者腾退租赁住房。",
+    "source_url": "https://www.mee.gov.cn/zcwj/gwywj/202507/t20250722_1123995.shtml"
+  },
+  {
+    "chunk_id": "housing_rental_regulation-16",
+    "law_name": "住房租赁条例",
+    "law_key": "housing_rental_regulation",
+    "article_no": "第十六条",
+    "article_num": 16,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "住房租赁企业发布的住房地址、面积、租金等房源信息应当真实、准确、完整，在其经营场所、互联网等不同渠道发布的房源信息应当一致，发布的房源图片应当与实物房源一致，不得发布虚假或者误导性房源信息，不得隐瞒或者拒绝提供拟出租住房的有关重要信息。",
+    "source_url": "https://www.mee.gov.cn/zcwj/gwywj/202507/t20250722_1123995.shtml"
+  },
+  {
+    "chunk_id": "housing_rental_regulation-17",
+    "law_name": "住房租赁条例",
+    "law_key": "housing_rental_regulation",
+    "article_no": "第十七条",
+    "article_num": 17,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "住房租赁企业应当建立住房租赁档案，如实记载相关信息，并健全住房租赁信息查验等内部管理制度。\n住房租赁企业不得非法收集、使用、加工、传输他人个人信息，不得非法买卖、提供或者公开他人个人信息。",
+    "source_url": "https://www.mee.gov.cn/zcwj/gwywj/202507/t20250722_1123995.shtml"
+  },
+  {
+    "chunk_id": "housing_rental_regulation-25",
+    "law_name": "住房租赁条例",
+    "law_key": "housing_rental_regulation",
+    "article_no": "第二十五条",
+    "article_num": 25,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "deposit"
+    ],
+    "content": "住房租赁经纪机构不得有下列行为：\n（一）为出租不符合建筑、消防、燃气、室内装饰装修等方面的法律、法规、规章或者强制性标准的住房提供经纪服务；\n（二）为单独出租厨房、卫生间、阳台、过道、地下储藏室、车库等非居住空间用于居住提供经纪服务；\n（三）为单间租住人数上限或者人均最低租住面积不符合规定标准的住房出租提供经纪服务；\n（四）代收、代付住房租金、押金；\n（五）未经当事人同意，以当事人名义签订住房租赁合同；\n（六）法律、法规、规章禁止从事的其他行为。",
+    "source_url": "https://www.mee.gov.cn/zcwj/gwywj/202507/t20250722_1123995.shtml"
+  },
+  {
+    "chunk_id": "housing_rental_regulation-26",
+    "law_name": "住房租赁条例",
+    "law_key": "housing_rental_regulation",
+    "article_no": "第二十六条",
+    "article_num": 26,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "住房租赁经纪机构应当对收费服务项目明码标价，不得在标价之外加价或者收取未予标明的费用。",
+    "source_url": "https://www.mee.gov.cn/zcwj/gwywj/202507/t20250722_1123995.shtml"
+  },
+  {
+    "chunk_id": "housing_rental_regulation-35",
+    "law_name": "住房租赁条例",
+    "law_key": "housing_rental_regulation",
+    "article_no": "第三十五条",
+    "article_num": 35,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "deposit",
+      "repair"
+    ],
+    "content": "在住房租赁活动中，因押金返还、住房维修、住房腾退等产生纠纷的，由出租人和承租人协商解决；协商不成的，可以依法申请调解、仲裁或者提起诉讼。",
+    "source_url": "https://www.mee.gov.cn/zcwj/gwywj/202507/t20250722_1123995.shtml"
+  },
+  {
+    "chunk_id": "housing_rental_regulation-7",
+    "law_name": "住房租赁条例",
+    "law_key": "housing_rental_regulation",
+    "article_no": "第七条",
+    "article_num": 7,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "injury_exemption"
+    ],
+    "content": "用于出租的住房应当符合建筑、消防、燃气、室内装饰装修等方面的法律、法规、规章和强制性标准，不得危及人身安全和健康。\n厨房、卫生间、阳台、过道、地下储藏室、车库等非居住空间，不得单独出租用于居住。\n租赁住房单间租住人数上限和人均最低租住面积，应当符合设区的市级以上地方人民政府规定的标准。",
+    "source_url": "https://www.mee.gov.cn/zcwj/gwywj/202507/t20250722_1123995.shtml"
+  },
+  {
+    "chunk_id": "housing_rental_regulation-8",
+    "law_name": "住房租赁条例",
+    "law_key": "housing_rental_regulation",
+    "article_no": "第八条",
+    "article_num": 8,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "出租人和承租人应当使用实名签订住房租赁合同。\n出租人应当按照规定，通过住房租赁管理服务平台等方式将住房租赁合同向租赁住房所在地房产管理部门备案。房产管理部门应当提高住房租赁合同备案服务水平，不得就住房租赁合同备案收取任何费用。\n出租人未办理住房租赁合同备案的，承租人可以办理备案。",
+    "source_url": "https://www.mee.gov.cn/zcwj/gwywj/202507/t20250722_1123995.shtml"
+  },
+  {
+    "chunk_id": "housing_rental_regulation-9",
+    "law_name": "住房租赁条例",
+    "law_key": "housing_rental_regulation",
+    "article_no": "第九条",
+    "article_num": 9,
+    "domain": [
+      "rental"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "出租人应当遵守下列规定：\n（一）向承租人出示身份证明材料、拟出租住房的不动产权属证书或者其他证明其具有合法出租权利的材料，并配合承租人依法查询、核实拟出租住房有关信息；\n（二）核验承租人的身份证明材料，不得将住房出租给拒绝出示身份证明材料的单位或者个人；\n（三）不得擅自进入租赁住房，但是经承租人同意或者依法可以进入的除外。",
+    "source_url": "https://www.mee.gov.cn/zcwj/gwywj/202507/t20250722_1123995.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-10",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第十条",
+    "article_num": 10,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "建立劳动关系，应当订立书面劳动合同。\n已建立劳动关系，未同时订立书面劳动合同的，应当自用工之日起一个月内订立书面劳动合同。\n用人单位与劳动者在用工前订立劳动合同的，劳动关系自用工之日起建立。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-17",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第十七条",
+    "article_num": 17,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "probation",
+      "deposit",
+      "social_insurance",
+      "salary"
+    ],
+    "content": "劳动合同应当具备以下条款：\n（一）用人单位的名称、住所和法定代表人或者主要负责人；\n（二）劳动者的姓名、住址和居民身份证或者其他有效身份证件号码；\n（三）劳动合同期限；\n（四）工作内容和工作地点；\n（五）工作时间和休息休假；\n（六）劳动报酬；\n（七）社会保险；\n（八）劳动保护、劳动条件和职业危害防护；\n（九）法律、法规规定应当纳入劳动合同的其他事项。\n劳动合同除前款规定的必备条款外，用人单位与劳动者可以约定试用期、培训、保守秘密、补充保险和福利待遇等其他事项。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-19",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第十九条",
+    "article_num": 19,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "probation"
+    ],
+    "content": "劳动合同期限三个月以上不满一年的，试用期不得超过一个月；劳动合同期限一年以上不满三年的，试用期不得超过二个月；三年以上固定期限和无固定期限的劳动合同，试用期不得超过六个月。\n同一用人单位与同一劳动者只能约定一次试用期。\n以完成一定工作任务为期限的劳动合同或者劳动合同期限不满三个月的，不得约定试用期。\n试用期包含在劳动合同期限内。劳动合同仅约定试用期的，试用期不成立，该期限为劳动合同期限。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-20",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第二十条",
+    "article_num": 20,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "probation",
+      "salary"
+    ],
+    "content": "劳动者在试用期的工资不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并不得低于用人单位所在地的最低工资标准。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-21",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第二十一条",
+    "article_num": 21,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "probation",
+      "termination"
+    ],
+    "content": "在试用期中，除劳动者有本法第三十九条和第四十条第一项、第二项规定的情形外，用人单位不得解除劳动合同。用人单位在试用期解除劳动合同的，应当向劳动者说明理由。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-22",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第二十二条",
+    "article_num": 22,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "penalty",
+      "salary"
+    ],
+    "content": "用人单位为劳动者提供专项培训费用，对其进行专业技术培训的，可以与该劳动者订立协议，约定服务期。\n劳动者违反服务期约定的，应当按照约定向用人单位支付违约金。违约金的数额不得超过用人单位提供的培训费用。用人单位要求劳动者支付的违约金不得超过服务期尚未履行部分所应分摊的培训费用。\n用人单位与劳动者约定服务期的，不影响按照正常的工资调整机制提高劳动者在服务期期间的劳动报酬。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-23",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第二十三条",
+    "article_num": 23,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "penalty",
+      "non_compete",
+      "termination"
+    ],
+    "content": "用人单位与劳动者可以在劳动合同中约定保守用人单位的商业秘密和与知识产权相关的保密事项。\n对负有保密义务的劳动者，用人单位可以在劳动合同或者保密协议中与劳动者约定竞业限制条款，并约定在解除或者终止劳动合同后，在竞业限制期限内按月给予劳动者经济补偿。劳动者违反竞业限制约定的，应当按照约定向用人单位支付违约金。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-24",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第二十四条",
+    "article_num": 24,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "non_compete",
+      "termination"
+    ],
+    "content": "竞业限制的人员限于用人单位的高级管理人员、高级技术人员和其他负有保密义务的人员。竞业限制的范围、地域、期限由用人单位与劳动者约定，竞业限制的约定不得违反法律、法规的规定。\n在解除或者终止劳动合同后，前款规定的人员到与本单位生产或者经营同类产品、从事同类业务的有竞争关系的其他用人单位，或者自己开业生产或者经营同类产品、从事同类业务的竞业限制期限，不得超过二年。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-25",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第二十五条",
+    "article_num": 25,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "penalty"
+    ],
+    "content": "除本法第二十二条和第二十三条规定的情形外，用人单位不得与劳动者约定由劳动者承担违约金。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-26",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第二十六条",
+    "article_num": 26,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "general"
+    ],
+    "content": "下列劳动合同无效或者部分无效：\n（一）以欺诈、胁迫的手段或者乘人之危，使对方在违背真实意思的情况下订立或者变更劳动合同的；\n（二）用人单位免除自己的法定责任、排除劳动者权利的；\n（三）违反法律、行政法规强制性规定的。\n对劳动合同的无效或者部分无效有争议的，由劳动争议仲裁机构或者人民法院确认。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-30",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第三十条",
+    "article_num": 30,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "salary"
+    ],
+    "content": "用人单位应当按照劳动合同约定和国家规定，向劳动者及时足额支付劳动报酬。\n用人单位拖欠或者未足额支付劳动报酬的，劳动者可以依法向当地人民法院申请支付令，人民法院应当依法发出支付令。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-38",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第三十八条",
+    "article_num": 38,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "injury_exemption",
+      "social_insurance",
+      "termination",
+      "salary"
+    ],
+    "content": "用人单位有下列情形之一的，劳动者可以解除劳动合同：\n（一）未按照劳动合同约定提供劳动保护或者劳动条件的；\n（二）未及时足额支付劳动报酬的；\n（三）未依法为劳动者缴纳社会保险费的；\n（四）用人单位的规章制度违反法律、法规的规定，损害劳动者权益的；\n（五）因本法第二十六条第一款规定的情形致使劳动合同无效的；\n（六）法律、行政法规规定劳动者可以解除劳动合同的其他情形。\n用人单位以暴力、威胁或者非法限制人身自由的手段强迫劳动者劳动的，或者用人单位违章指挥、强令冒险作业危及劳动者人身安全的，劳动者可以立即解除劳动合同，不需事先告知用人单位。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-39",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第三十九条",
+    "article_num": 39,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "probation",
+      "termination"
+    ],
+    "content": "劳动者有下列情形之一的，用人单位可以解除劳动合同：\n（一）在试用期间被证明不符合录用条件的；\n（二）严重违反用人单位的规章制度的；\n（三）严重失职，营私舞弊，给用人单位造成重大损害的；\n（四）劳动者同时与其他用人单位建立劳动关系，对完成本单位的工作任务造成严重影响，或者经用人单位提出，拒不改正的；\n（五）因本法第二十六条第一款第一项规定的情形致使劳动合同无效的；\n（六）被依法追究刑事责任的。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-40",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第四十条",
+    "article_num": 40,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "termination",
+      "salary"
+    ],
+    "content": "有下列情形之一的，用人单位提前三十日以书面形式通知劳动者本人或者额外支付劳动者一个月工资后，可以解除劳动合同：\n（一）劳动者患病或者非因工负伤，在规定的医疗期满后不能从事原工作，也不能从事由用人单位另行安排的工作的；\n（二）劳动者不能胜任工作，经过培训或者调整工作岗位，仍不能胜任工作的；\n（三）劳动合同订立时所依据的客观情况发生重大变化，致使劳动合同无法履行，经用人单位与劳动者协商，未能就变更劳动合同内容达成协议的。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-46",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第四十六条",
+    "article_num": 46,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "termination"
+    ],
+    "content": "有下列情形之一的，用人单位应当向劳动者支付经济补偿：\n（一）劳动者依照本法第三十八条规定解除劳动合同的；\n（二）用人单位依照本法第三十六条规定向劳动者提出解除劳动合同并与劳动者协商一致解除劳动合同的；\n（三）用人单位依照本法第四十条规定解除劳动合同的；\n（四）用人单位依照本法第四十一条第一款规定解除劳动合同的；\n（五）除用人单位维持或者提高劳动合同约定条件续订劳动合同，劳动者不同意续订的情形外，依照本法第四十四条第一项规定终止固定期限劳动合同的；\n（六）依照本法第四十四条第四项、第五项规定终止劳动合同的；\n（七）法律、行政法规规定的其他情形。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-47",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第四十七条",
+    "article_num": 47,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "termination",
+      "salary"
+    ],
+    "content": "经济补偿按劳动者在本单位工作的年限，每满一年支付一个月工资的标准向劳动者支付。六个月以上不满一年的，按一年计算；不满六个月的，向劳动者支付半个月工资的经济补偿。\n劳动者月工资高于用人单位所在直辖市、设区的市级人民政府公布的本地区上年度职工月平均工资三倍的，向其支付经济补偿的标准按职工月平均工资三倍的数额支付，向其支付经济补偿的年限最高不超过十二年。\n本条所称月工资是指劳动者在劳动合同解除或者终止前十二个月的平均工资。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-82",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第八十二条",
+    "article_num": 82,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "salary"
+    ],
+    "content": "用人单位自用工之日起超过一个月不满一年未与劳动者订立书面劳动合同的，应当向劳动者每月支付二倍的工资。\n用人单位违反本法规定不与劳动者订立无固定期限劳动合同的，自应当订立无固定期限劳动合同之日起向劳动者每月支付二倍的工资。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-84",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第八十四条",
+    "article_num": 84,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "penalty",
+      "deposit",
+      "termination"
+    ],
+    "content": "用人单位违反本法规定，扣押劳动者居民身份证等证件的，由劳动行政部门责令限期退还劳动者本人，并依照有关法律规定给予处罚。\n用人单位违反本法规定，以担保或者其他名义向劳动者收取财物的，由劳动行政部门责令限期退还劳动者本人，并以每人五百元以上二千元以下的标准处以罚款；给劳动者造成损害的，应当承担赔偿责任。\n劳动者依法解除或者终止劳动合同，用人单位扣押劳动者档案或者其他物品的，依照前款规定处罚。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-87",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第八十七条",
+    "article_num": 87,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "penalty",
+      "termination"
+    ],
+    "content": "用人单位违反本法规定解除或者终止劳动合同的，应当依照本法第四十七条规定的经济补偿标准的二倍向劳动者支付赔偿金。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_contract_law-9",
+    "law_name": "中华人民共和国劳动合同法",
+    "law_key": "labor_contract_law",
+    "article_no": "第九条",
+    "article_num": 9,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "deposit"
+    ],
+    "content": "用人单位招用劳动者，不得扣押劳动者的居民身份证和其他证件，不得要求劳动者提供担保或者以其他名义向劳动者收取财物。",
+    "source_url": "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/qtwj31/2025091216412138089/index.shtml"
+  },
+  {
+    "chunk_id": "labor_dispute_interp_1-36",
+    "law_name": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+    "law_key": "labor_dispute_interp_1",
+    "article_no": "第三十六条",
+    "article_num": 36,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "non_compete",
+      "termination",
+      "salary"
+    ],
+    "content": "当事人在劳动合同或者保密协议中约定了竞业限制，但未约定解除或者终止劳动合同后给予劳动者经济补偿，劳动者履行了竞业限制义务，要求用人单位按照劳动者在劳动合同解除或者终止前十二个月平均工资的30%按月支付经济补偿的，人民法院应予支持。\n前款规定的月平均工资的30%低于劳动合同履行地最低工资标准的，按照劳动合同履行地最低工资标准支付。",
+    "source_url": "https://www.court.gov.cn/fabu/xiangqing/282121.html"
+  },
+  {
+    "chunk_id": "labor_law_opinions-12",
+    "law_name": "关于贯彻执行《中华人民共和国劳动法》若干问题的意见",
+    "law_key": "labor_law_opinions",
+    "article_no": "第十二条",
+    "article_num": 12,
+    "domain": [
+      "internship"
+    ],
+    "risk_tags": [
+      "internship"
+    ],
+    "content": "在校生利用业余时间勤工助学，不视为就业，未建立劳动关系，可以不签订劳动合同。",
+    "source_url": "https://hrss.jl.gov.cn/ldgx/ldyggl/201608/t20160824_2401358.html"
+  },
+  {
+    "chunk_id": "social_insurance_law-4",
+    "law_name": "中华人民共和国社会保险法",
+    "law_key": "social_insurance_law",
+    "article_no": "第四条",
+    "article_num": 4,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "social_insurance"
+    ],
+    "content": "中华人民共和国境内的用人单位和个人依法缴纳社会保险费，有权查询缴费记录、个人权益记录，要求社会保险经办机构提供社会保险咨询等相关服务。\n个人依法享受社会保险待遇，有权监督本单位为其缴费情况。",
+    "source_url": "https://rst.hubei.gov.cn/bmdt/ztzl/ywzl/sbfwjwj/zcwj/202505/t20250507_5641603.shtml"
+  },
+  {
+    "chunk_id": "social_insurance_law-58",
+    "law_name": "中华人民共和国社会保险法",
+    "law_key": "social_insurance_law",
+    "article_no": "第五十八条",
+    "article_num": 58,
+    "domain": [
+      "labor"
+    ],
+    "risk_tags": [
+      "social_insurance"
+    ],
+    "content": "用人单位应当自用工之日起三十日内为其职工向社会保险经办机构申请办理社会保险登记。未办理社会保险登记的，由社会保险经办机构核定其应当缴纳的社会保险费。\n自愿参加社会保险的无雇工的个体工商户、未在用人单位参加社会保险的非全日制从业人员以及其他灵活就业人员，应当向社会保险经办机构申请办理社会保险登记。\n国家建立全国统一的个人社会保障号码。个人社会保障号码为公民身份号码。",
+    "source_url": "https://rst.hubei.gov.cn/bmdt/ztzl/ywzl/sbfwjwj/zcwj/202505/t20250507_5641603.shtml"
+  },
+  {
+    "chunk_id": "vocational_internship_rules-14",
+    "law_name": "职业学校学生实习管理规定",
+    "law_key": "vocational_internship_rules",
+    "article_no": "第十四条",
+    "article_num": 14,
+    "domain": [
+      "internship"
+    ],
+    "risk_tags": [
+      "internship"
+    ],
+    "content": "学生参加岗位实习前，职业学校、实习单位、学生三方必须以有关部门发布的实习协议示范文本为基础签订实习协议，并依法严格履行协议中有关条款。\n未按规定签订实习协议的，不得安排学生实习。",
+    "source_url": "https://www.moe.gov.cn/srcsite/A07/moe_737/s3876_qt/202201/W020231218539873596108.docx"
+  },
+  {
+    "chunk_id": "vocational_internship_rules-15",
+    "law_name": "职业学校学生实习管理规定",
+    "law_key": "vocational_internship_rules",
+    "article_no": "第十五条",
+    "article_num": 15,
+    "domain": [
+      "internship"
+    ],
+    "risk_tags": [
+      "injury_exemption",
+      "salary",
+      "internship"
+    ],
+    "content": "实习协议应当明确各方的责任、权利和义务，协议约定的内容不得违反相关法律法规。\n实习协议应当包括但不限于以下内容：\n（一）各方基本信息；\n（二）实习的时间、地点、内容、要求与条件保障；\n（三）实习期间的食宿、工作时间和休息休假安排；\n（四）实习报酬及支付方式；\n（五）实习期间劳动保护和劳动安全、卫生、职业病危害防护条件；\n责任保险与伤亡事故处理办法；\n（七）实习考核方式；\n（八）各方违约责任；\n（九）三方认为应当明确约定的其他事项。",
+    "source_url": "https://www.moe.gov.cn/srcsite/A07/moe_737/s3876_qt/202201/W020231218539873596108.docx"
+  },
+  {
+    "chunk_id": "vocational_internship_rules-16",
+    "law_name": "职业学校学生实习管理规定",
+    "law_key": "vocational_internship_rules",
+    "article_no": "第十六条",
+    "article_num": 16,
+    "domain": [
+      "internship"
+    ],
+    "risk_tags": [
+      "injury_exemption",
+      "internship"
+    ],
+    "content": "职业学校和实习单位要依法保障实习学生的基本权利，并不得有以下情形：\n（一）安排、接收一年级在校学生进行岗位实习；\n（二）安排、接收未满16周岁的学生进行岗位实习；\n（三）安排未成年学生从事《未成年工特殊保护规定》中禁忌从事的劳动；\n（四）安排实习的女学生从事《女职工劳动保护特别规定》中禁忌从事的劳动；\n（五）安排学生到酒吧、夜总会、歌厅、洗浴中心、电子游戏厅、网吧等营业性娱乐场所实习；\n（六）通过中介机构或有偿代理组织、安排和管理学生实习工作。\n（七）安排学生从事III级强度及以上体力劳动或其他有害身心健康的实习。",
+    "source_url": "https://www.moe.gov.cn/srcsite/A07/moe_737/s3876_qt/202201/W020231218539873596108.docx"
+  },
+  {
+    "chunk_id": "vocational_internship_rules-17",
+    "law_name": "职业学校学生实习管理规定",
+    "law_key": "vocational_internship_rules",
+    "article_no": "第十七条",
+    "article_num": 17,
+    "domain": [
+      "internship"
+    ],
+    "risk_tags": [
+      "injury_exemption",
+      "internship"
+    ],
+    "content": "除相关专业和实习岗位有特殊要求，并事先报上级主管部门备案的实习安排外，实习单位应遵守国家关于工作时间和休息休假的规定，并不得有以下情形：\n（一）安排学生从事高空、井下、放射性、有毒、易燃易爆，以及其他具有较高安全风险的实习；\n（二）安排学生在休息日、法定节假日实习；\n（三）安排学生加班和上夜班。",
+    "source_url": "https://www.moe.gov.cn/srcsite/A07/moe_737/s3876_qt/202201/W020231218539873596108.docx"
+  },
+  {
+    "chunk_id": "vocational_internship_rules-18",
+    "law_name": "职业学校学生实习管理规定",
+    "law_key": "vocational_internship_rules",
+    "article_no": "第十八条",
+    "article_num": 18,
+    "domain": [
+      "internship"
+    ],
+    "risk_tags": [
+      "salary",
+      "internship"
+    ],
+    "content": "接收学生岗位实习的实习单位，应当参考本单位相同岗位的报酬标准和岗位实习学生的工作量、工作强度、工作时间等因素，给予适当的实习报酬。在实习岗位相对独立参与实际工作、初步具备实践岗位独立工作能力的学生，原则上应不低于本单位相同岗位工资标准的80%或最低档工资标准，并按照实习协议约定，以货币形式及时、足额、直接支付给学生，原则上支付周期不得超过1个月，不得以物品或代金券等代替货币支付或经过第三方转发。",
+    "source_url": "https://www.moe.gov.cn/srcsite/A07/moe_737/s3876_qt/202201/W020231218539873596108.docx"
+  },
+  {
+    "chunk_id": "vocational_internship_rules-20",
+    "law_name": "职业学校学生实习管理规定",
+    "law_key": "vocational_internship_rules",
+    "article_no": "第二十条",
+    "article_num": 20,
+    "domain": [
+      "internship"
+    ],
+    "risk_tags": [
+      "deposit",
+      "salary",
+      "internship"
+    ],
+    "content": "职业学校和实习单位不得向学生收取实习押金、培训费、实习报酬提成、管理费、实习材料费、就业服务费或者其他形式的实习费用，不得扣押学生的学生证、居民身份证或其他证件，不得要求学生提供担保或者以其他名义收取学生财物。",
+    "source_url": "https://www.moe.gov.cn/srcsite/A07/moe_737/s3876_qt/202201/W020231218539873596108.docx"
+  },
+  {
+    "chunk_id": "vocational_internship_rules-27",
+    "law_name": "职业学校学生实习管理规定",
+    "law_key": "vocational_internship_rules",
+    "article_no": "第二十七条",
+    "article_num": 27,
+    "domain": [
+      "internship"
+    ],
+    "risk_tags": [
+      "internship"
+    ],
+    "content": "职业学校要会同实习单位，完善过程性考核与结果性考核有机结合的实习考核制度，根据实习目标、学生实习岗位职责要求制订具体考核方式和标准，共同实施考核。\n学生实习考核要纳入学业评价，考核成绩作为毕业的重要依据。不得简单套用实习单位考勤制度，不得对学生简单套用员工标准进行考核。",
+    "source_url": "https://www.moe.gov.cn/srcsite/A07/moe_737/s3876_qt/202201/W020231218539873596108.docx"
+  },
+  {
+    "chunk_id": "vocational_internship_rules-35",
+    "law_name": "职业学校学生实习管理规定",
+    "law_key": "vocational_internship_rules",
+    "article_no": "第三十五条",
+    "article_num": 35,
+    "domain": [
+      "internship"
+    ],
+    "risk_tags": [
+      "penalty",
+      "injury_exemption",
+      "salary",
+      "internship"
+    ],
+    "content": "职业学校和实习单位应当根据法律、行政法规，为实习学生投保实习责任保险。责任保险范围应当覆盖实习活动的全过程，包括学生实习期间遭受意外事故及由于被保险人疏忽或过失导致的学生人身伤亡，被保险人依法应当承担的赔偿责任以及相关法律费用等。\n学生实习责任保险的费用可按照规定从职业学校学费中列支；免除学费的可从免学费补助资金中列支，不得向学生另行收取或从学生实习报酬中抵扣。职业学校与实习单位达成协议由实习单位支付学生实习责任保险投保经费的，实习单位支付的投保经费可从实习单位成本（费用）中列支。\n鼓励实习单位为实习学生购买意外伤害险，投保费用可从实习单位成本（费用）中列支。",
+    "source_url": "https://www.moe.gov.cn/srcsite/A07/moe_737/s3876_qt/202201/W020231218539873596108.docx"
+  },
+  {
+    "chunk_id": "vocational_internship_rules-36",
+    "law_name": "职业学校学生实习管理规定",
+    "law_key": "vocational_internship_rules",
+    "article_no": "第三十六条",
+    "article_num": 36,
+    "domain": [
+      "internship"
+    ],
+    "risk_tags": [
+      "injury_exemption",
+      "internship"
+    ],
+    "content": "学生在实习期间受到人身伤害，属于保险赔付范围的，由承保保险公司按保险合同赔付标准进行赔付；不属于保险赔付范围或者超出保险赔付额度的部分，由实习单位、职业学校、学生依法承担相应责任；职业学校和实习单位应当及时采取救治措施，并妥善做好善后工作和心理抚慰。",
+    "source_url": "https://www.moe.gov.cn/srcsite/A07/moe_737/s3876_qt/202201/W020231218539873596108.docx"
+  }
+]
