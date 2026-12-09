@@ -23,4 +23,4 @@ COPY backend/knowledge ./knowledge
 COPY --from=frontend-builder /app/backend/app/static ./app/static
 
 EXPOSE 7860
-CMD ["sh", "-c", "uv run --frozen --no-dev --no-sync uvicorn app.main:create_app --factory --host 0.0.0.0 --port ${PORT:-7860} --proxy-headers"]
+CMD ["sh", "-c", "/app/backend/.venv/bin/uvicorn app.main:create_app --factory --host 0.0.0.0 --port ${PORT:-7860} --proxy-headers"]
