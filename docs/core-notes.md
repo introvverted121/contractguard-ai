@@ -70,7 +70,23 @@
 
 ## 4. `orchestrator.py` — 两阶段粗筛 + 并发精审状态机
 
-_待 Task 9 完成后补充。_
+### 核心设计决策
+1. **为什么采用“两阶段粗筛（Triage）+ 并发精审”而非全量 1-Clause-1-Call？**
+   - 一份 15~25 条的合同中，首部、常规交付、签字等无风险条款占 60% 以上；若逐条调 RAG + 精审，Token 消耗会飙升至 30k~60k。
+   - **Stage 1（1 次轻量调用）** 负责抽全局事实 `GlobalFacts` 与粗筛疑似条款，把需要进 Stage 2 深审的条款收敛到 4~10 条，单份合同总消耗压至 **8k~18k Tokens**（节省 60%+ 成本与等待时长）。
+2. **规则命中强制并集（防粗筛漏报）**：
+   - `suspect = rule_ordered ∪ llm_suspects`：即使 Stage 1 的 LLM 粗筛把某个藏在长段落里的超期试用期漏掉了，只要确定性 Python 规则工具命中了 `fact_sources` 里的条款，状态机就会**强制将其拉入 Stage 2 深审**，不会因为粗筛失误造成高危漏报。
+3. **信号量并发与单条故障隔离**：
+   - 使用 `asyncio.Semaphore(5)` 控制深审并发度，避免打爆 BYOK 厂商 QPS 限流；通过 `asyncio.as_completed` 每审完一条立即通过 SSE 推送前端渲染，大幅改善首卡可见延迟。
+   - 单条条款超时或连错 2 次返回非法 JSON 时，只向前端发送带 `clause_id` 的 `error` 事件，其余条款、`missing_clauses`、`summary` 和 `done` 照常完成。
+4. **`meta.retrieval_mode` 与 `trace.retrieval_mode` 的关系**：
+   - `meta` 在审查开始前发送，反映基于配置预测的预期检索模式（如 `hybrid`）；若检索阶段发生 Embedding 超时或未知模型降级，实际执行模式会在每条卡片的 `trace.retrieval_mode` 中忠实记录为 `bm25_enhanced_fallback`。
+
+### 面试高频追问
+- **Q1：为什么不用 LangGraph / LangChain 来编排这个状态机？**
+  - 本业务流程是清晰的有向无环流水线 + 单条款并发扇出（Fan-out），原生 `asyncio` + `Pydantic v2` 仅 ~270 行代码即可全量掌控并发信号量、超时兜底、校验重试与 `raw_citations` 埋点，没有黑盒抽象和隐式 Prompt 开销，也方便排查性能瓶颈和做消融开关。
+- **Q2：如果合同长达 40 条且全都有问题，怎么防止 BYOK 账单失控？**
+  - 状态机设硬上限 `max_deep=12`，超出部分记入 `triage.skipped_suspect_ids` 透明告知用户与前端，同时入口 `AuditRequest` 限制上限 30,000 字符。
 
 ---
 

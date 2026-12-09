@@ -1,0 +1,501 @@
+[
+  {
+    "event": "meta",
+    "data": {
+      "request_id": "128a990c1691",
+      "contract_type": "rental",
+      "retrieval_mode": "bm25_enhanced_fallback",
+      "chat_model": "fake-chat"
+    }
+  },
+  {
+    "event": "clauses",
+    "data": {
+      "normalized_text": "房屋租赁合同\n甲方（出租人）：[甲方姓名]\n乙方（承租人）：[乙方姓名]\n\n第一条 房屋坐落于[地址_1]，租赁期限为一年。\n第二条 乙方提前退租的，押金不予退还，且需另行支付三个月租金作为违约金。\n第三条 租赁期间房屋一切维修费用均由乙方承担，包括自然损耗。\n第四条 双方履行本合同应遵守国家法律法规，按时缴纳水电费。\n",
+      "clauses": [
+        {
+          "clause_id": "c000",
+          "index": 0,
+          "title": "合同首部",
+          "text": "房屋租赁合同\n甲方（出租人）：[甲方姓名]\n乙方（承租人）：[乙方姓名]",
+          "start": 0,
+          "end": 36
+        },
+        {
+          "clause_id": "c001",
+          "index": 1,
+          "title": "第一条 房屋坐落于[地址_1]，租赁期限为一年。",
+          "text": "第一条 房屋坐落于[地址_1]，租赁期限为一年。",
+          "start": 38,
+          "end": 62
+        },
+        {
+          "clause_id": "c002",
+          "index": 2,
+          "title": "第二条 乙方提前退租的，押金不予退还，且需另行支付三个月租金",
+          "text": "第二条 乙方提前退租的，押金不予退还，且需另行支付三个月租金作为违约金。",
+          "start": 63,
+          "end": 99
+        },
+        {
+          "clause_id": "c003",
+          "index": 3,
+          "title": "第三条 租赁期间房屋一切维修费用均由乙方承担，包括自然损耗。",
+          "text": "第三条 租赁期间房屋一切维修费用均由乙方承担，包括自然损耗。",
+          "start": 100,
+          "end": 130
+        },
+        {
+          "clause_id": "c004",
+          "index": 4,
+          "title": "第四条 双方履行本合同应遵守国家法律法规，按时缴纳水电费。",
+          "text": "第四条 双方履行本合同应遵守国家法律法规，按时缴纳水电费。",
+          "start": 131,
+          "end": 160
+        }
+      ]
+    }
+  },
+  {
+    "event": "triage",
+    "data": {
+      "facts": {
+        "contract_term_months": null,
+        "open_ended": null,
+        "probation_months": null,
+        "regular_salary": null,
+        "probation_salary": null,
+        "monthly_rent": 3000.0,
+        "deposit_months": 2.0,
+        "penalty_amount": null,
+        "penalty_months_of_rent": 3.0,
+        "training_cost": null,
+        "service_period_months": null,
+        "non_compete_months": null,
+        "non_compete_compensation_monthly": null,
+        "deposit_forfeit_unconditional": true,
+        "injury_exemption": null,
+        "worker_penalty_clause": null,
+        "is_graduated": null,
+        "weekly_hours": null,
+        "withhold_documents": null,
+        "charges_deposit_to_worker": null,
+        "withhold_stipend_on_quit": null,
+        "fact_sources": {
+          "deposit_forfeit_unconditional": [
+            "c002"
+          ],
+          "penalty_months_of_rent": [
+            "c002"
+          ]
+        }
+      },
+      "suspect_clause_ids": [
+        "c002",
+        "c003"
+      ],
+      "rule_findings": [
+        {
+          "rule_id": "deposit_forfeit_unconditional",
+          "severity": "high",
+          "basis": "statute",
+          "message": "存在无条件没收/克扣全部押金的表述，出租人无正当理由不得扣减押金，且过分高于实际损失的违约金可依法请求调减。",
+          "citations": [
+            {
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第五百八十五条",
+              "chunk_id": "civil_code-585",
+              "content": "当事人可以约定一方违约时应当根据违约情况向对方支付一定数额的违约金，也可以约定因违约产生的损失赔偿额的计算方法。\n约定的违约金低于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以增加；约定的违约金过分高于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以适当减少。\n当事人就迟延履行约定违约金的，违约方支付违约金后，还应当履行债务。"
+            },
+            {
+              "law_name": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+              "article_no": "第六十五条",
+              "chunk_id": "civil_code_contract_interp-65",
+              "content": "当事人主张约定的违约金过分高于违约造成的损失，请求予以适当减少的，人民法院应当以民法典第五百八十四条规定的损失为基础，兼顾合同主体、交易类型、合同的履行情况、当事人的过错程度、履约背景等因素，遵循公平原则和诚信原则进行衡量，并作出裁判。\n约定的违约金超过造成损失的百分之三十的，人民法院一般可以认定为过分高于造成的损失。\n恶意违约的当事人一方请求减少违约金的，人民法院一般不予支持。"
+            },
+            {
+              "law_name": "住房租赁条例",
+              "article_no": "第十条",
+              "chunk_id": "housing_rental_regulation-10",
+              "content": "出租人收取押金的，应当在住房租赁合同中约定押金的数额、返还时间以及扣减押金的情形等事项。除住房租赁合同约定的情形以外，出租人无正当理由不得扣减押金。"
+            }
+          ],
+          "inputs": {
+            "deposit_forfeit_unconditional": true
+          },
+          "clause_ids": [
+            "c002"
+          ]
+        },
+        {
+          "rule_id": "rental_penalty_high",
+          "severity": "medium",
+          "basis": "heuristic",
+          "message": "约定违约金相当于 3 个月租金，可能偏高；超过损失 30% 一般可认定过分高于损失，可请求调减（需结合实际损失判断）。",
+          "citations": [
+            {
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第五百八十五条",
+              "chunk_id": "civil_code-585",
+              "content": "当事人可以约定一方违约时应当根据违约情况向对方支付一定数额的违约金，也可以约定因违约产生的损失赔偿额的计算方法。\n约定的违约金低于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以增加；约定的违约金过分高于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以适当减少。\n当事人就迟延履行约定违约金的，违约方支付违约金后，还应当履行债务。"
+            },
+            {
+              "law_name": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+              "article_no": "第六十五条",
+              "chunk_id": "civil_code_contract_interp-65",
+              "content": "当事人主张约定的违约金过分高于违约造成的损失，请求予以适当减少的，人民法院应当以民法典第五百八十四条规定的损失为基础，兼顾合同主体、交易类型、合同的履行情况、当事人的过错程度、履约背景等因素，遵循公平原则和诚信原则进行衡量，并作出裁判。\n约定的违约金超过造成损失的百分之三十的，人民法院一般可以认定为过分高于造成的损失。\n恶意违约的当事人一方请求减少违约金的，人民法院一般不予支持。"
+            }
+          ],
+          "inputs": {
+            "penalty_months_of_rent": 3.0
+          },
+          "clause_ids": [
+            "c002"
+          ]
+        }
+      ],
+      "skipped_suspect_ids": []
+    }
+  },
+  {
+    "event": "safe_clauses",
+    "data": {
+      "clause_ids": [
+        "c000",
+        "c001",
+        "c004"
+      ]
+    }
+  },
+  {
+    "event": "clause_result",
+    "data": {
+      "clause_id": "c002",
+      "risk_level": "high",
+      "title": "无条件没收押金且违约金过高",
+      "analysis": "不得无条件扣减押金，超过损失30%的违约金可请求调减。",
+      "evidence_quote": "押金不予退还",
+      "quote_start": 75,
+      "quote_end": 81,
+      "citations": [
+        {
+          "law_name": "中华人民共和国民法典",
+          "article_no": "第五百八十五条",
+          "chunk_id": "civil_code-585",
+          "content": "当事人可以约定一方违约时应当根据违约情况向对方支付一定数额的违约金，也可以约定因违约产生的损失赔偿额的计算方法。\n约定的违约金低于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以增加；约定的违约金过分高于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以适当减少。\n当事人就迟延履行约定违约金的，违约方支付违约金后，还应当履行债务。"
+        },
+        {
+          "law_name": "住房租赁条例",
+          "article_no": "第十条",
+          "chunk_id": "housing_rental_regulation-10",
+          "content": "出租人收取押金的，应当在住房租赁合同中约定押金的数额、返还时间以及扣减押金的情形等事项。除住房租赁合同约定的情形以外，出租人无正当理由不得扣减押金。"
+        }
+      ],
+      "citation_verified": true,
+      "risk_tags": [
+        "deposit",
+        "penalty"
+      ],
+      "negotiation": {
+        "polite": "您好，建议参照法规微调本条款，双方更安心。",
+        "firm": "该条款与现行法规不符，请按法定标准修改后再签署。",
+        "suggested_revision": "双方按实际损失协商处理押金退还与违约责任。"
+      },
+      "trace": {
+        "retrieval_mode": "bm25_enhanced_fallback",
+        "retrieved": [
+          {
+            "chunk_id": "housing_rental_regulation-10",
+            "law_name": "住房租赁条例",
+            "article_no": "第十条",
+            "content": "出租人收取押金的，应当在住房租赁合同中约定押金的数额、返还时间以及扣减押金的情形等事项。除住房租赁合同约定的情形以外，出租人无正当理由不得扣减押金。",
+            "bm25_rank": 4,
+            "vector_rank": null,
+            "trap_rank": 1,
+            "rrf_score": 0.032018
+          },
+          {
+            "chunk_id": "civil_code-585",
+            "law_name": "中华人民共和国民法典",
+            "article_no": "第五百八十五条",
+            "content": "当事人可以约定一方违约时应当根据违约情况向对方支付一定数额的违约金，也可以约定因违约产生的损失赔偿额的计算方法。\n约定的违约金低于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以增加；约定的违约金过分高于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以适当减少。\n当事人就迟延履行约定违约金的，违约方支付违约金后，还应当履行债务。",
+            "bm25_rank": 3,
+            "vector_rank": null,
+            "trap_rank": 2,
+            "rrf_score": 0.032002
+          },
+          {
+            "chunk_id": "civil_code_contract_interp-65",
+            "law_name": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+            "article_no": "第六十五条",
+            "content": "当事人主张约定的违约金过分高于违约造成的损失，请求予以适当减少的，人民法院应当以民法典第五百八十四条规定的损失为基础，兼顾合同主体、交易类型、合同的履行情况、当事人的过错程度、履约背景等因素，遵循公平原则和诚信原则进行衡量，并作出裁判。\n约定的违约金超过造成损失的百分之三十的，人民法院一般可以认定为过分高于造成的损失。\n恶意违约的当事人一方请求减少违约金的，人民法院一般不予支持。",
+            "bm25_rank": 6,
+            "vector_rank": null,
+            "trap_rank": 3,
+            "rrf_score": 0.031025
+          },
+          {
+            "chunk_id": "civil_code-729",
+            "law_name": "中华人民共和国民法典",
+            "article_no": "第七百二十九条",
+            "content": "因不可归责于承租人的事由，致使租赁物部分或者全部毁损、灭失的，承租人可以请求减少租金或者不支付租金；因租赁物部分或者全部毁损、灭失，致使不能实现合同目的的，承租人可以解除合同。",
+            "bm25_rank": 1,
+            "vector_rank": null,
+            "trap_rank": null,
+            "rrf_score": 0.016393
+          },
+          {
+            "chunk_id": "civil_code-719",
+            "law_name": "中华人民共和国民法典",
+            "article_no": "第七百一十九条",
+            "content": "承租人拖欠租金的，次承租人可以代承租人支付其欠付的租金和违约金，但是转租合同对出租人不具有法律约束力的除外。\n次承租人代为支付的租金和违约金，可以充抵次承租人应当向承租人支付的租金；超出其应付的租金数额的，可以向承租人追偿。",
+            "bm25_rank": 2,
+            "vector_rank": null,
+            "trap_rank": null,
+            "rrf_score": 0.016129
+          }
+        ],
+        "rule_findings": [
+          {
+            "rule_id": "deposit_forfeit_unconditional",
+            "severity": "high",
+            "basis": "statute",
+            "message": "存在无条件没收/克扣全部押金的表述，出租人无正当理由不得扣减押金，且过分高于实际损失的违约金可依法请求调减。",
+            "citations": [
+              {
+                "law_name": "中华人民共和国民法典",
+                "article_no": "第五百八十五条",
+                "chunk_id": "civil_code-585",
+                "content": "当事人可以约定一方违约时应当根据违约情况向对方支付一定数额的违约金，也可以约定因违约产生的损失赔偿额的计算方法。\n约定的违约金低于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以增加；约定的违约金过分高于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以适当减少。\n当事人就迟延履行约定违约金的，违约方支付违约金后，还应当履行债务。"
+              },
+              {
+                "law_name": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+                "article_no": "第六十五条",
+                "chunk_id": "civil_code_contract_interp-65",
+                "content": "当事人主张约定的违约金过分高于违约造成的损失，请求予以适当减少的，人民法院应当以民法典第五百八十四条规定的损失为基础，兼顾合同主体、交易类型、合同的履行情况、当事人的过错程度、履约背景等因素，遵循公平原则和诚信原则进行衡量，并作出裁判。\n约定的违约金超过造成损失的百分之三十的，人民法院一般可以认定为过分高于造成的损失。\n恶意违约的当事人一方请求减少违约金的，人民法院一般不予支持。"
+              },
+              {
+                "law_name": "住房租赁条例",
+                "article_no": "第十条",
+                "chunk_id": "housing_rental_regulation-10",
+                "content": "出租人收取押金的，应当在住房租赁合同中约定押金的数额、返还时间以及扣减押金的情形等事项。除住房租赁合同约定的情形以外，出租人无正当理由不得扣减押金。"
+              }
+            ],
+            "inputs": {
+              "deposit_forfeit_unconditional": true
+            },
+            "clause_ids": [
+              "c002"
+            ]
+          },
+          {
+            "rule_id": "rental_penalty_high",
+            "severity": "medium",
+            "basis": "heuristic",
+            "message": "约定违约金相当于 3 个月租金，可能偏高；超过损失 30% 一般可认定过分高于损失，可请求调减（需结合实际损失判断）。",
+            "citations": [
+              {
+                "law_name": "中华人民共和国民法典",
+                "article_no": "第五百八十五条",
+                "chunk_id": "civil_code-585",
+                "content": "当事人可以约定一方违约时应当根据违约情况向对方支付一定数额的违约金，也可以约定因违约产生的损失赔偿额的计算方法。\n约定的违约金低于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以增加；约定的违约金过分高于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以适当减少。\n当事人就迟延履行约定违约金的，违约方支付违约金后，还应当履行债务。"
+              },
+              {
+                "law_name": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+                "article_no": "第六十五条",
+                "chunk_id": "civil_code_contract_interp-65",
+                "content": "当事人主张约定的违约金过分高于违约造成的损失，请求予以适当减少的，人民法院应当以民法典第五百八十四条规定的损失为基础，兼顾合同主体、交易类型、合同的履行情况、当事人的过错程度、履约背景等因素，遵循公平原则和诚信原则进行衡量，并作出裁判。\n约定的违约金超过造成损失的百分之三十的，人民法院一般可以认定为过分高于造成的损失。\n恶意违约的当事人一方请求减少违约金的，人民法院一般不予支持。"
+              }
+            ],
+            "inputs": {
+              "penalty_months_of_rent": 3.0
+            },
+            "clause_ids": [
+              "c002"
+            ]
+          }
+        ],
+        "verifier": {
+          "passed": true,
+          "retried": false,
+          "issues": [],
+          "removed_citations": [],
+          "level_upgraded": false
+        },
+        "raw_citations": [
+          {
+            "law_name": "中华人民共和国民法典",
+            "article_no": "第五百八十五条",
+            "chunk_id": null,
+            "content": null
+          },
+          {
+            "law_name": "住房租赁条例",
+            "article_no": "第十条",
+            "chunk_id": null,
+            "content": null
+          }
+        ],
+        "latency_ms": 0,
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 50
+        }
+      }
+    }
+  },
+  {
+    "event": "clause_result",
+    "data": {
+      "clause_id": "c003",
+      "risk_level": "medium",
+      "title": "维修义务与自然损耗转嫁风险",
+      "analysis": "自然损耗与非人为维修义务依法一般由出租人承担。",
+      "evidence_quote": "包括自然损耗",
+      "quote_start": 123,
+      "quote_end": 129,
+      "citations": [
+        {
+          "law_name": "中华人民共和国民法典",
+          "article_no": "第七百一十二条",
+          "chunk_id": "civil_code-712",
+          "content": "出租人应当履行租赁物的维修义务，但是当事人另有约定的除外。"
+        }
+      ],
+      "citation_verified": true,
+      "risk_tags": [
+        "repair"
+      ],
+      "negotiation": {
+        "polite": "您好，建议参照法规微调本条款，双方更安心。",
+        "firm": "该条款与现行法规不符，请按法定标准修改后再签署。",
+        "suggested_revision": "双方按实际损失协商处理押金退还与违约责任。"
+      },
+      "trace": {
+        "retrieval_mode": "bm25_enhanced_fallback",
+        "retrieved": [
+          {
+            "chunk_id": "civil_code-713",
+            "law_name": "中华人民共和国民法典",
+            "article_no": "第七百一十三条",
+            "content": "承租人在租赁物需要维修时可以请求出租人在合理期限内维修。出租人未履行维修义务的，承租人可以自行维修，维修费用由出租人负担。因维修租赁物影响承租人使用的，应当相应减少租金或者延长租期。\n因承租人的过错致使租赁物需要维修的，出租人不承担前款规定的维修义务。",
+            "bm25_rank": 1,
+            "vector_rank": null,
+            "trap_rank": 2,
+            "rrf_score": 0.032522
+          },
+          {
+            "chunk_id": "commodity_housing_rental_measures-9",
+            "law_name": "商品房屋租赁管理办法",
+            "article_no": "第九条",
+            "content": "出租人应当按照合同约定履行房屋的维修义务并确保房屋和室内设施安全。未及时修复损坏的房屋，影响承租人正常使用的，应当按照约定承担赔偿责任或者减少租金。\n房屋租赁合同期内，出租人不得单方面随意提高租金水平。",
+            "bm25_rank": 4,
+            "vector_rank": null,
+            "trap_rank": 4,
+            "rrf_score": 0.03125
+          },
+          {
+            "chunk_id": "civil_code-712",
+            "law_name": "中华人民共和国民法典",
+            "article_no": "第七百一十二条",
+            "content": "出租人应当履行租赁物的维修义务，但是当事人另有约定的除外。",
+            "bm25_rank": null,
+            "vector_rank": null,
+            "trap_rank": 1,
+            "rrf_score": 0.016393
+          },
+          {
+            "chunk_id": "housing_rental_regulation-35",
+            "law_name": "住房租赁条例",
+            "article_no": "第三十五条",
+            "content": "在住房租赁活动中，因押金返还、住房维修、住房腾退等产生纠纷的，由出租人和承租人协商解决；协商不成的，可以依法申请调解、仲裁或者提起诉讼。",
+            "bm25_rank": 2,
+            "vector_rank": null,
+            "trap_rank": null,
+            "rrf_score": 0.016129
+          },
+          {
+            "chunk_id": "civil_code-704",
+            "law_name": "中华人民共和国民法典",
+            "article_no": "第七百零四条",
+            "content": "租赁合同的内容一般包括租赁物的名称、数量、用途、租赁期限、租金及其支付期限和方式、租赁物维修等条款。",
+            "bm25_rank": 3,
+            "vector_rank": null,
+            "trap_rank": null,
+            "rrf_score": 0.015873
+          }
+        ],
+        "rule_findings": [],
+        "verifier": {
+          "passed": true,
+          "retried": false,
+          "issues": [],
+          "removed_citations": [],
+          "level_upgraded": false
+        },
+        "raw_citations": [
+          {
+            "law_name": "中华人民共和国民法典",
+            "article_no": "第七百一十二条",
+            "chunk_id": null,
+            "content": null
+          }
+        ],
+        "latency_ms": 0,
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 50
+        }
+      }
+    }
+  },
+  {
+    "event": "missing_clauses",
+    "data": {
+      "items": [
+        {
+          "item_id": "rental_deposit_refund_deadline",
+          "name": "押金退还具体期限与条件",
+          "why": "未明确约定退租后几日内退还押金及合法扣除范围，退租时极易被房东或中介无限期拖延。",
+          "suggestion": "补充“租赁期满或依法解除且结清费用后，甲方应于 3 个工作日内全额无息退还押金”。",
+          "severity": "medium"
+        },
+        {
+          "item_id": "rental_repair_responsibility",
+          "name": "房屋主体与家电维修责任划分",
+          "why": "未明确非人为损坏由谁出钱维修，遇到水管漏水、空调故障等大额修理费时易扯皮。",
+          "suggestion": "明确“房屋主体结构、门窗水电管线及现有家电的自然故障由出租人负责维修并承担费用；因承租人使用不当造成的损坏由承租人修复”。",
+          "severity": "medium"
+        },
+        {
+          "item_id": "rental_health_safety_termination",
+          "name": "甲醛或安全隐患无责解约权",
+          "why": "缺乏房屋权属核验和空气质量/安全隐患退租保障，入住后发现串串房或甲醛超标难以顺利止损。",
+          "suggestion": "要求查验房产证/原房东授权转租书，并约定“房屋空气质量或消防设施不符合国家居住标准的，承租人有权随时解除合同并要求退还全部押金及剩余租金”。",
+          "severity": "low"
+        }
+      ]
+    }
+  },
+  {
+    "event": "summary",
+    "data": {
+      "overall_risk": "high",
+      "counts": {
+        "high": 1,
+        "medium": 1,
+        "low": 0,
+        "safe": 3
+      },
+      "usage": {
+        "prompt_tokens": 300,
+        "completion_tokens": 150
+      },
+      "latency_ms": 17
+    }
+  },
+  {
+    "event": "done",
+    "data": {}
+  }
+]
