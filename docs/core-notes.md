@@ -135,10 +135,23 @@ _待 Task 19 完成后补充。_
   - 缺失条款检出 `rental_deposit_refund_deadline`；整体风险 `high`（`high=5, medium=2, low=0, safe=8`）
 - **性能与成本**：`prompt_tokens=7,755`、`completion_tokens=3,477`，合计 **`11,232` Tokens**（落在 8k~18k 预期区间），端到端耗时 **`39,825 ms`**（约 39.8s）。
 
-### 3. Task 11/12：视觉解析与追问真实冒烟阻塞记录（2026-12-09）
-- **离线验证**：`POST /api/v1/followup` 与 `POST /api/v1/parse/vision` 的离线单元测试、流式 SSE / 文件拦截校验与 `ruff check .` 均已全量通过（`89 passed`）。
-- **线上真实冒烟阻塞**：使用当前硅基流动 Key 调用 `/api/v1/parse/vision` 与 `/api/v1/followup` 时，因前期向量预计算与 Task 10 全链路审查冒烟消耗完账户额度，硅基流动全线模型（含 `Qwen/Qwen3-VL-32B-Instruct`、`Qwen/Qwen3-VL-8B-Instruct`、`Qwen/Qwen2.5-7B-Instruct` 等）均返回 **`HTTP 402` (`code=30001: Sorry, your account balance is insufficient`)**；待账户充值或补充阿里云百炼 / 其他平台 Key 后，在 Task 18 / Week 4 Eval 前补跑视觉转录与追问 tool calling 真实冒烟。
-- **探测到的硅基流动当前可用视觉模型 ID**（来自 `GET /v1/models`，供 Week 3 前端 BYOK 预设列表参考）：`Qwen/Qwen3-VL-32B-Instruct`、`Qwen/Qwen3-VL-8B-Instruct`、`PaddlePaddle/PaddleOCR-VL-1.5`、`deepseek-ai/DeepSeek-OCR`。
+### 3. Task 12：扫描件/拍照视觉解析真实冒烟（2026-12-09）
+- **测试输入**：1 张白底黑字中文租房合同测试截图（含标题与第一~三条文本，`960x420` PNG，`23.6 KB`）
+- **平台与模型**：硅基流动 `Qwen/Qwen3-VL-32B-Instruct`
+- **探测到的硅基流动可用视觉模型列表**：`Qwen/Qwen3-VL-32B-Instruct`、`Qwen/Qwen3-VL-8B-Instruct`、`PaddlePaddle/PaddleOCR-VL-1.5`、`deepseek-ai/DeepSeek-OCR`（注：该平台当前未上架 `Qwen2.5-VL` 系列，Week 3 前端 BYOK 默认预设可首选 `Qwen/Qwen3-VL-32B-Instruct`）
+- **实测返回与核对**：
+  - `POST /api/v1/parse/vision`：`HTTP 200`，端到端耗时 **`3,667 ms`**（约 3.7s）
+  - Token 消耗：`prompt_tokens=512`、`completion_tokens=111`，合计 **`623` Tokens**
+  - **逐字核对结论**：标题、起止日期（`2026 年 12 月 10 日` ~ `2027 年 12 月 9 日`）、月租金 `3200 元`、押金 `6400 元`、`提前退租，押金不予退还`、以及`百分之五收取滞纳金` **100% 逐字准确还原**，无漏段、无脑补、无多余解释文本。
+
+### 4. Task 11：单条款多轮追问 Agent 真实冒烟（2026-12-09）
+- **测试场景**：`contract_type="rental"`，针对「提前退租押金不予退还」追问合法性与主张依据
+- **平台与模型**：硅基流动 `Qwen/Qwen2.5-72B-Instruct`
+- **实测观测**：
+  - `POST /api/v1/followup`：`HTTP 200`，`errors=[]`，流式事件顺序正常
+  - 真实触发 1 次 tool call：`search_legal_kb({'query': '押金不予退还', 'domain': 'rental'})`
+  - 回答精准援引知识库原文《住房租赁条例》第十条（无正当理由不得扣减押金）及《中华人民共和国民法典》第五百八十五条，流式输出 **453 字**
+  - Token 消耗：`prompt_tokens=1,625`、`completion_tokens=520`，合计 **`2,145` Tokens**（含工具轮 + 流式首轮累计），总耗时 **`27,006 ms`**（约 27.0s）。
 
 ---
 
