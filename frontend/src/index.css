@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* 模态对话框打开时阻止背后页面滚动链（不覆写 dialog 默认 display 以保留关闭隐藏语义） */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(15 23 42 / 0.45);
+}
+
+/* 原生手风琴折叠箭头随 open 状态旋转 */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@keyframes clause-flash {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(37 99 235 / 0);
+  }
+  30%,
+  70% {
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 0.45);
+  }
+}
+
+.clause-flash {
+  animation: clause-flash 1.2s ease-in-out;
+}

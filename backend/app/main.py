@@ -1,9 +1,11 @@
 import asyncio
 import logging
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.routes_audit import router as audit_router
 from app.api.routes_misc import router as misc_router
@@ -20,7 +22,7 @@ def _install_log_filter() -> None:
         root_logger.addFilter(SecretRedactingFilter())
 
 
-def create_app() -> FastAPI:
+def create_app(static_dir: Path | None = None) -> FastAPI:
     """创建并配置 FastAPI 应用实例。"""
     settings = get_settings()
     logging.basicConfig(level=getattr(logging, settings.log_level.upper(), logging.INFO))
@@ -58,4 +60,28 @@ def create_app() -> FastAPI:
     app.include_router(misc_router)
     app.include_router(audit_router)
     app.include_router(parse_router)
+
+    static_root = static_dir if static_dir is not None else (Path(__file__).resolve().parent / "static")
+    index_file = static_root / "index.html"
+    if index_file.is_file():
+        assets_dir = static_root / "assets"
+        if assets_dir.is_dir():
+            app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
+
+        resolved_root = static_root.resolve()
+
+        @app.get("/{full_path:path}", include_in_schema=False)
+        async def _spa_fallback(full_path: str) -> FileResponse:
+            clean = full_path.lstrip("/")
+            if clean == "api" or clean.startswith("api/"):
+                raise HTTPException(
+                    status_code=404,
+                    detail={"code": "not_found", "message": "接口不存在"},
+                )
+            if clean:
+                candidate = (resolved_root / clean).resolve()
+                if candidate.is_relative_to(resolved_root) and candidate.is_file():
+                    return FileResponse(candidate)
+            return FileResponse(index_file)
+
     return app
