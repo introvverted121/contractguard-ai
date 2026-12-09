@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+backend/app/static/
+frontend/dist/
+backend/eval/reports/*.raw.jsonl
+.superpowers/
