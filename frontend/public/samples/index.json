@@ -1,0 +1,26 @@
+[
+  {
+    "sample_id": "rental_trap_01",
+    "title": "黑心中介租房陷阱合同（押金没收 + 甲醛免责 + 自然损耗转嫁）",
+    "subtitle": "含押二付三、无条件没收押金与 3 个月违约金、自然损耗转嫁、甲醛免责、随时入室、断水断电",
+    "contract_type": "rental"
+  },
+  {
+    "sample_id": "labor_trap_01",
+    "title": "应届生高危劳动合同（1 年期 6 个月试用期 + 70% 薪资 + 违法培训违约金）",
+    "subtitle": "含试用期超限、试用工资低于 80% 红线、离职高额违约金、24 个月无补偿竞业、试用不缴社保",
+    "contract_type": "labor"
+  },
+  {
+    "sample_id": "internship_trap_01",
+    "title": "在校生高危实习协议（扣证收费 + 离职扣补贴 + 工伤免责 + 全职排班预警）",
+    "subtitle": "验证不误套劳动合同法试用期，精准识别扣证、退缩赔款、工伤免责与伪装劳动关系",
+    "contract_type": "internship"
+  },
+  {
+    "sample_id": "clean_rental_01",
+    "title": "规范合规租房合同对照组（测试低误报克制能力）",
+    "subtitle": "押一付一、3 个工作日退押金、自然损耗免责、甲方主体维修、空气质量合格保障",
+    "contract_type": "rental"
+  }
+]

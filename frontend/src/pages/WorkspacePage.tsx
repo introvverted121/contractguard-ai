@@ -7,9 +7,11 @@ import { FollowUpDrawer } from "../components/FollowUpDrawer";
 import { InputPanel } from "../components/InputPanel";
 import { RedactionReview } from "../components/RedactionReview";
 import { ResultPanel } from "../components/ResultPanel";
+import { SampleGallery } from "../components/SampleGallery";
 import { SummaryBar } from "../components/SummaryBar";
 import { ApiError, negotiate, streamAudit } from "../lib/api/client";
 import { createByokStore, type ByokConfig } from "../lib/byok/store";
+import { replay, type SampleRecording } from "../lib/replay/replayer";
 import { auditReducer, initialAuditState } from "../state/auditReducer";
 import type { ClauseAudit, ContractType } from "../types/events";
 
@@ -23,6 +25,7 @@ export function WorkspacePage() {
   const [stage, setStage] = useState<Stage>("input");
   const [rawText, setRawText] = useState("");
   const [contractType, setContractType] = useState<ContractType>("rental");
+  const [replayMeta, setReplayMeta] = useState<{ title: string } | null>(null);
   const [state, dispatch] = useReducer(auditReducer, initialAuditState);
 
   const [activeClauseId, setActiveClauseId] = useState<string | null>(null);
@@ -71,6 +74,7 @@ export function WorkspacePage() {
     abortRef.current = ac;
 
     setContractType(type);
+    setReplayMeta(null);
     setStage("result");
     setActiveClauseId(null);
     setActionToast(null);
@@ -97,6 +101,31 @@ export function WorkspacePage() {
     }
   };
 
+  const handleStartReplay = async (sample: SampleRecording) => {
+    abortRef.current?.abort();
+    const ac = new AbortController();
+    abortRef.current = ac;
+
+    setContractType(sample.contract_type);
+    setReplayMeta({ title: sample.title });
+    setStage("result");
+    setActiveClauseId(null);
+    setActionToast(null);
+    dispatch({ type: "start" });
+
+    try {
+      await replay(
+        sample,
+        (ev) => dispatch({ type: "event", event: ev }),
+        { speed: 1.5, maxGapMs: 800, signal: ac.signal },
+      );
+    } catch {
+      if (!ac.signal.aborted) {
+        dispatch({ type: "fail", message: "离线样例回放中断。" });
+      }
+    }
+  };
+
   const handleStopStream = () => {
     abortRef.current?.abort();
     dispatch({ type: "fail", message: "已由用户手动中止审查。" });
@@ -105,6 +134,7 @@ export function WorkspacePage() {
   const handleResetToInput = () => {
     abortRef.current?.abort();
     dispatch({ type: "reset" });
+    setReplayMeta(null);
     setActiveClauseId(null);
     setActionToast(null);
     setStage("input");
@@ -191,6 +221,7 @@ export function WorkspacePage() {
               setRawText(txt);
               setStage("redaction");
             }}
+            sampleGallery={<SampleGallery onSelectSample={handleStartReplay} />}
           />
         )}
 
@@ -209,7 +240,8 @@ export function WorkspacePage() {
             <SummaryBar
               state={state}
               contractType={contractType}
-              isReplay={false}
+              isReplay={replayMeta !== null}
+              replayTitle={replayMeta?.title}
               onStopStream={handleStopStream}
               onResetToInput={handleResetToInput}
             />

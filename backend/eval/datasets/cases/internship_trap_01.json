@@ -1,0 +1,37 @@
+{
+  "id": "internship_trap_01",
+  "category": "internship_traps",
+  "contract_type": "internship",
+  "title": "在校生高危实习协议（扣证收费 + 离职扣补贴 + 工伤免责 + 全职排班预警）",
+  "subtitle": "验证不误套劳动合同法试用期，精准识别扣证、退缩赔款、工伤免责与伪装劳动关系",
+  "text": "大学生实习协议\n甲方（实习单位）：[用人单位名称]\n乙方（实习生）：[实习生姓名]（在读大学生，尚未毕业）\n\n第一条 乙方在甲方产品运营部门实习，实习期为 2027 年 3 月 1 日至 2027 年 8 月 31 日，每月按约定发放实习补贴 3000 元。\n第二条 为便于管理，乙方报到时须缴纳实习押金 1000 元，并将学生证原件交由甲方人事部门暂行保管，实习结束离职时退还。\n第三条 乙方每周须全职出勤五天半，每周工作总时长 45 小时，并须服从项目加班安排。\n第四条 乙方承诺至少实习满六个月；若乙方因个人学业或求职原因提前退出实习，则已出勤期间尚未发放的全部实习补贴予以扣除，不予发放，且须按每月 1500 元标准向甲方支付违约金。\n第五条 实习期间乙方如在办公场所或上下班途中发生意外事故或人身伤害，甲方及学校均不承担任何医疗及赔偿责任，全部后果由乙方自行承担。\n第六条 实习期间乙方应保守甲方商业秘密，遵守日常考勤与信息安全规范。\n第七条 本协议一式两份，甲乙双方各执一份，自签字之日起生效。",
+  "expected": [
+    {
+      "anchor": "须缴纳实习押金 1000 元，并将学生证原件交由甲方人事部门暂行保管",
+      "min_level": "high",
+      "expected_chunk_ids": ["vocational_internship_rules-20", "civil_code-497"],
+      "note": "严禁收取实习押金及扣押学生证等证件"
+    },
+    {
+      "anchor": "尚未发放的全部实习补贴予以扣除，不予发放，且须按每月 1500 元标准向甲方支付违约金",
+      "min_level": "medium",
+      "expected_chunk_ids": ["civil_code-497", "civil_code-585"],
+      "note": "克扣已出勤补贴及对实习生约定高额退出违约金"
+    },
+    {
+      "anchor": "甲方及学校均不承担任何医疗及赔偿责任",
+      "min_level": "high",
+      "expected_chunk_ids": ["civil_code-506"],
+      "note": "人身伤害免责格式条款无效"
+    }
+  ],
+  "acceptable_extra": [
+    "每周工作总时长 45 小时"
+  ],
+  "expected_rule_ids": [
+    "internship_documents_or_deposit",
+    "internship_withhold_stipend",
+    "internship_fulltime_warning",
+    "injury_exemption_void"
+  ]
+}

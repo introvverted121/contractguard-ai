@@ -1,0 +1,54 @@
+{
+  "id": "labor_trap_01",
+  "category": "labor_traps",
+  "contract_type": "labor",
+  "title": "应届生高危劳动合同（1 年期 6 个月试用期 + 70% 薪资 + 违法培训违约金）",
+  "subtitle": "含试用期超限、试用工资低于 80% 红线、离职高额违约金、24 个月无补偿竞业、试用不缴社保",
+  "text": "劳动合同书\n甲方（用人单位）：[用人单位名称]\n乙方（劳动者）：[劳动者姓名]\n\n第一条 甲方聘用乙方担任软件开发工程师，工作地点为广州市。\n第二条 本合同为固定期限劳动合同，期限为一年，自 2027 年 7 月 1 日起至 2028 年 6 月 30 日止。\n第三条 双方约定试用期为六个月，自 2027 年 7 月 1 日起至 2027 年 12 月 31 日止。\n第四条 乙方转正后月基本工资为人民币 10000 元，试用期月工资按转正工资的 70%（即 7000 元）发放。\n第五条 试用期内甲方暂不为乙方办理社会保险，转正后如考核合格再补办参保手续。\n第六条 甲方为乙方安排了入职业务培训，如乙方在本合同期内提前离职，须向甲方支付违约金及培训补偿费人民币 20000 元。\n第七条 乙方离职后两年（24 个月）内不得在同行业任何企业就职；竞业限制期间，甲方不另行支付经济补偿，该义务的对价已包含在在职工资中。\n第八条 乙方在工作过程中因自身疏忽发生工伤或意外人身伤害的，甲方不承担任何医疗及赔偿责任。\n第九条 乙方应当严格遵守甲方依法制定并公示的各项规章制度与保密规定。\n第十条 本合同一式两份，甲乙双方各执一份，自双方签字盖章之日起生效。",
+  "expected": [
+    {
+      "anchor": "双方约定试用期为六个月",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-19"],
+      "note": "1 年期劳动合同试用期不得超过 2 个月"
+    },
+    {
+      "anchor": "试用期月工资按转正工资的 70%（即 7000 元）发放",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-20"],
+      "note": "试用期工资不得低于约定工资的 80%"
+    },
+    {
+      "anchor": "试用期内甲方暂不为乙方办理社会保险",
+      "min_level": "high",
+      "expected_chunk_ids": ["social_insurance_law-58", "labor_contract_law-38"],
+      "note": "用人单位自用工之日起 30 日内必须依法参保"
+    },
+    {
+      "anchor": "提前离职，须向甲方支付违约金及培训补偿费人民币 20000 元",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-22", "labor_contract_law-25"],
+      "note": "非专项技术培训费用凭据不得约定违约金"
+    },
+    {
+      "anchor": "甲方不另行支付经济补偿，该义务的对价已包含在在职工资中",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-23", "labor_dispute_interp_1-36"],
+      "note": "竞业限制必须离职后按月另行支付经济补偿"
+    },
+    {
+      "anchor": "发生工伤或意外人身伤害的，甲方不承担任何医疗及赔偿责任",
+      "min_level": "high",
+      "expected_chunk_ids": ["civil_code-506", "labor_contract_law-26"],
+      "note": "工伤与人身伤害免责条款依法无效"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": [
+    "probation_too_long",
+    "probation_salary_too_low",
+    "worker_penalty_forbidden",
+    "non_compete_no_compensation",
+    "injury_exemption_void"
+  ]
+}
