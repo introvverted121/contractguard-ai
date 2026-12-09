@@ -2,6 +2,18 @@
 
 本文档沉淀 6 个核心模块的工程原理、关键设计取舍、面试高频追问及真实冒烟数据记录。
 
+## 0. 6 大核心模块代码规模统计（全部 ≤ 350 行）
+
+| 模块路径 | 职责摘要 | 实际行数 |
+|---|---|---:|
+| `backend/app/core/splitter.py` | 四级中文条款结构化切分与绝对偏移不变式 | 186 |
+| `backend/app/core/retriever.py` | 法条级 BM25 + 静态向量 + 陷阱图谱 RRF 融合与单 Key 降级 | 229 |
+| `backend/app/core/rule_tools.py` | 租房 / 正式劳动 / 在校实习三域确定性法规规则引擎 | 298 |
+| `backend/app/core/verifier.py` | 法条白名单、原文子串偏移与规则冲突三重校验及定向重试 | 200 |
+| `backend/app/core/orchestrator.py` | 两阶段粗筛 + 并发精审状态机与单条故障隔离 SSE 推送 | 324 |
+| `backend/eval/runner.py` | 三组消融评测编排、逐用例指标采集与 `.raw.jsonl` 归因导出 | 245 |
+| **合计** | **6 个核心 Python 模块** | **1,482** |
+
 ---
 
 ## 1. `splitter.py` — 合同结构化条款切分与偏移映射
@@ -185,6 +197,15 @@
   - 全部 4 份实习协议及 `adversarial_04` 对《劳动合同法》第十九/二十条误援引数为 **`0`**。
 - **重录前端样例 `labor_trap_01.json`**：
   - 修复原 `c006` 漏报后重新录制，产出 `high=5, medium=1, low=0, safe=5`（`c006` 精准检出 `illegal_worker_penalty`，`c002` 正常期限归回 `safe`），6/6 条深审 `citation_verified=True`，消耗 **`9,313` Tokens**，总耗时 **`35,149 ms`**。
+
+### 6. Task 21：本地生产形态单进程与真实 SSE 流式验收（2026-12-09）
+- **启动预热与服务状态**：在 `app.main:create_app` 启动期执行 `jieba` 词典预热（加载缓存耗时 `0.354 s`），服务监听 `http://127.0.0.1:7860`，`GET /api/v1/health` 返回 `200 {"status": "ok", "kb_chunks": 87}`。
+- **真实短合同 SSE 流式接口实测**（`POST /api/v1/audit`，硅基流动 `Qwen/Qwen2.5-72B-Instruct` + `BAAI/bge-m3`）：
+  - 响应状态 `200`，响应头 `X-Accel-Buffering: no`；
+  - 8 个事件按阶段逐条实时到达：`meta` (`0.43s`) → `clauses` (`0.43s`) → `triage` (`10.26s`) → `safe_clauses` (`10.30s`) → `clause_result` (`27.13s`) → `missing_clauses`/`summary`/`done` (`27.14s`)。
+- **浏览器端到端验收**（`1440×900` 桌面视口）：
+  - `/` 首页离线回放 `labor_trap_01` 汇总与双栏分屏正常，滚动 `1200px` 左侧原文容器保持 `sticky` 固定（`y=92.8` 不随右侧滚动漂移），双向点击定位高亮流畅；
+  - `/eval` 直接访问及页面刷新均返回 `200`（SPA 回退不 404），27 份数据集分布、消融条形图/表格、Badcase 对比及 5 条迭代记录（Round 0~4）完整渲染，零控制台报错。
 
 ---
 
