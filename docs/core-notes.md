@@ -135,6 +135,11 @@ _待 Task 19 完成后补充。_
   - 缺失条款检出 `rental_deposit_refund_deadline`；整体风险 `high`（`high=5, medium=2, low=0, safe=8`）
 - **性能与成本**：`prompt_tokens=7,755`、`completion_tokens=3,477`，合计 **`11,232` Tokens**（落在 8k~18k 预期区间），端到端耗时 **`39,825 ms`**（约 39.8s）。
 
+### 3. Task 11/12：视觉解析与追问真实冒烟阻塞记录（2026-12-09）
+- **离线验证**：`POST /api/v1/followup` 与 `POST /api/v1/parse/vision` 的离线单元测试、流式 SSE / 文件拦截校验与 `ruff check .` 均已全量通过（`89 passed`）。
+- **线上真实冒烟阻塞**：使用当前硅基流动 Key 调用 `/api/v1/parse/vision` 与 `/api/v1/followup` 时，因前期向量预计算与 Task 10 全链路审查冒烟消耗完账户额度，硅基流动全线模型（含 `Qwen/Qwen3-VL-32B-Instruct`、`Qwen/Qwen3-VL-8B-Instruct`、`Qwen/Qwen2.5-7B-Instruct` 等）均返回 **`HTTP 402` (`code=30001: Sorry, your account balance is insufficient`)**；待账户充值或补充阿里云百炼 / 其他平台 Key 后，在 Task 18 / Week 4 Eval 前补跑视觉转录与追问 tool calling 真实冒烟。
+- **探测到的硅基流动当前可用视觉模型 ID**（来自 `GET /v1/models`，供 Week 3 前端 BYOK 预设列表参考）：`Qwen/Qwen3-VL-32B-Instruct`、`Qwen/Qwen3-VL-8B-Instruct`、`PaddlePaddle/PaddleOCR-VL-1.5`、`deepseek-ai/DeepSeek-OCR`。
+
 ---
 
 ## 待补来源

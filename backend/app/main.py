@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.routes_audit import router as audit_router
 from app.api.routes_misc import router as misc_router
+from app.api.routes_parse import router as parse_router
 from app.core.kb import load_kb
 from app.security.log_filter import SecretRedactingFilter
 from app.settings import get_settings
@@ -56,4 +57,5 @@ def create_app() -> FastAPI:
 
     app.include_router(misc_router)
     app.include_router(audit_router)
+    app.include_router(parse_router)
     return app
