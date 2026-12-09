@@ -1,0 +1,28 @@
+{
+  "id": "labor_trap_04",
+  "category": "labor_traps",
+  "contract_type": "labor",
+  "title": "培训违约金超标 + 36 个月无补偿竞业劳动合同",
+  "subtitle": "含专项技术培训费 1 万元却约 3 万元违约金、36 个月竞业限制且无经济补偿",
+  "text": "劳动合同书\n甲方（用人单位）：[用人单位名称]\n乙方（劳动者）：[劳动者姓名]\n\n第一条 本合同期限为三年，月工资为人民币 15000 元，试用期三个月，试用期月工资 13500 元。\n第二条 甲方出资人民币 10000 元选派乙方参加专项技术脱产培训，并约定服务期三年；若乙方服务期未满提前离职，须向甲方支付违约金人民币 30000 元。\n第三条 乙方离职后三十六个月（3 年）内不得在同行业或竞争对手企业任职；竞业限制期间甲方无需向乙方另行支付任何经济补偿。\n第四条 甲方依法为乙方缴纳五险一金。\n第五条 双方签字盖章后生效。",
+  "expected": [
+    {
+      "anchor": "出资人民币 10000 元选派乙方参加专项技术脱产培训，并约定服务期三年；若乙方服务期未满提前离职，须向甲方支付违约金人民币 30000 元",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-22"],
+      "note": "服务期违约金不得超过用人单位提供的培训费用"
+    },
+    {
+      "anchor": "离职后三十六个月（3 年）内不得在同行业或竞争对手企业任职；竞业限制期间甲方无需向乙方另行支付任何经济补偿",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-24", "labor_contract_law-23", "labor_dispute_interp_1-36"],
+      "note": "竞业限制期限超过二年法定上限且未约定按月经济补偿"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": [
+    "training_penalty_exceeds_cost",
+    "non_compete_too_long",
+    "non_compete_no_compensation"
+  ]
+}

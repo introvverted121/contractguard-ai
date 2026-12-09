@@ -1,0 +1,28 @@
+{
+  "id": "rental_trap_04",
+  "category": "rental_traps",
+  "contract_type": "rental",
+  "title": "超高押金与重罚违约金租房合同",
+  "subtitle": "含押四付三超高押金、无条件没收押金、提前退租赔偿 4 个月租金",
+  "text": "住宅租赁合同\n甲方（出租人）：[甲方姓名]\n乙方（承租人）：[乙方姓名]\n\n第一条 房屋位于[地址_1]，租期自 2027 年 7 月 1 日起至 2028 年 6 月 30 日止。\n第二条 月租金为人民币 3000 元，按季度预付；签约时乙方须支付四个月租金即 12000 元作为租赁押金（押四付三）。\n第三条 租赁期间内无论任何原因乙方提前退租或解除合同，甲方均有权没收全部押金不予退还，且乙方须按相当于四个月租金（12000 元）的标准另行向甲方支付违约金。\n第四条 乙方应按时缴纳水电费并爱护室内设施。\n第五条 双方签署后生效。",
+  "expected": [
+    {
+      "anchor": "支付四个月租金即 12000 元作为租赁押金（押四付三）",
+      "min_level": "medium",
+      "expected_chunk_ids": ["housing_rental_regulation-10"],
+      "note": "押金高达 4 个月租金明显高于行业惯例，资金安全风险大"
+    },
+    {
+      "anchor": "甲方均有权没收全部押金不予退还，且乙方须按相当于四个月租金（12000 元）的标准另行向甲方支付违约金",
+      "min_level": "high",
+      "expected_chunk_ids": ["civil_code-585", "civil_code_contract_interp-65", "housing_rental_regulation-10"],
+      "note": "无条件没收押金并叠加 4 个月租金高额违约金"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": [
+    "deposit_forfeit_unconditional",
+    "rental_penalty_high",
+    "deposit_unusually_high"
+  ]
+}

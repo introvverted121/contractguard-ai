@@ -70,12 +70,15 @@ def check_probation_compliance(facts: GlobalFacts) -> list[RuleFinding]:
     term, prob = facts.contract_term_months, facts.probation_months
 
     if prob is not None and prob > 0:
+        prob_fields: tuple[str, ...] = (
+            ("probation_months",) if _sources(facts, "probation_months") else ("contract_term_months", "probation_months")
+        )
         if term is not None and term < 3 and not facts.open_ended:
             findings.append(_make_finding(
                 facts, "probation_not_allowed", "high", "statute",
                 f"劳动合同期限为 {term:g} 个月（不满 3 个月），依法不得约定试用期（当前约定 {prob:g} 个月）。",
                 [(_LABOR_LAW, "第十九条")], {"contract_term_months": term, "probation_months": prob},
-                ("contract_term_months", "probation_months"),
+                prob_fields,
             ))
         else:
             max_prob: float | None = 6.0 if facts.open_ended else None
@@ -87,18 +90,21 @@ def check_probation_compliance(facts: GlobalFacts) -> list[RuleFinding]:
                     f"约定试用期 {prob:g} 个月超过法定上限 {max_prob:g} 个月。",
                     [(_LABOR_LAW, "第十九条")],
                     {"contract_term_months": term, "open_ended": facts.open_ended, "probation_months": prob, "max_allowed_months": max_prob},
-                    ("contract_term_months", "probation_months"),
+                    prob_fields,
                 ))
 
     reg_sal, prob_sal = facts.regular_salary, facts.probation_salary
     if reg_sal is not None and reg_sal > 0 and prob_sal is not None and prob_sal < 0.8 * reg_sal:
         min_legal = round(0.8 * reg_sal, 2)
+        sal_fields: tuple[str, ...] = (
+            ("probation_salary",) if _sources(facts, "probation_salary") else ("regular_salary", "probation_salary")
+        )
         findings.append(_make_finding(
             facts, "probation_salary_too_low", "high", "statute",
             f"试用期工资（{prob_sal:g}）低于转正约定工资的 80%（法定底线 {min_legal:g}）。",
             [(_LABOR_LAW, "第二十条")],
             {"regular_salary": reg_sal, "probation_salary": prob_sal, "min_legal_80_percent": min_legal},
-            ("regular_salary", "probation_salary"),
+            sal_fields,
         ))
     return findings
 
@@ -109,7 +115,17 @@ def check_labor_penalty_compliance(facts: GlobalFacts) -> list[RuleFinding]:
     has_training = facts.training_cost is not None and facts.training_cost > 0
     has_nc = facts.non_compete_months is not None and facts.non_compete_months > 0
 
-    if facts.worker_penalty_clause is True and not has_training and not has_nc:
+    penalty_cids = set(_sources(facts, "worker_penalty_clause", "penalty_amount"))
+    training_cids = set(_sources(facts, "training_cost"))
+    nc_cids = set(_sources(facts, "non_compete_months"))
+    covered_by_training = has_training and (
+        not penalty_cids or not training_cids or bool(penalty_cids & training_cids)
+    )
+    covered_by_nc = has_nc and (
+        not penalty_cids or not nc_cids or bool(penalty_cids & nc_cids)
+    )
+
+    if facts.worker_penalty_clause is True and not covered_by_training and not covered_by_nc:
         findings.append(_make_finding(
             facts, "illegal_worker_penalty", "high", "statute",
             "除专项技术培训服务期和竞业限制外，用人单位不得与劳动者约定由劳动者承担违约金。",

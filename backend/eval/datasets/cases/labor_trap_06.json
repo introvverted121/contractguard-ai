@@ -1,0 +1,32 @@
+{
+  "id": "labor_trap_06",
+  "category": "labor_traps",
+  "contract_type": "labor",
+  "title": "空白合同 + 拖延半年签合同 + 违法离职违约金劳动合同",
+  "subtitle": "含空白处由甲方填写、入职满半年补签书面合同、无专项培训却约 15000 元离职违约金",
+  "text": "劳动意向及用工协议\n甲方（用人单位）：[用人单位名称]\n乙方（劳动者）：[劳动者姓名]\n\n第一条 乙方入职甲方担任前端开发工程师，月薪人民币 10000 元。\n第二条 本协议先作为入职凭证，待乙方入职满半年且考核通过后，再由双方补签正式书面劳动合同；过渡期内暂不签订书面合同。\n第三条 本协议中薪资构成、工作期限及考核细则等空白处由甲方后续单方填写补充，乙方签字即视为认可。\n第四条 乙方在入职一年内因个人原因提前离职的，须向甲方支付离职违约金人民币 15000 元，从末月工资中直接扣除。\n第五条 双方争议应先行协商。",
+  "expected": [
+    {
+      "anchor": "待乙方入职满半年且考核通过后，再由双方补签正式书面劳动合同；过渡期内暂不签订书面合同",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-10", "labor_contract_law-82"],
+      "note": "建立劳动关系满一个月未订立书面劳动合同依法应支付二倍工资"
+    },
+    {
+      "anchor": "空白处由甲方后续单方填写补充，乙方签字即视为认可",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-26", "civil_code-497"],
+      "note": "空白合同由用人单位单方补填涉嫌欺诈或显失公平"
+    },
+    {
+      "anchor": "提前离职的，须向甲方支付离职违约金人民币 15000 元",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-25", "labor_contract_law-22"],
+      "note": "无专项技术培训服务期或竞业限制，不得约定劳动者违约金"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": [
+    "illegal_worker_penalty"
+  ]
+}

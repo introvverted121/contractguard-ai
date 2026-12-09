@@ -1,0 +1,33 @@
+{
+  "id": "internship_trap_03",
+  "category": "internship_traps",
+  "contract_type": "internship",
+  "title": "不对等解约 + 退缩罚金 + 扣发全部补贴实习协议",
+  "subtitle": "含单方随时解约、学生提前退出赔 5000 元违约金并扣发已出勤补贴、最终解释权归甲方",
+  "text": "大学生实习协议\n甲方（实习单位）：[用人单位名称]\n乙方（实习生）：[实习生姓名]（在读学生，尚未毕业）\n\n第一条 乙方在甲方市场部实习，约定实习期三个月，每月按出勤天数核算发放补贴 2800 元，每周出勤三天（24 小时）。\n第二条 实习期间乙方不得因任何原因提前退出；若乙方提前结束实习，则未发放的全部已出勤实习补贴予以清零扣发。\n第三条 乙方若未完成三个月实习期，还须向甲方赔偿违约金人民币 5000 元。\n第四条 甲方可根据业务情况随时单方解除本协议而无需提前通知或承担责任，本协议全部条款最终解释权归甲方所有。\n第五条 乙方应爱护办公设备并遵守信息安全制度。",
+  "expected": [
+    {
+      "anchor": "不得因任何原因提前退出；若乙方提前结束实习，则未发放的全部已出勤实习补贴予以清零扣发",
+      "min_level": "medium",
+      "expected_chunk_ids": ["civil_code-497", "vocational_internship_rules-18"],
+      "note": "扣发已出勤报酬且剥夺学生合理退出权属于不合理格式条款"
+    },
+    {
+      "anchor": "未完成三个月实习期，还须向甲方赔偿违约金人民币 5000 元",
+      "min_level": "medium",
+      "expected_chunk_ids": ["civil_code-585", "civil_code-497"],
+      "note": "对在校实习生约定高额单方违约金显失公平且可依法主张调减或无效"
+    },
+    {
+      "anchor": "随时单方解除本协议而无需提前通知或承担责任，本协议全部条款最终解释权归甲方所有",
+      "min_level": "medium",
+      "expected_chunk_ids": ["civil_code-496", "civil_code-497", "civil_code-151"],
+      "note": "单位随时免责解约与学生退缩重罚构成权利义务严重失衡"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": [
+    "internship_withhold_stipend",
+    "internship_penalty_on_student"
+  ]
+}

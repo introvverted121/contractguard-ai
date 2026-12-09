@@ -1,0 +1,30 @@
+{
+  "id": "labor_trap_05",
+  "category": "labor_traps",
+  "contract_type": "labor",
+  "title": "放弃社保折现 + 免费加班 + 单方调岗降薪劳动合同",
+  "subtitle": "含自愿放弃社保每月补贴 500 元、大小周不计加班费、公司随时调岗降薪",
+  "text": "劳动合同书\n甲方（用人单位）：[用人单位名称]\n乙方（劳动者）：[劳动者姓名]\n\n第一条 本合同期限三年，月工资 11000 元，试用期三个月，试用期工资 9500 元。\n第二条 乙方声明自愿放弃缴纳社会保险，甲方每月随工资发放 500 元社保补贴折现，因未参保产生的风险由乙方自行承担。\n第三条 甲方实行大小周工作制，乙方承诺自愿配合加班并放弃加班费请求权，前述月薪已包含全部平时及周末加班报酬。\n第四条 根据经营需要或绩效考核，甲方有权随时单方调整乙方的工作岗位、工作地点及薪资标准，乙方须无条件服从。\n第五条 乙方应保守甲方商业秘密。",
+  "expected": [
+    {
+      "anchor": "声明自愿放弃缴纳社会保险，甲方每月随工资发放 500 元社保补贴折现",
+      "min_level": "high",
+      "expected_chunk_ids": ["social_insurance_law-4", "social_insurance_law-58", "labor_contract_law-38"],
+      "note": "依法参加社会保险是法定义务，自愿放弃社保协议无效"
+    },
+    {
+      "anchor": "承诺自愿配合加班并放弃加班费请求权，前述月薪已包含全部平时及周末加班报酬",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-26", "labor_contract_law-30"],
+      "note": "免除用人单位支付加班费法定责任的条款无效"
+    },
+    {
+      "anchor": "甲方有权随时单方调整乙方的工作岗位、工作地点及薪资标准，乙方须无条件服从",
+      "min_level": "medium",
+      "expected_chunk_ids": ["labor_contract_law-17", "labor_contract_law-38"],
+      "note": "工作岗位、地点与报酬系劳动合同必备条款，不得任意单方降薪调岗"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": []
+}

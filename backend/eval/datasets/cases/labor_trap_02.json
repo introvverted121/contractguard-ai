@@ -1,0 +1,34 @@
+{
+  "id": "labor_trap_02",
+  "category": "labor_traps",
+  "contract_type": "labor",
+  "title": "短期合同设试用期 + 半薪试用 + 扣押证件劳动合同",
+  "subtitle": "含 2 个月短期合同设 1 个月试用期、试用期半薪、入职扣押身份证与毕业证原件",
+  "text": "劳动合同书\n甲方（用人单位）：[用人单位名称]\n乙方（劳动者）：[劳动者姓名]\n\n第一条 甲方聘用乙方担任新媒体运营专员，工作地点为广州市。\n第二条 本合同为固定期限劳动合同，期限为两个月，自 2027 年 7 月 1 日起至 2027 年 8 月 31 日止，其中试用期为一个月。\n第三条 乙方转正后月工资为人民币 8000 元，试用期月工资按转正工资的 50%（即 4000 元）发放。\n第四条 乙方报到入职时须将居民身份证原件及毕业证原件交由甲方人事部暂扣保管，离职办妥交接后退还。\n第五条 双方应当遵守保密规定与考勤制度，本合同一式两份。",
+  "expected": [
+    {
+      "anchor": "期限为两个月，自 2027 年 7 月 1 日起至 2027 年 8 月 31 日止，其中试用期为一个月",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-19"],
+      "note": "劳动合同期限不满三个月的依法不得约定试用期"
+    },
+    {
+      "anchor": "试用期月工资按转正工资的 50%（即 4000 元）发放",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-20"],
+      "note": "试用期工资不得低于约定工资的 80%"
+    },
+    {
+      "anchor": "将居民身份证原件及毕业证原件交由甲方人事部暂扣保管",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-9", "labor_contract_law-84"],
+      "note": "用人单位不得扣押劳动者居民身份证和其他证件"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": [
+    "probation_not_allowed",
+    "probation_salary_too_low",
+    "withhold_documents_or_deposit"
+  ]
+}

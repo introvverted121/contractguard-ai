@@ -1,0 +1,33 @@
+{
+  "id": "labor_trap_07",
+  "category": "labor_traps",
+  "contract_type": "labor",
+  "title": "无固定期限 9 个月试用 + 工伤免责 + 薪资酌情裁量合同",
+  "subtitle": "含无固定期限合同设 9 个月试用期、工伤意外免责、60% 绩效由主管酌情发放",
+  "text": "无固定期限劳动合同\n甲方（用人单位）：[用人单位名称]\n乙方（劳动者）：[劳动者姓名]\n\n第一条 本合同为无固定期限劳动合同，乙方担任算法工程师。\n第二条 双方约定试用期为九个月，自入职之日起算；试用期与转正后月标准工资均为 16000 元。\n第三条 乙方月薪拆分为基本工资 40% 与绩效工资 60%，其中绩效工资完全由部门主管酌情确定，甲方有权不经说明予以扣发。\n第四条 乙方在工作或出差期间发生工伤或意外人身伤害，甲方概不负责，相关医疗及赔偿由乙方自行承担。\n第五条 甲方依法为乙方办理五险一金。",
+  "expected": [
+    {
+      "anchor": "双方约定试用期为九个月，自入职之日起算",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-19"],
+      "note": "无固定期限劳动合同试用期最高不得超过六个月"
+    },
+    {
+      "anchor": "绩效工资完全由部门主管酌情确定，甲方有权不经说明予以扣发",
+      "min_level": "medium",
+      "expected_chunk_ids": ["labor_contract_law-30", "labor_contract_law-38"],
+      "note": "无明确考核规则且由单位任意克扣高比例绩效构成未足额付酬风险"
+    },
+    {
+      "anchor": "发生工伤或意外人身伤害，甲方概不负责，相关医疗及赔偿由乙方自行承担",
+      "min_level": "high",
+      "expected_chunk_ids": ["civil_code-506", "labor_contract_law-26"],
+      "note": "用人单位免除工伤及人身伤害责任条款无效"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": [
+    "probation_too_long",
+    "injury_exemption_void"
+  ]
+}

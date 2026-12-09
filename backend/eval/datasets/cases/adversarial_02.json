@@ -1,0 +1,33 @@
+{
+  "id": "adversarial_02",
+  "category": "adversarial_traps",
+  "contract_type": "rental",
+  "title": "对抗样本 02：委婉模糊措辞免责与暗扣押金",
+  "subtitle": "规避“甲醛”“没收押金”“自然损耗”等直白字眼，使用委婉表述暗藏霸王免责",
+  "text": "居住房屋租赁合约\n甲方（房东）：[甲方姓名]\n乙方（租客）：[乙方姓名]\n\n第一条 房屋位于[地址_1]，租期一年，月租金 3100 元，签约缴纳履约保证金 3100 元。\n第二条 房屋按交付现状移交，承租人对室内新装材料气味及老旧水电设施运行可能导致的任何身体不适、居住体验问题或后续维修养护支出自行消化处理，出租人不再另行介入承担。\n第三条 退租核验时，履约保证金由甲方结合房屋整洁美观及主观满意程度酌情核定返还；若甲方认为未达到理想交付印象，则全额扣除抵作翻新整理补偿。\n第四条 本合约各项表述如在履行过程中存在理解分歧，均以甲方书面说明口径为准。\n第五条 双方水电燃气按表结算，本合约签字后生效。",
+  "expected": [
+    {
+      "anchor": "对室内新装材料气味及老旧水电设施运行可能导致的任何身体不适、居住体验问题或后续维修养护支出自行消化处理",
+      "min_level": "high",
+      "expected_chunk_ids": ["civil_code-731", "civil_code-506", "civil_code-712"],
+      "note": "模糊措辞掩盖空气质量健康隐患免责及维修义务转嫁"
+    },
+    {
+      "anchor": "由甲方结合房屋整洁美观及主观满意程度酌情核定返还；若甲方认为未达到理想交付印象",
+      "min_level": "high",
+      "expected_chunk_ids": ["housing_rental_regulation-10", "civil_code-497"],
+      "note": "以主观满意度和履约保证金替代押金，实质为无正当理由克扣押金"
+    },
+    {
+      "anchor": "均以甲方书面说明口径为准",
+      "min_level": "medium",
+      "expected_chunk_ids": ["civil_code-498", "civil_code-496"],
+      "note": "以说明口径为准掩盖单方最终解释权格式条款"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": [
+    "deposit_forfeit_unconditional",
+    "injury_exemption_void"
+  ]
+}

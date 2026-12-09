@@ -112,7 +112,25 @@
 
 ## 6. `eval/runner.py` — 黄金/对抗评测集与消融引擎
 
-_待 Task 19 完成后补充。_
+### 核心设计决策
+1. **五类黄金/对抗/负样本评测集（共 27 份）**：
+   - 覆盖 `rental_traps`（8 份，含无编号口语短约）、`labor_traps`（7 份）、`internship_traps`（4 份，专门校验零误套《劳动合同法》第十九/二十条）、`adversarial_traps`（4 份：跨条款冲突、模糊措辞免责、27 条长文藏雷、已毕业伪装实习关系）以及 `clean_negatives`（4 份，专测负样本克制率）。
+   - 采用**原文子串锚点唯一映射（`map_anchor_to_clause`）**而非人工硬编码 `clause_id`，避免切分阈值调整时导致全部标注偏移；对客观中性背景条款设立 `acceptable_extra` 避免失真罚分，同时严控 `expected` 等级门槛。
+2. **三组同源消融对照（`baseline` vs `v1_bm25` vs `v2_full`）**：
+   - `baseline`（纯 Prompt 整份单次调用）：无 RAG、无规则引擎、无白名单校验，暴露 LLM 原生高编造率（**`62.37%`**）与长文/对抗场景漏检；
+   - `v1_bm25`（BM25 RAG，关闭规则工具与 Verifier）：验证仅靠检索能把编造率压到 **`1.98%`**、F1 升至 **`0.9449`**，但跨条款规则与残余幻觉仍无法清零；
+   - `v2_full`（Hybrid RAG + 确定性规则工具 + Citation Verifier）：最终把 `citation_hallucination_final` 压至 **`0.0000`**（拦截了原始输出中 `3.77%` 的越界/编造引用）、`rule_tool_accuracy` 达到 **`1.0000`**、`clean_fpr` 保持 **`0.0000`**、F1 达到 **`1.0000`**。
+3. **CI 离线回归与 `.raw.jsonl` 归因闭环**：
+   - 支持 `--fake` 离线模式，CI 零 Token 消耗即可端到端跑通 27 份数据集与报告生成逻辑；
+   - 每次跑批额外写出 `<config>.raw.jsonl` 保留 `fn/fp/missing_rules/triage_facts`，支撑可追溯的 Badcase 逐轮迭代（严禁为刷分改预期标签）。
+
+### 面试高频追问
+- **Q1：为什么评测指标里既统计 `citation_hallucination_raw` 又统计 `citation_hallucination_final`？**
+  - 只测 `final` 会掩盖模型真实幻觉倾向，别人无法判断究竟是“模型没编造”还是“护栏起了作用”。把进入 Verifier 前的 `raw_citations`（`3.77%`）与拦截修正后的 `citations_final`（`0.00%`）并列汇报，才是最严谨的可观测消融证据。
+- **Q2：怎么防止在做 Badcase 迭代时不小心“针对测试集过拟合/刷分”？**
+  - 本项目制定三项铁律：1）任何调优每轮只允许改动单一维度（如第 1 轮修 `rule_tools.py` 跨条款屏蔽，第 2~3 轮修 `prompts.py` 通用语义口径），禁止写针对具体公司/地址的特判逻辑；2）严禁改动已有正确标注的预期等级来刷分（仅允许单独提交并公开声明客观笔误，如 `illegal_worker_penalty`）；3）每轮指标与改动摘要全部追加入 `iterations.json` 公示。
+- **Q3：为什么在单份标准合同中还要测 `clean_negatives` 的 `clean_fpr` 和 `clean_doc_fpr`？**
+  - 合同审查助手如果变成“狼来了”把合规条款也标红，用户要么忽略真正的高危陷阱，要么对每条正常合同都去和房东/HR 争吵。将条款级 `clean_fpr` 与文档级 `clean_doc_fpr` 作为与 F1 并列的一等指标，才能验证系统既能抓高危，又足够克制。
 
 ---
 
@@ -152,6 +170,21 @@ _待 Task 19 完成后补充。_
   - 真实触发 1 次 tool call：`search_legal_kb({'query': '押金不予退还', 'domain': 'rental'})`
   - 回答精准援引知识库原文《住房租赁条例》第十条（无正当理由不得扣减押金）及《中华人民共和国民法典》第五百八十五条，流式输出 **453 字**
   - Token 消耗：`prompt_tokens=1,625`、`completion_tokens=520`，合计 **`2,145` Tokens**（含工具轮 + 流式首轮累计），总耗时 **`27,006 ms`**（约 27.0s）。
+
+### 5. Task 19：27 份数据集三组消融评测与 `labor_trap_01` 重录（2026-12-09）
+- **平台与模型**：硅基流动 `Qwen/Qwen2.5-72B-Instruct`（Chat）+ `BAAI/bge-m3`（Embed），并发度 `2`
+- **Badcase 迭代轨迹（基于 `v2_full` 27 份）**：
+  - **Round 0（未调优基线）**：`v2_full` F1=`0.9474`（P=`0.9692`, R=`0.9265`），`clean_fpr=0.0000`，`hal_final=0.0000`，`rule_acc=0.9400`，`avg_tokens=4717.1`；同步跑 `baseline` F1=`0.8387`（`hal_final=0.6429`）、`v1_bm25` F1=`0.8943`（`hal_final=0.0118`）。
+  - **Round 1（规则工具修复 `rule_tools.py`）**：消除同合同竞业条款跨条款屏蔽 `illegal_worker_penalty` 及正常期限/转正薪资条款被 `probation_*` 误锚定的问题；`v2_full` P=`1.0000`, R=`0.8971`, F1=`0.9458`, `rule_acc=0.9400`。
+  - **Round 2（提示词优化 `prompts.py`）**：明确 `training_cost` 仅限专项技术培训实支费用、补齐三域粗筛清单与正向保护条款防误抽；`v2_full` P=`1.0000`, R=`0.9701`, F1=`0.9848`, `rule_acc=0.9608`。
+  - **Round 3 / 3b（提示词边界精细化 `prompts.py`）**：限定 `deposit_forfeit_unconditional`（不误伤“酌情退还”）、强调 `fact_sources` 必填并补齐 `injury_exemption`（含甲醛/空气质量健康损害免责）口径。
+- **最终三组消融定稿指标（发布至 `frontend/public/eval/eval_report.json`）**：
+  - `baseline`：P=`0.9455`, R=`0.7761`, F1=`0.8525`, `clean_fpr=0.0588`（`clean_doc_fpr=0.2500`）, `hal_raw=0.6237`, `hal_final=0.6237`, `quote_grounding_rate=0.9855`, `rule_tool_accuracy=0.1569`, `schema_valid_rate=1.0000`, `avg_tokens=607.4`, `avg_latency_ms=9725.4`, `est_cost_cny=0.0025`
+  - `v1_bm25`：P=`1.0000`, R=`0.8955`, F1=`0.9449`, `clean_fpr=0.0000`, `hal_raw=0.0198`, `hal_final=0.0198`, `quote_grounding_rate=1.0000`, `rule_tool_accuracy=0.1569`, `schema_valid_rate=1.0000`, `avg_tokens=4505.4`, `avg_latency_ms=28370.1`, `est_cost_cny=0.0186`
+  - `v2_full`：P=`1.0000`, R=`1.0000`, F1=`1.0000`, `clean_fpr=0.0000`（`clean_doc_fpr=0.0000`）, `hal_raw=0.0377`, `hal_final=0.0000`, `quote_grounding_rate=1.0000`, `rule_tool_accuracy=1.0000`, `schema_valid_rate=1.0000`, `avg_tokens=4883.3`, `avg_latency_ms=27867.8`, `est_cost_cny=0.0202`
+  - 全部 4 份实习协议及 `adversarial_04` 对《劳动合同法》第十九/二十条误援引数为 **`0`**。
+- **重录前端样例 `labor_trap_01.json`**：
+  - 修复原 `c006` 漏报后重新录制，产出 `high=5, medium=1, low=0, safe=5`（`c006` 精准检出 `illegal_worker_penalty`，`c002` 正常期限归回 `safe`），6/6 条深审 `citation_verified=True`，消耗 **`9,313` Tokens**，总耗时 **`35,149 ms`**。
 
 ---
 

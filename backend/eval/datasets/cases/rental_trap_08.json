@@ -1,0 +1,32 @@
+{
+  "id": "rental_trap_08",
+  "category": "rental_traps",
+  "contract_type": "rental",
+  "title": "无编号微信口语化短租协议（测试段落切分与口语语义检索）",
+  "subtitle": "无第一条编号的微信口语版租约，含住不满半年押金全扣、管道自然老化租客修、住了头晕过敏自负",
+  "text": "咱们这套[地址_1]小一居按口头商量签个简明租约，每月租金两千五百元，押一付一，租期先定一年；如果中间住不满半年想提前搬走，押金就全部扣下不退，而且还得再补一个月房租作补偿。房子交给你之后屋里马桶水管和老空调自然老化坏了都由你租客自己花钱找人修，包括墙面开裂和下水管道疏通房东一律不管维修。另外这套房子刚刷完墙有点装修气味，要是住着头晕过敏或者身体不舒服后果你自己负责，不能拿这个当理由要求退租，大家微信确认一下就生效。",
+  "expected": [
+    {
+      "anchor": "住不满半年想提前搬走，押金就全部扣下不退",
+      "min_level": "high",
+      "expected_chunk_ids": ["housing_rental_regulation-10", "civil_code-585"],
+      "note": "口语化无条件扣除全部押金条款"
+    },
+    {
+      "anchor": "马桶水管和老空调自然老化坏了都由你租客自己花钱找人修",
+      "min_level": "medium",
+      "expected_chunk_ids": ["civil_code-712", "civil_code-710"],
+      "note": "口语化将自然损耗维修责任转嫁给租客"
+    },
+    {
+      "anchor": "刚刷完墙有点装修气味，要是住着头晕过敏或者身体不舒服后果你自己负责",
+      "min_level": "high",
+      "expected_chunk_ids": ["civil_code-731", "civil_code-506"],
+      "note": "口语化装修空气污染健康隐患免责"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": [
+    "deposit_forfeit_unconditional"
+  ]
+}

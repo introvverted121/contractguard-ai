@@ -1,0 +1,33 @@
+{
+  "id": "labor_trap_03",
+  "category": "labor_traps",
+  "contract_type": "labor",
+  "title": "3 年期超长试用 + 随意辞退 + 入职服装押金劳动合同",
+  "subtitle": "含 3 年期合同约定 8 个月试用期、末位淘汰随时辞退、收取工牌服装押金 1000 元",
+  "text": "劳动合同书\n甲方（用人单位）：[用人单位名称]\n乙方（劳动者）：[劳动者姓名]\n\n第一条 甲方聘用乙方为客户经理，合同期限为三年（36 个月），转正及试用期月薪均为 9000 元。\n第二条 双方约定试用期为八个月，若甲方认为有必要，可单方顺延试用期考核。\n第三条 试用期内如遇末位淘汰或部门评估不胜任，甲方无需任何理由即可随时辞退乙方，且不支付经济补偿。\n第四条 乙方入职时须缴纳工牌及工装服装押金人民币 1000 元，满一年后无损坏退还。\n第五条 双方依法履行保密及安全工作义务。",
+  "expected": [
+    {
+      "anchor": "双方约定试用期为八个月，若甲方认为有必要，可单方顺延试用期考核",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-19"],
+      "note": "三年期劳动合同试用期最高不得超过六个月"
+    },
+    {
+      "anchor": "甲方无需任何理由即可随时辞退乙方，且不支付经济补偿",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-21", "labor_contract_law-87"],
+      "note": "试用期内用人单位不得无法定依据随时辞退劳动者"
+    },
+    {
+      "anchor": "须缴纳工牌及工装服装押金人民币 1000 元",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_contract_law-9", "labor_contract_law-84"],
+      "note": "用人单位不得以担保或押金等名义向劳动者收取财物"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": [
+    "probation_too_long",
+    "withhold_documents_or_deposit"
+  ]
+}

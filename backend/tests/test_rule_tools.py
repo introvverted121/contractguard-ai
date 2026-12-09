@@ -84,6 +84,23 @@ def test_penalty_allowed_with_training():
     )
 
 
+def test_illegal_penalty_not_masked_by_separate_non_compete_clause():
+    fs = check_labor_penalty_compliance(
+        GlobalFacts(
+            worker_penalty_clause=True,
+            penalty_amount=20000,
+            non_compete_months=24,
+            fact_sources={
+                "worker_penalty_clause": ["c006"],
+                "penalty_amount": ["c006"],
+                "non_compete_months": ["c007"],
+            },
+        )
+    )
+    assert [f.rule_id for f in fs] == ["illegal_worker_penalty"]
+    assert fs[0].clause_ids == ["c006"]
+
+
 def test_non_compete_24_months_boundary():
     assert (
         check_non_compete_compliance(

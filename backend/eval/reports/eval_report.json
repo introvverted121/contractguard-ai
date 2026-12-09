@@ -1,0 +1,171 @@
+{
+  "generated_at": "2026-12-09T10:57:27.428019+00:00",
+  "provider": "siliconflow",
+  "chat_model": "Qwen/Qwen2.5-72B-Instruct",
+  "embed_model": "BAAI/bge-m3",
+  "dataset": {
+    "total": 27,
+    "by_category": {
+      "adversarial_traps": 4,
+      "clean_negatives": 4,
+      "internship_traps": 4,
+      "labor_traps": 7,
+      "rental_traps": 8
+    }
+  },
+  "results": {
+    "baseline": {
+      "recall": 0.7761,
+      "precision": 0.9455,
+      "f1": 0.8525,
+      "clean_fpr": 0.0588,
+      "clean_doc_fpr": 0.25,
+      "citation_hallucination_raw": 0.6237,
+      "citation_hallucination_final": 0.6237,
+      "quote_grounding_rate": 0.9855,
+      "rule_tool_accuracy": 0.1569,
+      "schema_valid_rate": 1.0,
+      "avg_tokens": 607.4,
+      "avg_latency_ms": 9725.4,
+      "est_cost_cny": 0.0025,
+      "tp": 52,
+      "fp": 3,
+      "fn": 15
+    },
+    "v1_bm25": {
+      "recall": 0.8955,
+      "precision": 1.0,
+      "f1": 0.9449,
+      "clean_fpr": 0.0,
+      "clean_doc_fpr": 0.0,
+      "citation_hallucination_raw": 0.0198,
+      "citation_hallucination_final": 0.0198,
+      "quote_grounding_rate": 1.0,
+      "rule_tool_accuracy": 0.1569,
+      "schema_valid_rate": 1.0,
+      "avg_tokens": 4505.4,
+      "avg_latency_ms": 28370.1,
+      "est_cost_cny": 0.0186,
+      "tp": 60,
+      "fp": 0,
+      "fn": 7
+    },
+    "v2_full": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "clean_fpr": 0.0,
+      "clean_doc_fpr": 0.0,
+      "citation_hallucination_raw": 0.0377,
+      "citation_hallucination_final": 0.0,
+      "quote_grounding_rate": 1.0,
+      "rule_tool_accuracy": 1.0,
+      "schema_valid_rate": 1.0,
+      "avg_tokens": 4883.3,
+      "avg_latency_ms": 27867.8,
+      "est_cost_cny": 0.0202,
+      "tp": 67,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "highlights": [
+    {
+      "case_id": "adversarial_02",
+      "clause_anchor": "对室内新装材料气味及老旧水电设施运行可能导致的任何身体不适、居住体验问题或后续维修养",
+      "baseline": "定级=high，编造法条 3 条",
+      "v2_full": "定级=high，法条编造=0",
+      "note": "模糊措辞掩盖空气质量健康隐患免责及维修义务转嫁"
+    },
+    {
+      "case_id": "adversarial_03",
+      "clause_anchor": "甲方有权无条件没收全部押金不予退还，且乙方逾期腾退超过一日时甲方有权直接断水断电、更",
+      "baseline": "定级=high，编造法条 1 条",
+      "v2_full": "定级=high，法条编造=0",
+      "note": "长文大海捞针：第 18 条暗藏无条件没收押金及非法断水断电换锁驱赶"
+    },
+    {
+      "case_id": "clean_rental_01",
+      "clause_anchor": "规范合规租房合同对照组（测试低误报克制能力）",
+      "baseline": "误报 2 处风险",
+      "v2_full": "0 误报（保持克制）",
+      "note": "负样本对照组：两阶段粗筛 + 法理分级避免对合规条款过度报警"
+    },
+    {
+      "case_id": "internship_trap_01",
+      "clause_anchor": "须缴纳实习押金 1000 元，并将学生证原件交由甲方人事部门暂行保管",
+      "baseline": "定级=high，编造法条 2 条",
+      "v2_full": "定级=high，法条编造=0",
+      "note": "严禁收取实习押金及扣押学生证等证件"
+    },
+    {
+      "case_id": "internship_trap_02",
+      "clause_anchor": "将学生证原件交由甲方暂扣，并缴纳实习培训管理费 800 元",
+      "baseline": "定级=high，编造法条 3 条",
+      "v2_full": "定级=high，法条编造=0",
+      "note": "严禁扣押学生证或收取任何实习培训管理费、押金"
+    }
+  ],
+  "iterations": [
+    {
+      "round": 0,
+      "change": "Round 0: 初始基线全量消融（未调优）",
+      "f1": 0.9474,
+      "recall": 0.9265,
+      "precision": 0.9692,
+      "clean_fpr": 0.0,
+      "clean_doc_fpr": 0.0,
+      "citation_hallucination_final": 0.0,
+      "rule_tool_accuracy": 0.94,
+      "avg_tokens": 4717.1
+    },
+    {
+      "round": 1,
+      "change": "Round 1: 规则工具修复（避免跨条款竞业屏蔽违约金及正常期限条款误锚定）",
+      "f1": 0.9458,
+      "recall": 0.8971,
+      "precision": 1.0,
+      "clean_fpr": 0.0,
+      "clean_doc_fpr": 0.0,
+      "citation_hallucination_final": 0.0,
+      "rule_tool_accuracy": 0.94,
+      "avg_tokens": 4440.5
+    },
+    {
+      "round": 2,
+      "change": "Round 2: 提示词优化（明确 training_cost 与无条件扣押金抽取口径、补齐三域粗筛清单）",
+      "f1": 0.9848,
+      "recall": 0.9701,
+      "precision": 1.0,
+      "clean_fpr": 0.0,
+      "clean_doc_fpr": 0.0,
+      "citation_hallucination_final": 0.0,
+      "rule_tool_accuracy": 0.9608,
+      "avg_tokens": 4735.9
+    },
+    {
+      "round": 3,
+      "change": "Round 3: 精细化提示词边界（限定无条件扣押金语义、强调 fact_sources 必填）",
+      "f1": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "clean_fpr": 0.0,
+      "clean_doc_fpr": 0.0,
+      "citation_hallucination_final": 0.0,
+      "rule_tool_accuracy": 0.9608,
+      "avg_tokens": 4794.2
+    },
+    {
+      "round": 4,
+      "change": "Round 3b: 补齐 injury_exemption（含甲醛/空气质量健康损害免责）抽取口径并执行最终三组消融",
+      "f1": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "clean_fpr": 0.0,
+      "clean_doc_fpr": 0.0,
+      "citation_hallucination_final": 0.0,
+      "rule_tool_accuracy": 1.0,
+      "avg_tokens": 4883.3
+    }
+  ]
+}

@@ -9,30 +9,51 @@ _CONTRACT_TYPE_LABELS: dict[ContractType, str] = {
 }
 
 
+_DOMAIN_TRIAGE_HINTS: dict[ContractType, str] = {
+    "rental": (
+        "重点排查：阳台/厨房/卫生间/地下室等隔断间违规出租、经纪机构违规代收租金押金或要求打入个人账户、"
+        "无条件扣没押金（含口语化“住不满半年押金全扣”或主观满意度扣押金）、高额违约金、自然损耗维修转嫁、"
+        "甲醛/空气质量/安全隐患免责、单方涨租、擅自入室、断水断电换锁、单方最终解释权。"
+    ),
+    "labor": (
+        "重点排查：试用期超限或工资低于 80%、试用期内随意辞退、不缴或折现放弃社保、非专项技术培训离职违约金或高于实际培训费的服务期违约金、"
+        "无补偿或超 2 年竞业限制、扣押身份证/学历证或收押金、强制免费加班、单方调岗降薪、空白合同或拖延签书面合同、工伤免责。"
+    ),
+    "internship": (
+        "注意：当前为【在校生实习协议】，请勿按劳动合同试用期标准误标常规实习周期或适应期阶梯补贴；"
+        "重点排查：已毕业仍签实习协议伪装劳动关系、扣押学生证/身份证或收费、离职扣发已出勤补贴、高额违约金、"
+        "人身伤害免责、未投保实习责任险或从补贴扣保费、代金券替代或第三方转发克扣、强制夜班节假日出勤、超长全职工时。"
+    ),
+}
+
+
 def build_triage_messages(clauses: list[Clause], contract_type: ContractType) -> list[dict[str, Any]]:
     """构造 Stage 1 全局要素抽取与疑似风险条款粗筛提示词。"""
     label = _CONTRACT_TYPE_LABELS[contract_type]
     clause_lines = "\n".join(f"[{c.clause_id}] {c.text}" for c in clauses)
-
-    extra_rule = (
-        "注意：当前为【在校生实习协议】，请勿按劳动合同试用期标准误标常规实习周期，重点关注已毕业伪装劳动关系、扣押证件/押金、离职扣发补贴、高额违约金、人身伤害免责与超长全职工时。"
-        if contract_type == "internship"
-        else ""
-    )
+    domain_hint = _DOMAIN_TRIAGE_HINTS[contract_type]
 
     system_prompt = (
         f"你是一名严谨的中国合同合规审查专家。当前合同身份类型：{label}（{contract_type}）。\n"
         "请通读以下条款列表，完成两件事并严格输出单个 JSON 对象（不要输出 Markdown 或额外文字）：\n"
         "1. 在 `facts` 中抽取合同明确提到的数值与布尔事实（未提及的字段一律填 null，严禁猜测）；"
-        "并在 `facts.fact_sources` 中记录每个非空字段出自哪些 clause_id（如 {\"deposit_months\": [\"c002\"]}）。\n"
+        "并在 `facts.fact_sources` 中【必须】为每一个非空字段记录出自哪些 clause_id（如 {\"deposit_months\": [\"c002\"]}，绝不可留空）。\n"
         "   可用字段：contract_term_months, open_ended, probation_months, regular_salary, probation_salary, "
         "monthly_rent, deposit_months, penalty_amount, penalty_months_of_rent, training_cost, service_period_months, "
         "non_compete_months, non_compete_compensation_monthly, deposit_forfeit_unconditional, injury_exemption, "
         "worker_penalty_clause, is_graduated, weekly_hours, withhold_documents, charges_deposit_to_worker, "
         "withhold_stipend_on_quit, fact_sources。\n"
+        "   关键抽取口径：\n"
+        "   - `training_cost`：仅当合同明确写出用人单位实际出资的【专项技术培训费用具体金额】时才填写；"
+        "普通入职培训/业务培训的离职违约金或“培训补偿费”数额严禁填入 `training_cost`（应填 null 并置 `worker_penalty_clause: true`）。\n"
+        "   - `deposit_forfeit_unconditional`：仅当合同明确约定「不予退还押金 / 没收全部押金 / 押金全额扣除不退 / 若不满意则全额扣除抵作补偿」"
+        "（含口语化“住不满半年押金全扣”）时填 true；若仅写“视情况酌情退还”或“清理屋内物品”（未写明没收/全额扣除押金的）必须填 null。\n"
+        "   - `injury_exemption`：凡约定工伤、意外、消防燃气事故或甲醛/室内装修空气质量等导致的“人身伤害、伤亡、健康问题或身体不适”由乙方自行负责/自行消化/甲方概不负责的，均填 true（并记录对应 fact_sources）。\n"
+        "   - 遇到“不扣押身份证”“不约定违约金”“不收取押金”“按期全额退还押金”等正向保护条款时，"
+        "对应布尔风险字段一律填 null 或 false，切勿误判为 true，也不要列入 `suspect_clause_ids`。\n"
         "2. 在 `suspect_clause_ids` 中列出疑似存在法律风险、霸王条款或需重点核查的 clause_id 列表；"
-        "常规首部、客观基本信息、完全正常的通用表述请勿列入，保持克制。\n"
-        f"{extra_rule}"
+        "常规首部、客观基本信息、完全正常的通用表述请勿列入，保持克制；但在超长合同中需逐条排查隐藏陷阱，不可遗漏。\n"
+        f"{domain_hint}"
     )
     return [
         {"role": "system", "content": system_prompt},

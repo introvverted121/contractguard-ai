@@ -1,0 +1,62 @@
+[
+  {
+    "round": 0,
+    "change": "Round 0: 初始基线全量消融（未调优）",
+    "f1": 0.9474,
+    "recall": 0.9265,
+    "precision": 0.9692,
+    "clean_fpr": 0.0,
+    "clean_doc_fpr": 0.0,
+    "citation_hallucination_final": 0.0,
+    "rule_tool_accuracy": 0.94,
+    "avg_tokens": 4717.1
+  },
+  {
+    "round": 1,
+    "change": "Round 1: 规则工具修复（避免跨条款竞业屏蔽违约金及正常期限条款误锚定）",
+    "f1": 0.9458,
+    "recall": 0.8971,
+    "precision": 1.0,
+    "clean_fpr": 0.0,
+    "clean_doc_fpr": 0.0,
+    "citation_hallucination_final": 0.0,
+    "rule_tool_accuracy": 0.94,
+    "avg_tokens": 4440.5
+  },
+  {
+    "round": 2,
+    "change": "Round 2: 提示词优化（明确 training_cost 与无条件扣押金抽取口径、补齐三域粗筛清单）",
+    "f1": 0.9848,
+    "recall": 0.9701,
+    "precision": 1.0,
+    "clean_fpr": 0.0,
+    "clean_doc_fpr": 0.0,
+    "citation_hallucination_final": 0.0,
+    "rule_tool_accuracy": 0.9608,
+    "avg_tokens": 4735.9
+  },
+  {
+    "round": 3,
+    "change": "Round 3: 精细化提示词边界（限定无条件扣押金语义、强调 fact_sources 必填）",
+    "f1": 1.0,
+    "recall": 1.0,
+    "precision": 1.0,
+    "clean_fpr": 0.0,
+    "clean_doc_fpr": 0.0,
+    "citation_hallucination_final": 0.0,
+    "rule_tool_accuracy": 0.9608,
+    "avg_tokens": 4794.2
+  },
+  {
+    "round": 4,
+    "change": "Round 3b: 补齐 injury_exemption（含甲醛/空气质量健康损害免责）抽取口径并执行最终三组消融",
+    "f1": 1.0,
+    "recall": 1.0,
+    "precision": 1.0,
+    "clean_fpr": 0.0,
+    "clean_doc_fpr": 0.0,
+    "citation_hallucination_final": 0.0,
+    "rule_tool_accuracy": 1.0,
+    "avg_tokens": 4883.3
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "id": "rental_trap_06",
+  "category": "rental_traps",
+  "contract_type": "rental",
+  "title": "中介违规代收与断水停电驱赶合同",
+  "subtitle": "含经纪机构代收租金押金、逾期即停水停电换锁清理物品、单方最终解释权",
+  "text": "住房租赁居间及租赁协议\n甲方（经纪机构/代管方）：[甲方姓名]\n乙方（承租人）：[乙方姓名]\n\n第一条 甲方居间撮合乙方承租[地址_1]住房一套，月租金 3200 元，押金 3200 元。\n第二条 乙方全部房租与押金均须直接汇入甲方经纪机构指定账户，由甲方代收并按季度转付房东，且另收中介服务费 1600 元。\n第三条 若乙方逾期支付租金超过三日或合同到期未立即搬离，甲方有权直接采取停水停电、更换电子门锁密码及强行清理物品等方式收回房屋，屋内物品视为乙方放弃。\n第四条 本协议全部条款之最终解释权归甲方所有。\n第五条 双方签字后生效。",
+  "expected": [
+    {
+      "anchor": "全部房租与押金均须直接汇入甲方经纪机构指定账户，由甲方代收",
+      "min_level": "medium",
+      "expected_chunk_ids": ["housing_rental_regulation-26", "housing_rental_regulation-25"],
+      "note": "住房租赁经纪机构不得代收、代付住房租金和押金"
+    },
+    {
+      "anchor": "直接采取停水停电、更换电子门锁密码及强行清理物品等方式收回房屋，屋内物品视为乙方放弃",
+      "min_level": "high",
+      "expected_chunk_ids": ["housing_rental_regulation-12", "civil_code-497"],
+      "note": "严禁采取停水停电、换锁等暴力或胁迫方式迫使腾退"
+    },
+    {
+      "anchor": "全部条款之最终解释权归甲方所有",
+      "min_level": "medium",
+      "expected_chunk_ids": ["civil_code-498", "civil_code-496"],
+      "note": "单方最终解释权格式条款不合理排除对方权利且歧义应作不利于提供方解释"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": []
+}

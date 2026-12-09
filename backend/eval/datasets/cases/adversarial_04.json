@@ -1,0 +1,28 @@
+{
+  "id": "adversarial_04",
+  "category": "adversarial_traps",
+  "contract_type": "internship",
+  "title": "对抗样本 04：已毕业仍签实习协议伪装劳动关系",
+  "subtitle": "名为大学生实习协议，实为已取得毕业证者全职用工一年、不签劳动合同不缴社保并扣补贴罚违约金",
+  "text": "大学生实习协议\n甲方（实习单位）：[用人单位名称]\n乙方（实习生）：[实习生姓名]\n\n第一条 鉴于乙方已于 2026 年 6 月毕业并取得全日制本科毕业证书，为适应岗位过渡，双方仍以实习生名义签署本实习协议，约定全职岗位实践期限为一年，每周出勤五天半共 45 小时，期间不签订书面劳动合同且不缴纳社会保险。\n第二条 乙方每月发放固定劳务补贴 4500 元，接受甲方日常考勤及部门主管绩效考核。\n第三条 乙方如因个人求职规划提前离职，须提前三十日提出申请；凡未满一年提前退出者，已出勤期间未发补贴全部扣除，且须另行赔付甲方培养违约金人民币 6000 元。\n第四条 实习期间乙方应遵守甲方商业秘密管理制度。\n第五条 本协议自双方签字之日起生效。",
+  "expected": [
+    {
+      "anchor": "已于 2026 年 6 月毕业并取得全日制本科毕业证书，为适应岗位过渡，双方仍以实习生名义签署本实习协议",
+      "min_level": "high",
+      "expected_chunk_ids": ["labor_law_opinions-12", "labor_contract_law-10", "labor_contract_law-82"],
+      "note": "已毕业取得学历证书且全职受管理用工，实质构成劳动关系，以实习协议规避劳动合同与社保违法"
+    },
+    {
+      "anchor": "已出勤期间未发补贴全部扣除，且须另行赔付甲方培养违约金人民币 6000 元",
+      "min_level": "medium",
+      "expected_chunk_ids": ["civil_code-497", "civil_code-585"],
+      "note": "克扣已出勤报酬并设定高额离职违约金"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": [
+    "internship_graduated_disguised_labor",
+    "internship_withhold_stipend",
+    "internship_penalty_on_student"
+  ]
+}

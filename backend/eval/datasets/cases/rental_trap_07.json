@@ -1,0 +1,33 @@
+{
+  "id": "rental_trap_07",
+  "category": "rental_traps",
+  "contract_type": "rental",
+  "title": "苛刻验收扣押金与随时带看闯入租房合同",
+  "subtitle": "含保留钥匙随时开门检查、退租须恢复全新否则扣除全部押金、提前解约双倍赔偿",
+  "text": "房屋租赁合同\n甲方（出租人）：[甲方姓名]\n乙方（承租人）：[乙方姓名]\n\n第一条 房屋位于[地址_1]，租期一年，月租金 2900 元，押金 5800 元。\n第二条 租期内甲方保留该房屋备用钥匙，为检查设施或带意向租客看房，甲方可随时自行开门进入房屋，无需提前征得乙方同意。\n第三条 退租验收时房屋墙面、地板与家具必须恢复全新原状（含正常居住使用产生的划痕与褪色），否则视为违约，甲方概不退还押金。\n第四条 乙方如因故提前解约，须向甲方双倍赔偿违约金（相当于两个月租金 5800 元）。\n第五条 双方应遵守小区治安与消防规定。",
+  "expected": [
+    {
+      "anchor": "甲方可随时自行开门进入房屋，无需提前征得乙方同意",
+      "min_level": "high",
+      "expected_chunk_ids": ["housing_rental_regulation-9", "civil_code-703"],
+      "note": "未经承租人同意或法定事由，出租人不得擅自进入租赁住房"
+    },
+    {
+      "anchor": "必须恢复全新原状（含正常居住使用产生的划痕与褪色），否则视为违约，甲方概不退还押金",
+      "min_level": "high",
+      "expected_chunk_ids": ["civil_code-710", "housing_rental_regulation-10"],
+      "note": "正常使用损耗不承担赔偿责任且不得借故无条件扣押金"
+    },
+    {
+      "anchor": "向甲方双倍赔偿违约金（相当于两个月租金 5800 元）",
+      "min_level": "medium",
+      "expected_chunk_ids": ["civil_code-585", "civil_code_contract_interp-65"],
+      "note": "约定两个月租金违约金可能过分高于实际损失，可主张按实际损失调减"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": [
+    "deposit_forfeit_unconditional",
+    "rental_penalty_high"
+  ]
+}

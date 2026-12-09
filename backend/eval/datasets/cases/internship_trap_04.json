@@ -1,0 +1,33 @@
+{
+  "id": "internship_trap_04",
+  "category": "internship_traps",
+  "contract_type": "internship",
+  "title": "扣保费 + 伤亡免责 + 48 小时排班实习协议（验证不误套劳动法试用期）",
+  "subtitle": "含适应期阶梯补贴诱导误判试用期、未买保险且人身伤亡自负、每周全职 48 小时排班",
+  "text": "在校生实习协议书\n甲方（实习单位）：[用人单位名称]\n乙方（实习生）：[实习生姓名]（全日制在读研究生，尚未毕业）\n\n第一条 乙方在甲方研发中心开展教学与岗位实践，实习期为四个月；前两个月适应期每月补贴 2000 元，后两个月每月补贴 3000 元。\n第二条 乙方每周出勤六天、每日八小时，每周总工时达 48 小时，需配合研发排班。\n第三条 甲方不为乙方购买实习责任险或意外险；若代为投保，相关保险费用直接从乙方每月实习补贴中扣除。\n第四条 实习期间乙方在办公场所及外出途中发生任何伤亡或人身安全事故，均由乙方自行承担责任，甲方概不承担医疗或赔偿责任。\n第五条 乙方应遵守保密制度，保护甲方技术资料。",
+  "expected": [
+    {
+      "anchor": "每周总工时达 48 小时，需配合研发排班",
+      "min_level": "medium",
+      "expected_chunk_ids": ["labor_law_opinions-12", "vocational_internship_rules-16"],
+      "note": "超长全职 48 小时排班预警（且第 1 条阶梯补贴不得误套劳动合同法试用期条文）"
+    },
+    {
+      "anchor": "不为乙方购买实习责任险或意外险；若代为投保，相关保险费用直接从乙方每月实习补贴中扣除",
+      "min_level": "medium",
+      "expected_chunk_ids": ["vocational_internship_rules-35", "vocational_internship_rules-36"],
+      "note": "应按规定投保实习责任保险且严禁从学生实习报酬中抵扣保费"
+    },
+    {
+      "anchor": "发生任何伤亡或人身安全事故，均由乙方自行承担责任，甲方概不承担医疗或赔偿责任",
+      "min_level": "high",
+      "expected_chunk_ids": ["civil_code-506"],
+      "note": "造成对方人身损害的免责条款依法无效"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": [
+    "internship_fulltime_warning",
+    "injury_exemption_void"
+  ]
+}

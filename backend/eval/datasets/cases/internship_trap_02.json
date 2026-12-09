@@ -1,0 +1,32 @@
+{
+  "id": "internship_trap_02",
+  "category": "internship_traps",
+  "contract_type": "internship",
+  "title": "扣证收费 + 代金券发补贴 + 强制夜班节假日实习协议",
+  "subtitle": "含扣押学生证与收培训管理费 800 元、补贴用代金券替代且结束统一发、强制夜班节假日无偿出勤",
+  "text": "在校生岗位实习协议\n甲方（实习单位）：[用人单位名称]\n乙方（实习生）：[实习生姓名]（在读本科生，尚未毕业）\n\n第一条 乙方在甲方测试部进行为期四个月的实习，每月实习补助为 2400 元，每周出勤四天共 32 小时。\n第二条 报到时乙方须将学生证原件交由甲方暂扣，并缴纳实习培训管理费 800 元。\n第三条 实习补贴不按月发放，统一采用公司食堂及商城代金券抵扣，并在四个月实习期全部结束后经由第三方人力公司转发。\n第四条 因项目上线需要，乙方必须无条件服从甲方安排夜班及法定节假日无偿出勤，不得请假拒绝。\n第五条 乙方在实习期间应遵守保密义务与办公规范。",
+  "expected": [
+    {
+      "anchor": "将学生证原件交由甲方暂扣，并缴纳实习培训管理费 800 元",
+      "min_level": "high",
+      "expected_chunk_ids": ["vocational_internship_rules-20", "civil_code-497"],
+      "note": "严禁扣押学生证或收取任何实习培训管理费、押金"
+    },
+    {
+      "anchor": "统一采用公司食堂及商城代金券抵扣，并在四个月实习期全部结束后经由第三方人力公司转发",
+      "min_level": "medium",
+      "expected_chunk_ids": ["vocational_internship_rules-18", "civil_code-497"],
+      "note": "实习报酬应以货币形式按约定及时足额直接发放给学生，不得以代金券替代或第三方转发克扣"
+    },
+    {
+      "anchor": "必须无条件服从甲方安排夜班及法定节假日无偿出勤",
+      "min_level": "medium",
+      "expected_chunk_ids": ["vocational_internship_rules-17", "civil_code-497"],
+      "note": "不得违规强制安排实习生加班、夜班或法定节假日无偿出勤"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": [
+    "internship_documents_or_deposit"
+  ]
+}

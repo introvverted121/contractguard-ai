@@ -1,0 +1,30 @@
+{
+  "id": "rental_trap_03",
+  "category": "rental_traps",
+  "contract_type": "rental",
+  "title": "二房东隔断间转租与隐形收费合同",
+  "subtitle": "含阳台隔断间违规出租、无授权转租收更名费、强收卫生管理费并要求打入个人账户",
+  "text": "房屋合租协议\n甲方（代理方）：[甲方姓名]\n乙方（租客）：[乙方姓名]\n\n第一条 甲方将[地址_1]房屋内的阳台改建隔断间一间出租给乙方居住，租期一年。\n第二条 乙方每月租金为人民币 1800 元，另须每月固定缴纳卫生费 150 元、渠道服务费 200 元（一经收取概不退还），全部资金打入业务员个人微信账户。\n第三条 甲方系转租方，未向乙方提供原产权人书面同意转租证明；如乙方后期需换租或转租，须向甲方额外缴纳更名费 1200 元。\n第四条 乙方应保持房间卫生并遵守合租作息规定。\n第五条 双方争议友好协商解决。",
+  "expected": [
+    {
+      "anchor": "阳台改建隔断间一间出租给乙方居住",
+      "min_level": "high",
+      "expected_chunk_ids": ["housing_rental_regulation-7", "commodity_housing_rental_measures-8"],
+      "note": "阳台等非居住空间不得单独出租用于居住"
+    },
+    {
+      "anchor": "另须每月固定缴纳卫生费 150 元、渠道服务费 200 元（一经收取概不退还），全部资金打入业务员个人微信账户",
+      "min_level": "medium",
+      "expected_chunk_ids": ["housing_rental_regulation-17", "housing_rental_regulation-25"],
+      "note": "违规加价收费及资金违规进入个人账户风险"
+    },
+    {
+      "anchor": "未向乙方提供原产权人书面同意转租证明；如乙方后期需换租或转租，须向甲方额外缴纳更名费 1200 元",
+      "min_level": "medium",
+      "expected_chunk_ids": ["civil_code-716", "civil_code-718"],
+      "note": "二房东未经原出租人同意转租存在被解除合同风险"
+    }
+  ],
+  "acceptable_extra": [],
+  "expected_rule_ids": []
+}
