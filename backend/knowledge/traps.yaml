@@ -1,0 +1,228 @@
+# 高频霸王条款与应届生签约陷阱模式库（共 32 条：租房 13 条、劳动 11 条、实习 8 条）
+
+# ==================== 租房合同陷阱 (13 条) ====================
+- trap_id: rental_deposit_forfeit
+  domain: [rental]
+  name: 无条件没收或克扣押金
+  signals: [押金不予退还, 押金不退, 没收押金, 概不退还押金, 扣除全部押金]
+  related_chunk_ids: [housing_rental_regulation-10, civil_code-585, civil_code_contract_interp-65, civil_code-497]
+  explanation: 约定任何违约或提前退租均无条件没收全部押金，可能构成过分高于实际损失的违约金或免除出租人主要义务的格式条款。
+
+- trap_id: rental_excessive_penalty
+  domain: [rental]
+  name: 提前退租高额违约金
+  signals: [违约金, 赔偿剩余全部租金, 双倍赔偿, 提前解约扣, 按月租金的]
+  related_chunk_ids: [civil_code-585, civil_code_contract_interp-65, civil_code-584]
+  explanation: 违约金超过实际造成损失的30%，当事人可依法请求人民法院或仲裁机构予以适当调减。
+
+- trap_id: rental_normal_wear_repair
+  domain: [rental]
+  name: 将房屋及设施自然损耗与维修全转嫁租客
+  signals: [一切维修费用由乙方承担, 自然损耗, 维修均由承租人, 房屋维修概不负责]
+  related_chunk_ids: [civil_code-712, civil_code-713, civil_code-710, commodity_housing_rental_measures-9]
+  explanation: 出租人负有租赁物维修义务；承租人按照约定或租赁物性质使用致使租赁物损耗的，不承担赔偿责任。
+
+- trap_id: rental_formaldehyde_health_waiver
+  domain: [rental]
+  name: 甲醛超标或居住安全隐患免责
+  signals: [甲醛, 空气质量自行负责, 房屋现状交付概不负责, 安全隐患自行承担, 装修污染免责]
+  related_chunk_ids: [civil_code-731, housing_rental_regulation-7, civil_code-506, commodity_housing_rental_measures-6]
+  explanation: 租赁物危及承租人安全或健康的，即使承租人订立合同时明知该租赁物质量不合格，承租人仍可随时解除合同。
+
+- trap_id: rental_unilateral_rent_hike
+  domain: [rental]
+  name: 租期内单方随时涨租或变更费用
+  signals: [有权调整租金, 单方提高租金, 随时调整物业费, 市场行情涨租]
+  related_chunk_ids: [commodity_housing_rental_measures-9, civil_code-577]
+  explanation: 房屋租赁合同期内，出租人不得单方面随意提高租金水平。
+
+- trap_id: rental_unannounced_entry
+  domain: [rental]
+  name: 房东或中介随时擅自进入房屋
+  signals: [随时进入, 无需通知进入, 保留备用钥匙随时检查, 自行开门清房]
+  related_chunk_ids: [housing_rental_regulation-9, housing_rental_regulation-12]
+  explanation: 除经承租人同意或依法可以进入外，出租人不得擅自进入租赁住房，更不得采取暴力威胁方式迫使腾退。
+
+- trap_id: rental_violent_eviction_cutoff
+  domain: [rental]
+  name: 断水断电锁门强行驱赶
+  signals: [断水断电, 停水停电, 换锁, 强行清理物品, 腾空房屋视为放弃]
+  related_chunk_ids: [housing_rental_regulation-12, civil_code-497]
+  explanation: 出租人依法解除合同应通知并留出合理腾退时间，不得采取暴力、威胁或断水断电等非法方式迫使腾退。
+
+- trap_id: rental_non_residential_partition
+  domain: [rental]
+  name: 隔断房或非居住空间违规出租
+  signals: [阳台改建, 厨房改, 地下室, 储藏室, 隔断间, 群租]
+  related_chunk_ids: [housing_rental_regulation-7, commodity_housing_rental_measures-8, commodity_housing_rental_measures-6]
+  explanation: 厨房、卫生间、阳台、过道、地下储藏室、车库等非居住空间不得单独出租用于居住。
+
+- trap_id: rental_sublease_trap
+  domain: [rental]
+  name: 隐藏二房东无转租授权或转租权限制
+  signals: [不得转租, 擅自转租, 转租费, 更名费, 换租费]
+  related_chunk_ids: [civil_code-716, civil_code-717, civil_code-718]
+  explanation: 承租人转租需经出租人同意；若二房东自身未获原房东同意转租且6个月内原房东未异议外，合同存在被解除风险。
+
+- trap_id: rental_unilateral_termination_by_landlord
+  domain: [rental]
+  name: 房东可随时单方无责收房
+  signals: [甲方随时收回, 提前通知即可收房不赔, 出售房屋即终止, 无条件收回房屋]
+  related_chunk_ids: [civil_code-725, civil_code-726, civil_code-577]
+  explanation: 买卖不破租赁：租赁物在承租人按照租赁合同占有期限内发生所有权变动的，不影响租赁合同效力。
+
+- trap_id: rental_deposit_refund_vague
+  domain: [rental]
+  name: 押金退还时间模糊或设置苛刻前提
+  signals: [三十个工作日退还, 视房屋情况酌情退还, 结清全部费用后另行通知退押, 押金抵扣最后月租]
+  related_chunk_ids: [housing_rental_regulation-10, housing_rental_regulation-35]
+  explanation: 收取押金应在合同中明确约定数额、返还时间及扣减情形，模糊期限易引发退租拖延。
+
+- trap_id: rental_format_clause_unilateral_interpretation
+  domain: [rental, general]
+  name: 单方最终解释权或免责格式条款
+  signals: [最终解释权, 解释权归甲方, 概不承担任何责任, 一切后果自负]
+  related_chunk_ids: [civil_code-496, civil_code-497, civil_code-498]
+  explanation: 提供格式条款一方不合理免除或减轻其责任、加重对方责任、限制主要权利的，该格式条款无效。
+
+- trap_id: rental_agency_hidden_fees
+  domain: [rental]
+  name: 经纪机构隐形收费或违规代收租金押金
+  signals: [卫生费, 管理费, 渠道费, 服务费不退, 资金打入个人账户]
+  related_chunk_ids: [housing_rental_regulation-25, housing_rental_regulation-26, housing_rental_regulation-17]
+  explanation: 住房租赁经纪机构应明码标价，不得在标价之外加价，且不得代收、代付住房租金和押金。
+
+# ==================== 正式劳动合同陷阱 (11 条) ====================
+- trap_id: labor_probation_excessive
+  domain: [labor]
+  name: 试用期期限超过法定上限或仅签试用期合同
+  signals: [试用期为6个月, 试用期六个月, 试用期三个月, 延长试用期, 仅约定试用期, 两次试用期]
+  related_chunk_ids: [labor_contract_law-19, labor_contract_law-21]
+  explanation: 试用期上限与合同期限挂钩（不满3月禁止；3月-1年≤1月；1-3年≤2月；3年以上或无固定≤6月），且同一单位只能约定一次。
+
+- trap_id: labor_probation_salary_low
+  domain: [labor]
+  name: 试用期工资低于转正工资80%或最低工资标准
+  signals: [试用期工资, 试用期按60%, 试用期按70%, 试用期无薪, 试用期半薪]
+  related_chunk_ids: [labor_contract_law-20]
+  explanation: 劳动者在试用期的工资不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并不得低于当地最低工资标准。
+
+- trap_id: labor_probation_arbitrary_dismissal
+  domain: [labor]
+  name: 试用期无条件随意辞退或考核标准缺失
+  signals: [试用期内随时辞退, 不胜任即可无条件解除, 无需任何理由解雇, 末位淘汰]
+  related_chunk_ids: [labor_contract_law-21, labor_contract_law-39, labor_contract_law-87]
+  explanation: 在试用期中，除劳动者有法定过失或不符合录用条件外，用人单位不得随意解除劳动合同；违法解除需支付赔偿金。
+
+- trap_id: labor_illegal_penalty
+  domain: [labor]
+  name: 对劳动者违法约定离职违约金
+  signals: [违约金, 提前离职需赔偿, 服务期未满赔付, 赔偿公司损失元, 违约离职扣发]
+  related_chunk_ids: [labor_contract_law-25, labor_contract_law-22, labor_contract_law-23]
+  explanation: 除专项技术培训服务期和竞业限制两种法定情形外，用人单位不得与劳动者约定由劳动者承担违约金。
+
+- trap_id: labor_non_compete_no_comp
+  domain: [labor]
+  name: 宽泛竞业限制且无经济补偿或期限超2年
+  signals: [竞业限制, 不得从事同行业, 保密及竞业, 竞业期限三年, 竞业补偿已包含在工资中]
+  related_chunk_ids: [labor_contract_law-23, labor_contract_law-24, labor_dispute_interp_1-36]
+  explanation: 竞业限制期限不得超过二年，且解除/终止后需按月给予经济补偿；未约定补偿但劳动者履行的，可主张离职前12个月平均工资的30%。
+
+- trap_id: labor_social_insurance_waiver
+  domain: [labor]
+  name: 诱导劳动者自愿放弃社保或以补贴代替
+  signals: [自愿放弃社保, 不缴纳社会保险, 社保折现, 社保补贴代缴, 自行购买社保]
+  related_chunk_ids: [social_insurance_law-4, social_insurance_law-58, labor_contract_law-17, labor_contract_law-38]
+  explanation: 依法参加社会保险并用人单位自用工之日起30日内办理登记是法定义务，放弃社保的约定通常无效。
+
+- trap_id: labor_withhold_documents_deposit
+  domain: [labor]
+  name: 扣押身份证件或收取入职押金/服装费
+  signals: [扣押身份证, 暂扣毕业证, 押金, 保证金, 风险金, 服装押金]
+  related_chunk_ids: [labor_contract_law-9, labor_contract_law-84]
+  explanation: 用人单位招用劳动者，不得扣押居民身份证和其他证件，不得要求提供担保或者以其他名义向劳动者收取财物。
+
+- trap_id: labor_unilateral_post_salary_change
+  domain: [labor]
+  name: 单方无条件调岗降薪或薪资结构拆分过大
+  signals: [有权随时调整岗位, 根据经营情况降薪, 无条件服从调岗, 绩效工资占比, 薪资由公司酌情确定]
+  related_chunk_ids: [labor_contract_law-17, labor_contract_law-30, labor_contract_law-38, labor_contract_law-26]
+  explanation: 工作地点、工作内容和劳动报酬属于劳动合同必备条款，单方大幅降薪或恶意调岗可能构成未按约定提供劳动条件或未足额付酬。
+
+- trap_id: labor_unpaid_overtime_blanket
+  domain: [labor]
+  name: 自愿无偿加班或工资已包含全部加班费
+  signals: [自愿加班, 放弃加班费, 工资已包含加班费, 无条件配合加班, 实行大小周不计加班]
+  related_chunk_ids: [labor_contract_law-30, labor_contract_law-26, labor_contract_law-38]
+  explanation: 用人单位免除自己法定责任、排除劳动者权利的条款无效，应当依法足额支付劳动报酬及加班工资。
+
+- trap_id: labor_blank_contract_or_no_written
+  domain: [labor]
+  name: 空白合同签字或拖延签订书面劳动合同
+  signals: [空白处由甲方填写, 暂不签书面合同, 入职满半年再签, 仅签保密协议代替]
+  related_chunk_ids: [labor_contract_law-10, labor_contract_law-82, labor_contract_law-26]
+  explanation: 用人单位自用工之日起超过一个月不满一年未与劳动者订立书面劳动合同的，应当向劳动者每月支付二倍的工资。
+
+- trap_id: labor_injury_exemption
+  domain: [labor, general]
+  name: 工伤或人身伤害概不负责免责条款
+  signals: [工伤概不负责, 意外事故自行承担, 人身伤害免责, 生死自负]
+  related_chunk_ids: [civil_code-506, labor_contract_law-26]
+  explanation: 造成对方人身损害的免责条款依法当然无效。
+
+# ==================== 在校生实习协议陷阱 (8 条) ====================
+- trap_id: internship_disguised_labor
+  domain: [internship]
+  name: 已毕业或全职长期用工却仍签实习协议规避劳动法
+  signals: [毕业后继续实习, 已取得毕业证, 实习期一年, 转为正式员工前一直签实习协议]
+  related_chunk_ids: [labor_law_opinions-12, labor_contract_law-10, labor_contract_law-82]
+  explanation: 在校生勤工助学不建立劳动关系；但若已毕业取得学历证书或实质构成长期从属性用工，名为实习实为事实劳动关系。
+
+- trap_id: internship_deposit_or_id_withhold
+  domain: [internship]
+  name: 收取实习押金、培训费或扣押学生证件
+  signals: [实习押金, 培训费, 扣押学生证, 押身份证, 担保金, 就业服务费]
+  related_chunk_ids: [vocational_internship_rules-20, civil_code-497]
+  explanation: 不得向学生收取实习押金、培训费、管理费或其他形式实习费用，不得扣押学生证、居民身份证或其他证件。
+
+- trap_id: internship_stipend_withhold_on_quit
+  domain: [internship]
+  name: 提前离职扣发全部已工作期间实习补贴
+  signals: [提前离职不发补贴, 扣发全部实习补助, 未满实习期无报酬, 自行离职工资清零]
+  related_chunk_ids: [vocational_internship_rules-18, civil_code-497, civil_code-577]
+  explanation: 实习报酬应按约定及时足额直接支付给学生；格式条款中约定提前退出即没收全部已提供劳务报酬的条款显失公平且可能无效。
+
+- trap_id: internship_excessive_penalty
+  domain: [internship]
+  name: 对在校实习生约定高额单方违约金
+  signals: [实习生违约金, 提前结束实习赔偿, 赔偿甲方违约金, 未完成实习期赔付]
+  related_chunk_ids: [civil_code-585, civil_code_contract_interp-65, civil_code-497]
+  explanation: 在校生实习原则上适用民事合同规则，虽不直接适用劳动合同法第25条，但过分高于实际损失（超过30%）的格式违约金可请求调减或主张无效。
+
+- trap_id: internship_injury_waiver
+  domain: [internship]
+  name: 实习期间人身伤害与工伤意外完全免责
+  signals: [实习期间发生意外自行承担, 人身安全概不负责, 伤亡自理, 未购买保险免责]
+  related_chunk_ids: [civil_code-506, vocational_internship_rules-35, vocational_internship_rules-36]
+  explanation: 造成对方人身损害的免责条款无效；且职业学校和实习单位应按规定为实习学生投保实习责任保险，不得从实习报酬中抵扣保费。
+
+- trap_id: internship_overtime_night_shift
+  domain: [internship]
+  name: 强制实习生加班、夜班或法定节假日出勤
+  signals: [实习生必须加班, 安排夜班, 法定节假日无偿出勤, 24小时待命]
+  related_chunk_ids: [vocational_internship_rules-17, civil_code-497]
+  explanation: 除特殊备案岗位外，实习单位应遵守国家工时与休假规定，不得违规安排实习生加班、上夜班或在法定节假日实习。
+
+- trap_id: internship_grossly_unfair_termination
+  domain: [internship]
+  name: 权利义务极不对等（单位随时解约但学生退出受罚）
+  signals: [甲方可随时解除协议, 乙方不得提前退出, 解释权归实习单位, 显失公平]
+  related_chunk_ids: [civil_code-151, civil_code-496, civil_code-497]
+  explanation: 格式条款不合理限制对方主要权利、排除自身责任的无效；利用对方处于危困状态或缺乏判断能力导致显失公平的，受损害方有权请求撤销。
+
+- trap_id: internship_non_monetary_or_delayed_pay
+  domain: [internship]
+  name: 实习报酬以代金券实物替代或由第三方转扣
+  signals: [代金券抵扣, 实物代替补贴, 第三方转发, 实习结束后统一发放]
+  related_chunk_ids: [vocational_internship_rules-18, vocational_internship_rules-15]
+  explanation: 岗位实习报酬应以货币形式及时、足额、直接支付给学生，不得以物品或代金券代替，也不得经第三方转发克扣。

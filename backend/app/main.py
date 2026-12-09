@@ -3,6 +3,7 @@ import logging
 from fastapi import FastAPI
 
 from app.api.routes_misc import router as misc_router
+from app.core.kb import load_kb
 from app.security.log_filter import SecretRedactingFilter
 from app.settings import get_settings
 
@@ -22,6 +23,12 @@ def create_app() -> FastAPI:
 
     app = FastAPI(title="ContractGuard AI", version="0.1.0")
     app.state.settings = settings
-    app.state.kb = None
+    kb_dir = settings.kb_dir
+    if (kb_dir / "build" / "chunks.json").exists() or (
+        (kb_dir / "sources").exists() and (kb_dir / "traps.yaml").exists()
+    ):
+        app.state.kb = load_kb(kb_dir)
+    else:
+        app.state.kb = None
     app.include_router(misc_router)
     return app

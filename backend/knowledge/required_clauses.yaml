@@ -1,0 +1,95 @@
+# 分身份缺失必备条款核查清单
+
+rental:
+  - item_id: rental_deposit_refund_deadline
+    name: 押金退还具体期限与条件
+    keywords: [押金退还, 退还押金, 退回押金, 退租时退还, 日内退还]
+    why: 未明确约定退租后几日内退还押金及合法扣除范围，退租时极易被房东或中介无限期拖延。
+    suggestion: 补充“租赁期满或依法解除且结清费用后，甲方应于 3 个工作日内全额无息退还押金”。
+    severity: medium
+
+  - item_id: rental_facility_inventory
+    name: 房屋设施清单与正常自然损耗免责
+    keywords: [设施清单, 交割清单, 物品清单, 自然损耗, 正常磨损]
+    why: 缺少交割清单及自然损耗免责条款，退租时墙面老化、家电正常折旧可能被认定为承租人损坏而扣押金。
+    suggestion: 签订时附带拍照签字的《房屋设施交割清单》，并写明“因时间推移及正常使用产生的自然损耗，承租人不承担赔偿责任”。
+    severity: medium
+
+  - item_id: rental_repair_responsibility
+    name: 房屋主体与家电维修责任划分
+    keywords: [维修责任, 负责维修, 维修义务, 修缮]
+    why: 未明确非人为损坏由谁出钱维修，遇到水管漏水、空调故障等大额修理费时易扯皮。
+    suggestion: 明确“房屋主体结构、门窗水电管线及现有家电的自然故障由出租人负责维修并承担费用；因承租人使用不当造成的损坏由承租人修复”。
+    severity: medium
+
+  - item_id: rental_health_safety_termination
+    name: 甲醛或安全隐患无责解约权
+    keywords: [甲醛, 空气质量, 居住安全, 危害健康, 权属证明, 房产证]
+    why: 缺乏房屋权属核验和空气质量/安全隐患退租保障，入住后发现串串房或甲醛超标难以顺利止损。
+    suggestion: 要求查验房产证/原房东授权转租书，并约定“房屋空气质量或消防设施不符合国家居住标准的，承租人有权随时解除合同并要求退还全部押金及剩余租金”。
+    severity: low
+
+  - item_id: rental_early_termination_notice
+    name: 提前解约与转租协商机制
+    keywords: [提前退租, 提前解除, 转租, 提前通知]
+    why: 毕业求职或工作变动常需换租，若合同全无提前退租或同意转租的衔接机制，违约成本会极大增加。
+    suggestion: 协商增加“承租人提前 30 日书面通知或自行寻得经出租人同意的新承租人承接租约的，可免除或减轻违约责任”。
+    severity: low
+
+labor:
+  - item_id: labor_job_and_location
+    name: 明确的工作内容、岗位与工作地点
+    keywords: [工作地点, 工作内容, 岗位, 职位]
+    why: 劳动合同法第17条规定的必备条款，表述过于宽泛（如“全国范围服从调配”）会给日后恶意调岗留出漏洞。
+    suggestion: 明确写明具体岗位名称、核心职责及确定城市的工作地点，并约定“变更工作城市或跨部门实质性调岗需经双方书面协商一致”。
+    severity: medium
+
+  - item_id: labor_salary_and_payday
+    name: 明确的薪资结构与每月固定发薪日
+    keywords: [发薪日, 发放日, 每月, 基本工资, 劳动报酬, 工资标准]
+    why: 只写“面议”或“按公司规定”且无固定发薪日，遇到拖欠或克扣绩效工资时难以举证基数。
+    suggestion: 明确月度基本工资数额、绩效发放依据及每月具体发薪日期（如“每月10日前以货币形式足额发放上月工资”）。
+    severity: medium
+
+  - item_id: labor_probation_criteria
+    name: 试用期具体录用条件与考核标准
+    keywords: [录用条件, 考核标准, 转正条件, 转正考核]
+    why: 未书面约定具体可量化的录用条件，虽对单位举证不利，但也容易引发转正扯皮。
+    suggestion: 要求书面明确试用期岗位考核指标及告知“未书面送达录用条件不得以不符合录用条件辞退”。
+    severity: low
+
+  - item_id: labor_social_insurance_clause
+    name: 依法缴纳社会保险与住房公积金约定
+    keywords: [社会保险, 社保, 五险, 公积金]
+    why: 明确社保公积金基数与起始缴纳月份，可防止入职后才发现未按实际工资足额参保或拖延参保。
+    suggestion: 明确“用人单位自用工之日起30日内依法为劳动者办理社会保险登记并按时足额缴纳五险一金”。
+    severity: medium
+
+internship:
+  - item_id: internship_stipend_and_payday
+    name: 实习补贴标准、计算方式与发放日期
+    keywords: [实习补贴, 实习报酬, 津贴, 发放日, 每月, 结算]
+    why: 实习协议常见坑是不写明确补贴金额与发放时间，导致离职时被拖欠或以“表现不佳”克扣。
+    suggestion: 写明“实习报酬为每日/每月 ___ 元（税前/税后），于次月 ___ 日前直接发放到实习生本人银行卡，离职时按实际出勤天数结算”。
+    severity: medium
+
+  - item_id: internship_accident_insurance
+    name: 实习期间意外伤害保险或责任保险约定
+    keywords: [意外险, 商业保险, 责任保险, 工伤, 人身安全]
+    why: 在校生原则上不直接享有工伤保险待遇，若未约定商业意外险及安全责任，发生通勤或办公意外时保障极弱。
+    suggestion: 要求实习单位或学校在实习开始前为实习生购买足额人身意外伤害保险，并明确实习期间安全保障职责。
+    severity: medium
+
+  - item_id: internship_termination_notice
+    name: 双方平等的提前解除通知期
+    keywords: [提前通知, 提前解除, 解除协议, 离职通知, 日前通知]
+    why: 实习生面临返校答辩、课程考试或秋招春招变动，需要低成本的合法退出通道。
+    suggestion: 约定“任何一方提前 3~7 个工作日书面通知对方即可解除实习协议，双方互不承担违约金，已发生实习报酬照常结算”。
+    severity: medium
+
+  - item_id: internship_work_hours_limit
+    name: 实习工作时间与休息休假安排
+    keywords: [工作时间, 休息, 休假, 考勤, 小时]
+    why: 未写明每周工作天数和每天工作时长，容易被当作全职免费劳动力安排高强度加班或夜班。
+    suggestion: 写明每周实习天数（如每周 3~5 天）、每日起止时间及法定节假日正常休息安排，避免无偿超时工作。
+    severity: low
