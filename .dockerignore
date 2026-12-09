@@ -1,0 +1,16 @@
+.git
+.gitignore
+.superpowers
+docs
+**/node_modules
+**/.venv
+**/.env
+**/.pytest_cache
+**/.ruff_cache
+**/__pycache__
+*.pyc
+backend/eval
+backend/tests
+backend/scripts
+backend/app/static
+frontend/dist

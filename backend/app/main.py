@@ -11,6 +11,7 @@ from app.api.routes_audit import router as audit_router
 from app.api.routes_misc import router as misc_router
 from app.api.routes_parse import router as parse_router
 from app.core.kb import load_kb
+from app.core.retriever import tokenize
 from app.security.log_filter import SecretRedactingFilter
 from app.settings import get_settings
 
@@ -36,6 +37,8 @@ def create_app(static_dir: Path | None = None) -> FastAPI:
         (kb_dir / "sources").exists() and (kb_dir / "traps.yaml").exists()
     ):
         app.state.kb = load_kb(kb_dir)
+        # 启动期预热 jieba 与领域自定义词典，避免首个请求冷启动抖动
+        tokenize("合同条款预热")
     else:
         app.state.kb = None
 
