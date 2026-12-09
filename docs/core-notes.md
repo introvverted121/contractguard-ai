@@ -207,6 +207,14 @@
   - `/` 首页离线回放 `labor_trap_01` 汇总与双栏分屏正常，滚动 `1200px` 左侧原文容器保持 `sticky` 固定（`y=92.8` 不随右侧滚动漂移），双向点击定位高亮流畅；
   - `/eval` 直接访问及页面刷新均返回 `200`（SPA 回退不 404），27 份数据集分布、消融条形图/表格、Badcase 对比及 5 条迭代记录（Round 0~4）完整渲染，零控制台报错。
 
+### 7. 魔搭创空间公网部署与线上验收记录（2026-12-09）
+- **公网地址**：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI`（应用子帧域 `https://introverted-contractguardai.ms.show`）。
+- **已验证通过项**：
+  - 创空间状态显示为 **运行中**，国内网络免登录、无验证码直接打开，返回 HTTP `200`（`domcontentloaded` 实测 `1132ms`~`3004ms`）；
+  - 直接访问与刷新 `/eval`（跳转至 `?mode=full&app_path=%2Feval` 并由内部 iframe 加载 `/eval`）均返回 HTTP `200`，不出现 404，可观测到 `v2_full`（`100.0%`）等渲染元素。
+- **自动化工具限制项（需在用户端浏览器人工点验）**：
+  - 魔搭创空间将应用运行在跨域 `iframe`（`*.ms.show`）内且开启了防 SDK 直连网关策略（直连 `/api/v1/health` 返回 `403`，专用 `api-inference.modelscope.net` 需 ModelScope Token 返回 `401`）；浏览器沙箱在通配符授权下屏蔽了跨域子帧交互，因此“无痕窗口点击样例回放”“真 Key 下公网 SSE 是否被魔搭反代缓冲”与“iframe 内 BYOK 存储降级提示”需由用户在浏览器中实机点验。
+
 ---
 
 ## 待补来源

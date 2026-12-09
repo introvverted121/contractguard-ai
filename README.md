@@ -17,9 +17,9 @@ license: mit
 
 ## 在线体验与零门槛演示
 
-- **魔搭创空间公网地址**：_待推送至魔搭创空间后填入（HTTPS 国内直连，端口 `7860`）_
+- **魔搭创空间公网地址**：https://www.modelscope.cn/studios/Introverted/ContractGuardAI （国内 HTTPS 免登录直连，全屏模式：`?mode=full`，端口 `7860`）
 - **3 秒零 Key 离线回放**：无需配置任何 API Key，首页内置 **4 份真实录制经典合同样例**（黑心中介租房陷阱、应届生高危劳动合同、在校生高危实习协议、规范合规租房对照组），按真实 SSE 流式节奏离线回放全屏联动高亮、法条原文溯源、Trace 证据链与协商话术。
-- **评测基准看板**：访问 `/eval` 页面可查看 27 份黄金/对抗/负样本评测集上的三组消融对比与 4 轮 Badcase 迭代轨迹。
+- **评测基准看板**：访问 `/eval`（创空间直达：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI?mode=full&app_path=%2Feval`）可查看 27 份黄金/对抗/负样本评测集上的三组消融对比与 4 轮 Badcase 迭代轨迹。
 
 ---
 
@@ -168,9 +168,9 @@ uv run python -m eval.run --configs baseline,v1_bm25,v2_full --provider siliconf
 2. 在本仓库根目录添加魔搭远程仓库并推送（**切勿提交 `backend/.env` 或 `*.raw.jsonl`**）：
    ```powershell
    git remote add modelscope https://www.modelscope.cn/studios/<你的用户名>/<创空间名>.git
-   git push modelscope master:main
+   git push modelscope master:master
    ```
-3. 等待创空间容器构建完成并进入 `Running` 状态，记录首次冷启动时间：_待线上实测后填入_。
+3. 等待创空间容器构建完成并进入 `运行中（Running）` 状态（当前空间 `Introverted/ContractGuardAI` 已线上运行，页面加载 `domcontentloaded` 约 `1.1s`~`3.0s`）。
 
 ### 线上验收清单（5 项）
 1. **公网直连**：HTTPS 地址在国内网络无需代理可直接打开。
