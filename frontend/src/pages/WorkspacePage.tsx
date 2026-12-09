@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ByokDrawer } from "../components/ByokDrawer";
 import { ContractView } from "../components/ContractView";
 import { Disclaimer } from "../components/Disclaimer";
+import { FollowUpDrawer } from "../components/FollowUpDrawer";
 import { InputPanel } from "../components/InputPanel";
 import { RedactionReview } from "../components/RedactionReview";
 import { ResultPanel } from "../components/ResultPanel";
@@ -27,6 +28,10 @@ export function WorkspacePage() {
   const [activeClauseId, setActiveClauseId] = useState<string | null>(null);
   const [flashClauseId, setFlashClauseId] = useState<string | null>(null);
   const [negotiatingClauseId, setNegotiatingClauseId] = useState<string | null>(null);
+  const [followUpTarget, setFollowUpTarget] = useState<{
+    audit: ClauseAudit;
+    clauseText: string;
+  } | null>(null);
   const [actionToast, setActionToast] = useState<string | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
@@ -131,8 +136,9 @@ export function WorkspacePage() {
     }
   };
 
-  const handleOpenFollowUp = (_audit: ClauseAudit, _clauseText: string) => {
-    setActionToast("追问抽屉将在下一步接入。");
+  const handleOpenFollowUp = (audit: ClauseAudit, clauseText: string) => {
+    setActionToast(null);
+    setFollowUpTarget({ audit, clauseText });
   };
 
   return (
@@ -251,6 +257,16 @@ export function WorkspacePage() {
           setByokConfig(null);
         }}
         onClose={() => setByokOpen(false)}
+      />
+
+      <FollowUpDrawer
+        open={followUpTarget !== null}
+        audit={followUpTarget?.audit ?? null}
+        clauseText={followUpTarget?.clauseText ?? ""}
+        contractType={contractType}
+        byokConfig={byokConfig}
+        onOpenByok={() => setByokOpen(true)}
+        onClose={() => setFollowUpTarget(null)}
       />
     </div>
   );
