@@ -247,7 +247,7 @@ export function WorkspacePage() {
             />
 
             <div className="grid gap-5 lg:grid-cols-12">
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-5 lg:sticky lg:top-20 self-start">
                 <ContractView
                   normalizedText={state.normalizedText}
                   clauses={state.clauses}
