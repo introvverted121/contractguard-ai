@@ -1,6 +1,8 @@
 import logging
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from app.api.routes_misc import router as misc_router
 from app.core.kb import load_kb
@@ -30,5 +32,24 @@ def create_app() -> FastAPI:
         app.state.kb = load_kb(kb_dir)
     else:
         app.state.kb = None
+
+    @app.exception_handler(HTTPException)
+    async def _http_exception_handler(_req: Request, exc: HTTPException) -> JSONResponse:
+        if isinstance(exc.detail, dict) and "code" in exc.detail:
+            return JSONResponse(status_code=exc.status_code, content=exc.detail)
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={"code": f"http_{exc.status_code}", "message": str(exc.detail)},
+        )
+
+    @app.exception_handler(RequestValidationError)
+    async def _validation_exception_handler(
+        _req: Request, exc: RequestValidationError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=422,
+            content={"code": "validation_error", "message": str(exc.errors()[:2])},
+        )
+
     app.include_router(misc_router)
     return app

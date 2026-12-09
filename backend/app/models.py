@@ -166,3 +166,22 @@ class MissingClause(BaseModel):
 class AuditRequest(BaseModel):
     text: str = Field(max_length=30000, min_length=20)
     contract_type: ContractType
+
+
+class NegotiateRequest(BaseModel):
+    contract_type: ContractType
+    clause_text: str = Field(max_length=3000, min_length=1)
+    analysis: str = Field(max_length=2000, min_length=1)
+
+
+class FollowUpMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=4000)
+
+
+class FollowUpRequest(BaseModel):
+    contract_type: ContractType
+    clause_text: str = Field(max_length=3000, min_length=1)
+    audit_summary: str = Field(max_length=2000)
+    history: list[FollowUpMessage] = Field(default_factory=list, max_length=10)
+    question: str = Field(max_length=500, min_length=1)
