@@ -6,10 +6,11 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from sse_starlette.sse import EventSourceResponse
 
 from app.api.deps import get_gateway
+from app.core.followup_agent import run_followup
 from app.core.llm import LLMGateway, LLMOutputError
 from app.core.orchestrator import run_audit
 from app.core.prompts import build_negotiation_messages
-from app.models import AuditRequest, NegotiateRequest, Negotiation
+from app.models import AuditRequest, FollowUpRequest, NegotiateRequest, Negotiation
 from app.security.log_filter import redact_secrets
 
 router = APIRouter(prefix="/api/v1", tags=["audit"])
@@ -86,3 +87,46 @@ async def negotiate_clause(
         ) from exc
     finally:
         await gateway.aclose()
+
+
+@router.post("/followup")
+async def followup_clause(
+    body: FollowUpRequest,
+    request: Request,
+    gateway: Annotated[LLMGateway, Depends(get_gateway)],
+) -> EventSourceResponse:
+    """围绕单条合同条款执行带法条检索与规则计算工具的多轮流式追问。"""
+    kb = getattr(request.app.state, "kb", None)
+    if kb is None:
+        await gateway.aclose()
+        raise HTTPException(
+            status_code=503,
+            detail={"code": "kb_unavailable", "message": "法律知识库尚未加载"},
+        )
+
+    async def event_stream() -> AsyncIterator[dict[str, str]]:
+        try:
+            async for ev in run_followup(body, gateway, kb):
+                yield {
+                    "event": ev.event,
+                    "data": json.dumps(ev.data, ensure_ascii=False),
+                }
+        except Exception as exc:  # noqa: BLE001 - 流内异常兜底推送 error 事件并安全关闭网关
+            yield {
+                "event": "error",
+                "data": json.dumps(
+                    {"code": "followup_failed", "message": redact_secrets(str(exc))},
+                    ensure_ascii=False,
+                ),
+            }
+        finally:
+            await gateway.aclose()
+
+    return EventSourceResponse(
+        event_stream(),
+        ping=15,
+        headers={
+            "X-Accel-Buffering": "no",
+            "Cache-Control": "no-cache",
+        },
+    )
