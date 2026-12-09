@@ -47,7 +47,7 @@
   "expected_rule_ids": [
     "probation_too_long",
     "probation_salary_too_low",
-    "worker_penalty_forbidden",
+    "illegal_worker_penalty",
     "non_compete_no_compensation",
     "injury_exemption_void"
   ]
