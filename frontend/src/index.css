@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
 /* 模态对话框打开时阻止背后页面滚动链（不覆写 dialog 默认 display 以保留关闭隐藏语义） */
 dialog:modal {
   overscroll-behavior: contain;
@@ -31,5 +40,40 @@ details > summary::-webkit-details-marker {
 }
 
 .clause-flash {
-  animation: clause-flash 1.2s ease-in-out;
+  outline: 2px solid rgb(37 99 235 / 0.65);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clause-flash {
+    animation: clause-flash 1.2s ease-in-out;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
