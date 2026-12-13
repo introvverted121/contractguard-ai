@@ -8,12 +8,21 @@ import {
 import type { ContractType } from "../types/events";
 import { guessContractType } from "./segment";
 
+export interface RedactionMeta {
+  customTerms: string[];
+  enabledKinds: PiiKind[];
+}
+
 interface RedactionReviewProps {
   rawText: string;
   hasByok: boolean;
   onBack: () => void;
   onOpenByok: () => void;
-  onStartAudit: (redactedText: string, contractType: ContractType) => void;
+  onStartAudit: (
+    redactedText: string,
+    contractType: ContractType,
+    meta?: RedactionMeta,
+  ) => void;
 }
 
 const KIND_LABELS: { kind: PiiKind; label: string }[] = [
@@ -120,7 +129,10 @@ export function RedactionReview({
       onOpenByok();
       return;
     }
-    onStartAudit(redactedText, contractType);
+    onStartAudit(redactedText, contractType, {
+      customTerms,
+      enabledKinds: Array.from(enabledKinds),
+    });
   };
 
   return (

@@ -4,6 +4,7 @@ import type { ByokConfig } from "../lib/byok/store";
 import { parseDocx } from "../lib/parse/docx";
 import { compressImage } from "../lib/parse/image";
 import { parsePdf, renderPdfPagesToJpeg } from "../lib/parse/pdf";
+import { FileTextIcon, UploadIcon } from "./Icons";
 
 interface InputPanelProps {
   byokConfig: ByokConfig | null;
@@ -23,6 +24,7 @@ export function InputPanel({
   const [tab, setTab] = useState<InputTab>("paste");
   const [pastedText, setPastedText] = useState("");
   const [busy, setBusy] = useState(false);
+  const [dragActive, setDragActive] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -41,11 +43,7 @@ export function InputPanel({
     onTextReady(pastedText);
   };
 
-  const handleDocumentUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (!file) return;
-
+  const processDocumentFile = async (file: File) => {
     setErrorMsg(null);
     setStatusMsg(null);
     setPendingPdfFile(null);
@@ -90,6 +88,13 @@ export function InputPanel({
     }
   };
 
+  const handleDocumentUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    await processDocumentFile(file);
+  };
+
   const handleScanPdfWithVision = async () => {
     if (!pendingPdfFile || scannedPages.length === 0) return;
     if (!byokConfig || !hasVision) {
@@ -117,11 +122,8 @@ export function InputPanel({
     }
   };
 
-  const handleImagesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const fileList = Array.from(e.target.files ?? []);
-    e.target.value = "";
+  const processImageFiles = async (fileList: File[]) => {
     if (fileList.length === 0) return;
-
     if (!byokConfig || !hasVision) {
       onOpenByok();
       return;
@@ -155,17 +157,33 @@ export function InputPanel({
     }
   };
 
+  const handleImagesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const fileList = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    await processImageFiles(fileList);
+  };
+
   return (
     <div className="space-y-6">
       {sampleGallery}
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <section
+        id="contract-import"
+        className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-          <div>
-            <h2 className="text-lg font-semibold text-slate-900">导入您的合同（本地隐私脱敏优先）</h2>
-            <p className="mt-0.5 text-xs text-slate-500">
-              电子文档全程在浏览器内存解析；所有文本发出前都会经过本地 PII 打码确认台。
-            </p>
+          <div className="flex items-start gap-2.5">
+            <div className="mt-0.5 rounded-lg bg-slate-900 p-2 text-white">
+              <FileTextIcon className="h-4 w-4" />
+            </div>
+            <div>
+              <h2 className="text-base font-semibold text-slate-900 sm:text-lg">
+                导入您的合同（本地隐私脱敏优先）
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-500">
+                电子文档全程在浏览器内存解析；所有文本发出前都会经过本地 PII 打码确认台。
+              </p>
+            </div>
           </div>
           <div role="tablist" className="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-medium">
             {(
@@ -186,7 +204,7 @@ export function InputPanel({
                 }}
                 className={`rounded-md px-3 py-1.5 transition ${
                   tab === key
-                    ? "bg-white text-slate-900 shadow-sm"
+                    ? "bg-white text-slate-900 shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -200,30 +218,62 @@ export function InputPanel({
           {tab === "paste" && (
             <div className="space-y-3">
               <textarea
-                rows={10}
+                rows={9}
                 value={pastedText}
                 onChange={(e) => setPastedText(e.target.value)}
                 placeholder="请将租房合同、正式劳动合同或在校生实习协议全文粘贴到此处..."
-                className="w-full rounded-xl border border-slate-300 p-3.5 text-sm leading-relaxed text-slate-800 focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50/40 p-3.5 text-sm leading-relaxed text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none"
               />
-              <div className="flex items-center justify-between text-xs text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                 <span>当前 {pastedText.length.toLocaleString()} / 30,000 字符</span>
-                <button
-                  type="button"
-                  onClick={handlePasteSubmit}
-                  className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-                >
-                  下一步：隐私脱敏确认 →
-                </button>
+                <div className="flex items-center gap-2">
+                  {pastedText && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPastedText("");
+                        setErrorMsg(null);
+                      }}
+                      className="rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-600 hover:bg-slate-50"
+                    >
+                      清空文本
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handlePasteSubmit}
+                    className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-slate-800"
+                  >
+                    下一步：隐私脱敏确认 →
+                  </button>
+                </div>
               </div>
             </div>
           )}
 
           {tab === "document" && (
             <div className="space-y-4">
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center hover:border-blue-400 hover:bg-blue-50/40">
+              <label
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setDragActive(true);
+                }}
+                onDragLeave={() => setDragActive(false)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setDragActive(false);
+                  const file = e.dataTransfer.files?.[0];
+                  if (file) void processDocumentFile(file);
+                }}
+                className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition ${
+                  dragActive
+                    ? "border-blue-500 bg-blue-50/60"
+                    : "border-slate-300 bg-slate-50/70 hover:border-blue-400 hover:bg-blue-50/40"
+                }`}
+              >
+                <UploadIcon className="mb-2 h-7 w-7 text-slate-400" />
                 <span className="text-sm font-medium text-slate-800">
-                  点击选择 PDF 或 Word (.docx) 合同文件
+                  点击或拖拽 PDF / Word (.docx) 合同文件到此处
                 </span>
                 <span className="mt-1 text-xs text-slate-500">
                   文本型 PDF 与 DOCX 完全在您的浏览器本地读取，原始文件不上传服务端
@@ -280,15 +330,33 @@ export function InputPanel({
                   <button
                     type="button"
                     onClick={onOpenByok}
-                    className="mt-3 rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white hover:bg-blue-700"
+                    className="mt-3 rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800"
                   >
                     打开 BYOK 配置视觉模型
                   </button>
                 </div>
               ) : (
-                <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center hover:border-blue-400 hover:bg-blue-50/40">
+                <label
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setDragActive(true);
+                  }}
+                  onDragLeave={() => setDragActive(false)}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setDragActive(false);
+                    const files = Array.from(e.dataTransfer.files ?? []);
+                    void processImageFiles(files);
+                  }}
+                  className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition ${
+                    dragActive
+                      ? "border-blue-500 bg-blue-50/60"
+                      : "border-slate-300 bg-slate-50/70 hover:border-blue-400 hover:bg-blue-50/40"
+                  }`}
+                >
+                  <UploadIcon className="mb-2 h-7 w-7 text-slate-400" />
                   <span className="text-sm font-medium text-slate-800">
-                    选择合同照片或扫描图（支持多选，最多 5 张）
+                    点击或拖拽合同照片/扫描图到此处（最多 5 张）
                   </span>
                   <span className="mt-1 text-xs text-slate-500">
                     本地缩放压缩后直接透传给 {byokConfig?.vision?.model}，识别完成立即丢弃图像内存
@@ -306,9 +374,7 @@ export function InputPanel({
             </div>
           )}
 
-          {statusMsg && (
-            <p className="mt-3 text-xs font-medium text-blue-700">{statusMsg}</p>
-          )}
+          {statusMsg && <p className="mt-3 text-xs font-medium text-blue-700">{statusMsg}</p>}
           {errorMsg && (
             <p className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
               {errorMsg}

@@ -202,7 +202,7 @@ export function RiskCard({
 
       <div className="mt-3 space-y-2">
         <TracePanel trace={audit.trace} />
-        <div className="flex justify-end">
+        <div className="no-print flex justify-end">
           <button
             type="button"
             onClick={() => onOpenFollowUp(audit, clauseText)}

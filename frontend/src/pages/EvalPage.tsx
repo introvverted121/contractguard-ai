@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { Disclaimer } from "../components/Disclaimer";
+import { AppShell } from "../components/AppShell";
 import { MetricBars, type MetricBarItem } from "../components/MetricBars";
 
 interface EvalMetrics {
@@ -68,6 +67,11 @@ function fmtPct(v: number): string {
   return `${(v * 100).toFixed(1)}%`;
 }
 
+function fmtDeltaPp(after: number, before: number): string {
+  const diff = (after - before) * 100;
+  return `${diff >= 0 ? "+" : ""}${diff.toFixed(1)}pp`;
+}
+
 export function EvalPage() {
   const [report, setReport] = useState<EvalReport | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "empty">("loading");
@@ -99,6 +103,7 @@ export function EvalPage() {
 
   const configNames = report ? Object.keys(report.results) : [];
   const v2 = report?.results.v2_full;
+  const base = report?.results.baseline;
 
   const barItems: MetricBarItem[] = report
     ? [
@@ -153,27 +158,8 @@ export function EvalPage() {
     : [];
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-3">
-            <Link to="/" className="text-base font-bold tracking-tight text-slate-900">
-              契盾 AI <span className="font-normal text-slate-500">· ContractGuard</span>
-            </Link>
-            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
-              自动化评测基准（Eval）
-            </span>
-          </div>
-          <Link
-            to="/"
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
-          >
-            ← 返回审查工作台
-          </Link>
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6">
+    <AppShell title="契盾 AI · 自动化评测基准（Eval）" maxWidthClass="max-w-6xl">
+      <div className="space-y-6">
         {status === "loading" && (
           <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
             正在加载评测报告…
@@ -195,27 +181,63 @@ export function EvalPage() {
 
         {status === "ready" && report && (
           <>
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <h1 className="text-xl font-bold text-slate-900">
-                    黄金 / 对抗评测集与三组消融对比基准
-                  </h1>
-                  <p className="mt-1 text-xs text-slate-500">
-                    厂商：<span className="font-medium text-slate-700">{report.provider}</span> · Chat：
-                    <span className="font-mono text-slate-700">{report.chat_model}</span> · Embed：
-                    <span className="font-mono text-slate-700">
-                      {report.embed_model ?? "BM25 降级"}
-                    </span>{" "}
-                    · 生成时间：<span className="font-mono">{report.generated_at}</span>
-                  </p>
+            <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs">
+              <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-950 px-5 py-5 text-white">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <div className="text-[11px] font-medium uppercase tracking-wider text-emerald-300">
+                      Automated LLM Evaluation & Ablation Benchmark
+                    </div>
+                    <h1 className="mt-1 text-xl font-bold text-white">
+                      黄金 / 对抗评测集与三组消融对比基准
+                    </h1>
+                    <p className="mt-1.5 text-xs text-slate-300">
+                      厂商：<span className="font-medium text-white">{report.provider}</span> · Chat：
+                      <span className="font-mono text-emerald-200">{report.chat_model}</span> · Embed：
+                      <span className="font-mono text-emerald-200">
+                        {report.embed_model ?? "BM25 降级"}
+                      </span>{" "}
+                      · 生成时间：<span className="font-mono">{report.generated_at}</span>
+                    </p>
+                  </div>
+                  <span className="rounded-xl border border-emerald-400/30 bg-emerald-500/20 px-3 py-1.5 text-xs font-semibold text-emerald-200">
+                    共 {report.dataset.total} 份标注合同
+                  </span>
                 </div>
-                <span className="rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white">
-                  共 {report.dataset.total} 份标注合同
-                </span>
+
+                {base && v2 && (
+                  <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                    <div className="rounded-xl bg-white/10 px-3 py-2">
+                      <div className="text-[11px] text-slate-300">F1 消融跃升</div>
+                      <div className="mt-0.5 font-mono text-sm font-bold text-emerald-300">
+                        {fmtPct(base.f1)} → {fmtPct(v2.f1)} ({fmtDeltaPp(v2.f1, base.f1)})
+                      </div>
+                    </div>
+                    <div className="rounded-xl bg-white/10 px-3 py-2">
+                      <div className="text-[11px] text-slate-300">最终法条编造率</div>
+                      <div className="mt-0.5 font-mono text-sm font-bold text-emerald-300">
+                        {fmtPct(base.citation_hallucination_final)} →{" "}
+                        {fmtPct(v2.citation_hallucination_final)}
+                      </div>
+                    </div>
+                    <div className="rounded-xl bg-white/10 px-3 py-2">
+                      <div className="text-[11px] text-slate-300">规则校验准确率</div>
+                      <div className="mt-0.5 font-mono text-sm font-bold text-emerald-300">
+                        {fmtPct(base.rule_tool_accuracy)} → {fmtPct(v2.rule_tool_accuracy)} (
+                        {fmtDeltaPp(v2.rule_tool_accuracy, base.rule_tool_accuracy)})
+                      </div>
+                    </div>
+                    <div className="rounded-xl bg-white/10 px-3 py-2">
+                      <div className="text-[11px] text-slate-300">负样本条款误报</div>
+                      <div className="mt-0.5 font-mono text-sm font-bold text-emerald-300">
+                        {fmtPct(base.clean_fpr)} → {fmtPct(v2.clean_fpr)}
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              <div className="grid grid-cols-2 gap-3 p-5 sm:grid-cols-3 lg:grid-cols-5">
                 {Object.entries(report.dataset.by_category).map(([cat, count]) => (
                   <div
                     key={cat}
@@ -279,7 +301,9 @@ export function EvalPage() {
                     <p className="mt-1 text-2xl font-bold text-slate-900">
                       {Math.round(v2.avg_tokens).toLocaleString()}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">约 ¥{v2.est_cost_cny.toFixed(4)} / 份</p>
+                    <p className="mt-1 text-xs text-slate-500">
+                      约 ¥{v2.est_cost_cny.toFixed(4)} / 份
+                    </p>
                   </div>
                   <div className="rounded-xl border border-slate-200 bg-white p-4 sm:col-span-2">
                     <p className="text-xs text-slate-500">端到端平均耗时</p>
@@ -304,16 +328,16 @@ export function EvalPage() {
                 <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
                   <thead className="bg-slate-50 text-slate-600">
                     <tr>
-                      <th className="px-4 py-2.5 font-semibold">配置</th>
-                      <th className="px-3 py-2.5 font-semibold">Precision</th>
-                      <th className="px-3 py-2.5 font-semibold">Recall</th>
-                      <th className="px-3 py-2.5 font-semibold">F1</th>
-                      <th className="px-3 py-2.5 font-semibold">负样本误报</th>
-                      <th className="px-3 py-2.5 font-semibold">原始编造</th>
-                      <th className="px-3 py-2.5 font-semibold">最终编造</th>
-                      <th className="px-3 py-2.5 font-semibold">规则准确率</th>
-                      <th className="px-3 py-2.5 font-semibold">平均 Token</th>
-                      <th className="px-3 py-2.5 font-semibold">平均耗时</th>
+                      <th scope="col" className="px-4 py-2.5 font-semibold">配置</th>
+                      <th scope="col" className="px-3 py-2.5 font-semibold">Precision</th>
+                      <th scope="col" className="px-3 py-2.5 font-semibold">Recall</th>
+                      <th scope="col" className="px-3 py-2.5 font-semibold">F1</th>
+                      <th scope="col" className="px-3 py-2.5 font-semibold">负样本误报</th>
+                      <th scope="col" className="px-3 py-2.5 font-semibold">原始编造</th>
+                      <th scope="col" className="px-3 py-2.5 font-semibold">最终编造</th>
+                      <th scope="col" className="px-3 py-2.5 font-semibold">规则准确率</th>
+                      <th scope="col" className="px-3 py-2.5 font-semibold">平均 Token</th>
+                      <th scope="col" className="px-3 py-2.5 font-semibold">平均耗时</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -358,7 +382,7 @@ export function EvalPage() {
                   {report.highlights.map((h) => (
                     <div
                       key={`${h.case_id}-${h.clause_anchor}`}
-                      className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
+                      className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-800">
@@ -388,49 +412,42 @@ export function EvalPage() {
                 <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">
                   Badcase 归因与迭代记录
                 </h2>
-                <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-                  <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
-                    <thead className="bg-slate-50 text-slate-600">
-                      <tr>
-                        <th className="px-4 py-2.5 font-semibold">轮次</th>
-                        <th className="px-4 py-2.5 font-semibold">改动说明</th>
-                        <th className="px-3 py-2.5 font-semibold">F1</th>
-                        <th className="px-3 py-2.5 font-semibold">负样本误报</th>
-                        <th className="px-3 py-2.5 font-semibold">最终编造率</th>
-                        <th className="px-3 py-2.5 font-semibold">规则准确率</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {report.iterations.map((it) => (
-                        <tr key={it.round}>
-                          <td className="px-4 py-2.5 font-mono font-semibold text-slate-900">
-                            Round {it.round}
-                          </td>
-                          <td className="px-4 py-2.5 text-slate-700">{it.change}</td>
-                          <td className="px-3 py-2.5 font-mono font-semibold">
-                            {fmtPct(it.f1)}
-                          </td>
-                          <td className="px-3 py-2.5 font-mono">{fmtPct(it.clean_fpr)}</td>
-                          <td className="px-3 py-2.5 font-mono">
-                            {fmtPct(it.citation_hallucination_final)}
-                          </td>
-                          <td className="px-3 py-2.5 font-mono">
-                            {it.rule_tool_accuracy !== undefined
-                              ? fmtPct(it.rule_tool_accuracy)
-                              : "-"}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                <ol className="space-y-3">
+                  {report.iterations.map((it) => (
+                    <li
+                      key={it.round}
+                      className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="rounded-md bg-slate-900 px-2.5 py-0.5 font-mono text-xs font-semibold text-white">
+                          Round {it.round}
+                        </span>
+                        <div className="flex flex-wrap gap-2 font-mono text-xs">
+                          <span className="rounded bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-800">
+                            F1 {fmtPct(it.f1)}
+                          </span>
+                          <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-700">
+                            负样本误报 {fmtPct(it.clean_fpr)}
+                          </span>
+                          <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-700">
+                            编造率 {fmtPct(it.citation_hallucination_final)}
+                          </span>
+                          {it.rule_tool_accuracy !== undefined && (
+                            <span className="rounded bg-indigo-50 px-2 py-0.5 text-indigo-800">
+                              规则准确率 {fmtPct(it.rule_tool_accuracy)}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <p className="mt-2 text-xs leading-relaxed text-slate-700">{it.change}</p>
+                    </li>
+                  ))}
+                </ol>
               </section>
             )}
           </>
         )}
-      </main>
-
-      <Disclaimer />
-    </div>
+      </div>
+    </AppShell>
   );
 }

@@ -1,33 +1,37 @@
-import { useEffect, useMemo, useReducer, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { ByokDrawer } from "../components/ByokDrawer";
+import { useEffect, useRef, useReducer, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { AppShell } from "../components/AppShell";
+import { AuditProgressBar } from "../components/AuditProgressBar";
 import { ContractView } from "../components/ContractView";
-import { Disclaimer } from "../components/Disclaimer";
 import { FollowUpDrawer } from "../components/FollowUpDrawer";
+import { HeroBanner } from "../components/HeroBanner";
 import { InputPanel } from "../components/InputPanel";
-import { RedactionReview } from "../components/RedactionReview";
+import { RedactionReview, type RedactionMeta } from "../components/RedactionReview";
 import { ResultPanel } from "../components/ResultPanel";
 import { SampleGallery } from "../components/SampleGallery";
 import { SummaryBar } from "../components/SummaryBar";
 import { ApiError, negotiate, streamAudit } from "../lib/api/client";
-import { createByokStore, type ByokConfig } from "../lib/byok/store";
+import type { PiiKind } from "../lib/pii/redact";
 import { replay, type SampleRecording } from "../lib/replay/replayer";
+import { useByok } from "../state/ByokContext";
 import { auditReducer, initialAuditState } from "../state/auditReducer";
 import type { ClauseAudit, ContractType } from "../types/events";
 
 type Stage = "input" | "redaction" | "result";
+type MobileResultTab = "risks" | "contract";
 
 export function WorkspacePage() {
-  const store = useMemo(() => createByokStore(), []);
-  const [byokConfig, setByokConfig] = useState<ByokConfig | null>(() => store.load());
-  const [byokOpen, setByokOpen] = useState(false);
+  const navigate = useNavigate();
+  const { byokConfig, openByok } = useByok();
 
   const [stage, setStage] = useState<Stage>("input");
   const [rawText, setRawText] = useState("");
   const [contractType, setContractType] = useState<ContractType>("rental");
+  const [redactionMeta, setRedactionMeta] = useState<RedactionMeta | undefined>(undefined);
   const [replayMeta, setReplayMeta] = useState<{ title: string } | null>(null);
   const [state, dispatch] = useReducer(auditReducer, initialAuditState);
 
+  const [mobileTab, setMobileTab] = useState<MobileResultTab>("risks");
   const [activeClauseId, setActiveClauseId] = useState<string | null>(null);
   const [flashClauseId, setFlashClauseId] = useState<string | null>(null);
   const [negotiatingClauseId, setNegotiatingClauseId] = useState<string | null>(null);
@@ -59,14 +63,23 @@ export function WorkspacePage() {
       setFlashClauseId(null);
     }, 1200);
 
-    const domId = scrollTarget === "clause" ? `clause-${clauseId}` : `card-${clauseId}`;
-    const el = document.getElementById(domId);
-    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    // 窄屏下自动切换到目标 Tab 再滚动定位
+    setMobileTab(scrollTarget === "clause" ? "contract" : "risks");
+
+    window.setTimeout(() => {
+      const domId = scrollTarget === "clause" ? `clause-${clauseId}` : `card-${clauseId}`;
+      const el = document.getElementById(domId);
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 40);
   };
 
-  const handleStartAudit = async (redactedText: string, type: ContractType) => {
+  const handleStartAudit = async (
+    redactedText: string,
+    type: ContractType,
+    meta?: RedactionMeta,
+  ) => {
     if (!byokConfig) {
-      setByokOpen(true);
+      openByok();
       return;
     }
     abortRef.current?.abort();
@@ -74,7 +87,9 @@ export function WorkspacePage() {
     abortRef.current = ac;
 
     setContractType(type);
+    setRedactionMeta(meta);
     setReplayMeta(null);
+    setMobileTab("risks");
     setStage("result");
     setActiveClauseId(null);
     setActionToast(null);
@@ -106,8 +121,11 @@ export function WorkspacePage() {
     const ac = new AbortController();
     abortRef.current = ac;
 
+    setRawText("");
+    setRedactionMeta(undefined);
     setContractType(sample.contract_type);
     setReplayMeta({ title: sample.title });
+    setMobileTab("risks");
     setStage("result");
     setActiveClauseId(null);
     setActionToast(null);
@@ -140,9 +158,32 @@ export function WorkspacePage() {
     setStage("input");
   };
 
+  const handleCompareV2 = () => {
+    const isRealAuditWithRaw = replayMeta === null && rawText.trim().length > 0;
+    navigate("/compare", {
+      state: {
+        v1Text: isRealAuditWithRaw ? rawText : state.normalizedText,
+        v1AlreadyRedacted: !isRealAuditWithRaw,
+        customTerms: redactionMeta?.customTerms ?? [],
+        enabledKinds: (redactionMeta?.enabledKinds ?? [
+          "id_card",
+          "phone",
+          "bank_card",
+          "email",
+          "wechat",
+          "address",
+          "party_name",
+          "custom",
+        ]) as PiiKind[],
+        contractType,
+        sourceTitle: replayMeta?.title ?? "当前已审查合同 V1",
+      },
+    });
+  };
+
   const handleGenerateNegotiation = async (audit: ClauseAudit, clauseText: string) => {
     if (!byokConfig) {
-      setByokOpen(true);
+      openByok();
       return;
     }
     setNegotiatingClauseId(audit.clause_id);
@@ -171,125 +212,136 @@ export function WorkspacePage() {
     setFollowUpTarget({ audit, clauseText });
   };
 
+  const riskCount = Object.values(state.results).filter((r) => r.risk_level !== "safe").length;
+
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-3">
-            <Link to="/" className="text-base font-bold tracking-tight text-slate-900">
-              契盾 AI <span className="font-normal text-slate-500">· ContractGuard</span>
-            </Link>
-            <span className="hidden rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-600 sm:inline-block">
-              租房 / 劳动 / 实习合同避坑审查
-            </span>
-          </div>
-
-          <nav className="flex items-center gap-2 text-xs font-medium">
-            <Link
-              to="/eval"
-              className="rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-            >
-              评测基准（Eval）
-            </Link>
-            <button
-              type="button"
-              onClick={() => setByokOpen(true)}
-              className={`rounded-lg border px-3 py-1.5 transition ${
-                byokConfig
-                  ? "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
-                  : "border-blue-300 bg-blue-50 text-blue-800 hover:bg-blue-100"
-              }`}
-            >
-              {byokConfig ? `已配置：${byokConfig.chatModel}` : "配置模型 Key (BYOK)"}
-            </button>
-          </nav>
+    <AppShell title="契盾 AI · ContractGuard — 合同避坑审查工作台">
+      {actionToast && (
+        <div className="mb-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-xs text-amber-900">
+          {actionToast}
         </div>
-      </header>
+      )}
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
-        {actionToast && (
-          <div className="mb-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-xs text-amber-900">
-            {actionToast}
-          </div>
-        )}
-
-        {stage === "input" && (
+      {stage === "input" && (
+        <div className="space-y-6">
+          <HeroBanner
+            onJumpToSamples={() => {
+              document.getElementById("sample-gallery")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            onJumpToImport={() => {
+              document.getElementById("contract-import")?.scrollIntoView({ behavior: "smooth" });
+            }}
+          />
           <InputPanel
             byokConfig={byokConfig}
-            onOpenByok={() => setByokOpen(true)}
+            onOpenByok={openByok}
             onTextReady={(txt) => {
               setRawText(txt);
               setStage("redaction");
             }}
             sampleGallery={<SampleGallery onSelectSample={handleStartReplay} />}
           />
-        )}
+        </div>
+      )}
 
-        {stage === "redaction" && (
-          <RedactionReview
-            rawText={rawText}
-            hasByok={Boolean(byokConfig?.apiKey)}
-            onBack={() => setStage("input")}
-            onOpenByok={() => setByokOpen(true)}
-            onStartAudit={handleStartAudit}
+      {stage === "redaction" && (
+        <RedactionReview
+          rawText={rawText}
+          hasByok={Boolean(byokConfig?.apiKey)}
+          onBack={() => setStage("input")}
+          onOpenByok={openByok}
+          onStartAudit={handleStartAudit}
+        />
+      )}
+
+      {stage === "result" && (
+        <div className="space-y-4">
+          <SummaryBar
+            state={state}
+            contractType={contractType}
+            isReplay={replayMeta !== null}
+            replayTitle={replayMeta?.title}
+            onStopStream={handleStopStream}
+            onResetToInput={handleResetToInput}
+            onCompareV2={handleCompareV2}
           />
-        )}
 
-        {stage === "result" && (
-          <div className="space-y-4">
-            <SummaryBar
-              state={state}
-              contractType={contractType}
-              isReplay={replayMeta !== null}
-              replayTitle={replayMeta?.title}
-              onStopStream={handleStopStream}
-              onResetToInput={handleResetToInput}
-            />
+          <AuditProgressBar state={state} />
 
-            <div className="grid gap-5 lg:grid-cols-12">
-              <div className="lg:col-span-5 lg:sticky lg:top-20 self-start">
-                <ContractView
-                  normalizedText={state.normalizedText}
-                  clauses={state.clauses}
-                  results={state.results}
-                  safeIds={state.safeIds}
-                  activeClauseId={activeClauseId}
-                  flashClauseId={flashClauseId}
-                  onSelectClause={(cid) => triggerLocate(cid, "card")}
-                />
-              </div>
+          {/* 窄屏 (< lg) 粘性双 Tab 切换器 */}
+          <div
+            role="tablist"
+            aria-label="移动端视图切换"
+            className="no-print sticky top-[96px] z-20 flex rounded-xl border border-slate-200 bg-white/95 p-1 shadow-xs backdrop-blur lg:hidden"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileTab === "risks"}
+              onClick={() => setMobileTab("risks")}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowRight") setMobileTab("contract");
+              }}
+              className={`flex-1 rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                mobileTab === "risks"
+                  ? "border-b-2 border-slate-900 bg-slate-900 text-white"
+                  : "text-slate-600"
+              }`}
+            >
+              风险分析 ({riskCount + state.missing.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileTab === "contract"}
+              onClick={() => setMobileTab("contract")}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowLeft") setMobileTab("risks");
+              }}
+              className={`flex-1 rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                mobileTab === "contract"
+                  ? "border-b-2 border-slate-900 bg-slate-900 text-white"
+                  : "text-slate-600"
+              }`}
+            >
+              脱敏合同全文 ({state.clauses.length})
+            </button>
+          </div>
 
-              <div className="lg:col-span-7">
-                <ResultPanel
-                  state={state}
-                  activeClauseId={activeClauseId}
-                  negotiatingClauseId={negotiatingClauseId}
-                  onLocateClause={(cid) => triggerLocate(cid, "clause")}
-                  onGenerateNegotiation={handleGenerateNegotiation}
-                  onOpenFollowUp={handleOpenFollowUp}
-                />
-              </div>
+          <div className="grid gap-5 lg:grid-cols-12">
+            <div
+              className={`self-start lg:sticky lg:top-20 lg:col-span-5 lg:block ${
+                mobileTab === "contract" ? "block" : "hidden"
+              }`}
+            >
+              <ContractView
+                normalizedText={state.normalizedText}
+                clauses={state.clauses}
+                results={state.results}
+                safeIds={state.safeIds}
+                activeClauseId={activeClauseId}
+                flashClauseId={flashClauseId}
+                onSelectClause={(cid) => triggerLocate(cid, "card")}
+              />
+            </div>
+
+            <div
+              className={`lg:col-span-7 lg:block ${
+                mobileTab === "risks" ? "block" : "hidden"
+              }`}
+            >
+              <ResultPanel
+                state={state}
+                activeClauseId={activeClauseId}
+                negotiatingClauseId={negotiatingClauseId}
+                onLocateClause={(cid) => triggerLocate(cid, "clause")}
+                onGenerateNegotiation={handleGenerateNegotiation}
+                onOpenFollowUp={handleOpenFollowUp}
+              />
             </div>
           </div>
-        )}
-      </main>
-
-      <Disclaimer />
-
-      <ByokDrawer
-        open={byokOpen}
-        initialConfig={byokConfig}
-        persistent={store.persistent}
-        onSave={(cfg) => {
-          store.save(cfg);
-          setByokConfig(cfg);
-        }}
-        onClear={() => {
-          store.clear();
-          setByokConfig(null);
-        }}
-        onClose={() => setByokOpen(false)}
-      />
+        </div>
+      )}
 
       <FollowUpDrawer
         open={followUpTarget !== null}
@@ -297,9 +349,9 @@ export function WorkspacePage() {
         clauseText={followUpTarget?.clauseText ?? ""}
         contractType={contractType}
         byokConfig={byokConfig}
-        onOpenByok={() => setByokOpen(true)}
+        onOpenByok={openByok}
         onClose={() => setFollowUpTarget(null)}
       />
-    </div>
+    </AppShell>
   );
 }
