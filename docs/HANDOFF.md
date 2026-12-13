@@ -1,6 +1,6 @@
 # ContractGuard AI（契盾 AI）跨会话交接文档
 
-> 本文档更新于 **2026-12-09**，用于新建会话时快速接续 **ContractGuard AI（契盾 AI）** 的线上收尾确认、模拟面试/简历打磨、GitHub 开源包装或后续功能迭代。**Week 1 ~ Week 4（Task 1 ~ Task 22）已全部完成并上线至魔搭创空间。**
+> 本文档更新于 **2026-12-13**，用于新建会话时快速接续 **ContractGuard AI（契盾 AI）** 的线上收尾确认、模拟面试/简历打磨、GitHub 开源包装或后续功能迭代。**Week 1 ~ Week 4（Task 1 ~ Task 22）及 2026-12-13 页面包装 / WebSocket 防缓冲 / 自动模型识别 / 合同修订防暗坑对比升级已全部完成。**
 
 ---
 
@@ -52,14 +52,26 @@
 - `bce279b` `fix(deploy): 前端生产构建排除测试夹具依赖并直接调用虚拟环境 uvicorn`（新增 `frontend/tsconfig.build.json`，解决魔搭 Docker 构建期 `TS2307`）
 - `972b640` `docs: 回填魔搭创空间公网地址与线上验收实录`
 
-### 最新本地回归验证基线
-- **后端单测**：`cd backend; uv run pytest -q` → **98 passed**
+### 2026-12-13 页面包装、流式防缓冲、自动模型发现与 `/compare` 升级提交
+- `0802df2` `docs: 新增页面包装、防缓冲流式、自动模型发现与合同对比设计及计划文档`
+- `3a274ba` `feat(api): 新增 /api/v1/byok/models 自动模型列表拉取与智能分类接口`
+- `8e1c3e1` `feat(backend): 新增合同修订防暗坑增量复审引擎 comparator 与 /api/v1/compare/audit 接口`（`comparator.py` 310 行，跨条款 `fact_sources` 归因 + Verifier 防洗白）
+- `e8dbc1d` `feat(streaming): 新增无状态 WebSocket 零缓冲主推通道并加固 SSE 防代理缓冲`（`/api/v1/ws/{audit,compare/audit,followup}` + SSE `no-transform`/4KB padding）
+- `b00705a` `feat(samples): 真实录制租房合同 V1 vs V2 修订防暗坑 0-Key 对比演示样例`（`compare_rental_v1_v2.json`，4 条变动覆盖 `risk_resolved`/`risk_persists`/`new_trap`，省约 75% 开销）
+- `35b304b` `feat(web-core): 新增双文档共享脱敏、本地条款 Diff、WS+SSE 双保险传输与 12 厂商配置`（`redactPair`、12 家主流厂商预设、百炼诚实降级说明）
+- `dfc544d` `feat(ui): 建立现代法务科技风 AppShell、全局 BYOK 状态与自动识别模型选择器`
+- `a1f8ad9` `feat(web): 升级首页 Hero、工作台实时进度条、移动端双 Tab、打印报告与 /eval 看板`
+- `89f7ae4` `feat(compare): 实现 /compare 合同修订防暗坑对比页与 0-Key 流式回放`
+
+### 最新本地回归验证基线（2026-12-13）
+- **后端单测**：`cd backend; uv run pytest -q` → **112 passed**
 - **后端检查**：`cd backend; uv run ruff check .` → **All checks passed!**
 - **Eval 离线回归**：`cd backend; uv run python -m eval.run --configs baseline,v1_bm25,v2_full --fake ...` → **三组 27 份全通**
-- **前端单测**：`cd frontend; npx.cmd vitest run` → **26 passed（9 个测试文件）**
+- **前端单测**：`cd frontend; npx.cmd vitest run` → **13 个测试文件 40 passed**
 - **前端构建**：`cd frontend; npm run build` → `tsc -p tsconfig.build.json --noEmit && vite build` 通过，产物输出到 `backend/app/static/`
+- **本地生产形态实测（`127.0.0.1:7860`）**：`/`、`/compare`、`/eval`、`/api/v1/health` 均 HTTP `200`；真实 `SILICONFLOW_API_KEY` 实测 `POST /api/v1/byok/models` 返回 `supported=True, chat=67, vision=6, embed=8, indexed=['BAAI/bge-m3']`；浏览器桌面（`1280×800`）与移动（`390×844`）视口实测首页 4+1 样例回放、12 厂商 BYOK 抽屉、`/compare?demo=compare_rental_v1_v2` 省 75% 开销演示、`/eval` 看板与窄屏粘性双 Tab 全通，0 Console/网络报错、0 横向溢出。
 
-### 6 大核心模块最终精确行数统计（全部 ≤ 350 行）
+### 6 大原核心模块 + 新增对比引擎行数统计（全部 ≤ 350 行）
 
 | 模块路径 | 职责摘要 | 实际行数 |
 |---|---|---:|
@@ -68,8 +80,9 @@
 | `backend/app/core/rule_tools.py` | 租房 / 正式劳动 / 在校实习三域确定性法规规则引擎 | 298 |
 | `backend/app/core/verifier.py` | 法条白名单、原文子串偏移与规则冲突三重校验及定向重试 | 200 |
 | `backend/app/core/orchestrator.py` | 两阶段粗筛 + 并发精审状态机与单条故障隔离 SSE 推送 | 324 |
+| `backend/app/core/comparator.py` | V1 vs V2 增量防暗坑复审、跨条款 `fact_sources` 归因与防洗白 | 310 |
 | `backend/eval/runner.py` | 三组消融评测编排、逐用例指标采集与 `.raw.jsonl` 归因导出 | 245 |
-| **合计** | **6 个核心 Python 模块** | **1,482** |
+| **合计** | **7 个核心 Python 模块** | **1,792** |
 
 ---
 

@@ -18,7 +18,8 @@ license: mit
 ## 在线体验与零门槛演示
 
 - **魔搭创空间公网地址**：https://www.modelscope.cn/studios/Introverted/ContractGuardAI （国内 HTTPS 免登录直连，全屏模式：`?mode=full`，端口 `7860`）
-- **3 秒零 Key 离线回放**：无需配置任何 API Key，首页内置 **4 份真实录制经典合同样例**（黑心中介租房陷阱、应届生高危劳动合同、在校生高危实习协议、规范合规租房对照组），按真实 SSE 流式节奏离线回放全屏联动高亮、法条原文溯源、Trace 证据链与协商话术。
+- **4+1 零 Key 离线回放**：无需配置任何 API Key，首页内置 **4 份真实录制经典审查样例**（黑心中介租房陷阱、应届生高危劳动合同、在校生高危实习协议、规范合规租房对照组）+ **1 组 V1→V2 修订防暗坑对比样例**（`compare_rental_v1_v2`），按真实流式节奏离线重演原文高亮、法条溯源、Trace 证据链与防暗坑判定。
+- **V1 vs V2 合同修订防暗坑对比（`/compare`）**：支持从审查结果页一键带入 V1、导入对方修改版 V2 进行本地毫秒级条款对齐与字符级红删绿增 Diff，并仅针对变动/新增条款触发 AI 增量复审（跨条款规则全量保真，示例省约 75% 精审开销）。
 - **评测基准看板**：访问 `/eval`（创空间直达：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI?mode=full&app_path=%2Feval`）可查看 27 份黄金/对抗/负样本评测集上的三组消融对比与 4 轮 Badcase 迭代轨迹。
 
 ---
@@ -26,10 +27,12 @@ license: mit
 ## 核心特性与技术亮点
 
 1. **三域法理严格隔离**：显式区分「租房合同」「正式劳动合同（含毕业签约）」「在校生实习协议」，`internship` 身份独立路由至《职业学校学生实习管理规定》与《民法典》格式条款，**0 误套《劳动合同法》第十九/二十条试用期规定**，同时能识别“已毕业仍签实习协议”的伪装劳动关系。
-2. **原生可控「两阶段粗筛 + 并发精审」状态机**：不引入 LangChain / LlamaIndex / LangGraph 等黑盒框架，由原生 Python（`asyncio` + `Pydantic v2`）驱动。Stage 1 抽取全局事实 `GlobalFacts` 与疑似风险条款并与确定性规则命中取并集（防粗筛漏报），Stage 2 通过 `asyncio.Semaphore(5)` 并发深审并按 `asyncio.as_completed` SSE 逐卡推送，平均耗时约 27.9s、平均仅消耗 **4,883 Tokens**（约 ¥0.02/份）。
-3. **法条级混合检索（Hybrid RAG）+ 单 Key 优雅降级**：87 条权威官方法条原文（9 部法规）+ 32 条霸王条款信号图谱 + 预计算静态 `.npz` 向量（`BAAI/bge-m3`，220.92 KB）。同时支持 BM25 + 静态向量 + 陷阱信号 RRF（`k=60`）三路融合；无 Embedding 模型或接口超时时自动无缝降级为增强 BM25（`bm25_enhanced_fallback`），并在 Trace 面板透明展示。
-4. **程序化防幻觉护栏（Citation & Factuality Verifier）**：硬校验引用法条白名单、`evidence_quote` 原文子串绝对字符偏移、以及 `statute`/`judicial_interpretation` 规则防洗白；不通过则携带白名单与错误明细定向自修正重试 1 次，仍不通过则剥离非法引用并标记人工复核，将最终法条编造率压至 **0.0%**。
-5. **交互式单条款多轮追问 & 双风格话术**：支持对任意条款点击按需生成「温和礼貌 / 坚定据理 / 修订建议」话术，并通过带 Tool-Calling 循环（`search_legal_kb` / `run_rule_calculator`）的多轮追问抽屉深度追问。
+2. **原生可控「两阶段粗筛 + 并发精审」状态机 + 4 阶段实时进度条**：不引入 LangChain / LlamaIndex / LangGraph 等黑盒框架，由原生 Python（`asyncio` + `Pydantic v2`）驱动。Stage 1 抽取全局事实 `GlobalFacts` 与疑似风险条款并与确定性规则命中取并集（防粗筛漏报），Stage 2 通过 `asyncio.Semaphore(5)` 并发深审并按 `asyncio.as_completed` 实时推送，平均耗时约 27.9s、平均仅消耗 **4,883 Tokens**（约 ¥0.02/份）。
+3. **抗魔搭反代缓冲双通道流式传输**：后端新增无状态 WebSocket 端点（`/api/v1/ws/{audit,compare/audit,followup}`，首帧 JSON 传 BYOK 鉴权、不进 URL、15 秒应用心跳），直接绕开 `*.ms.show` 反代缓冲实现风险卡片逐条实时弹出；同时加固 SSE 响应头（`Cache-Control: no-cache, no-transform`、`Content-Encoding: identity`、`X-Accel-Buffering: no` + 首包 4KB comment padding），前端采用「WS 优先、未收业务事件前自动无缝降级 SSE」。
+4. **12 家主流厂商预设 + 填 Key 自动识别模型**：BYOK 抽屉支持硅基流动、阿里云百炼、DeepSeek、智谱 BigModel、月之暗面 Kimi、火山方舟豆包、腾讯混元、MiniMax、OpenAI、Google Gemini、OpenRouter 及自定义 OpenAI 兼容端点；填完 API Key 后通过 `/api/v1/byok/models` 自动探测并分类可用 Chat / Vision / Embedding 模型，支持可搜索下拉挑选与自由手输。
+5. **V1 vs V2 合同修订防暗坑对比（`comparator.py`）**：前端本地条款/字符级 Diff + 双文档共享映射表 PII 脱敏（避免编号漂移假 Diff），后端由 `GlobalFacts` 抽取 + 跨条款 `fact_sources` 归因保证改前/改后跨条款规则不漏算，仅并发精审变更条款并输出「暗改新坑 / 风险残留 / 风险化解 / 中性微调」判定与省 Token 估算。
+6. **法条级混合检索（Hybrid RAG）+ 程序化防幻觉护栏**：87 条权威官方法条原文（9 部法规）+ 32 条霸王条款信号图谱 + 预计算静态 `.npz` 向量（`BAAI/bge-m3`，220.92 KB）；支持无向量/异常自动无缝降级增强 BM25；`CitationVerifier` 硬校验白名单、原文子串偏移与规则防洗白，将最终法条编造率压至 **0.0%**。
+7. **交互式单条款追问、双风格话术 & 多格式导出**：支持单条款多轮 Tool-Calling 追问、按需生成双风格协商话术、风险筛选与移动端粘性双 Tab 联动，以及 `.md` 报告、精简待谈清单复制与原生 `@media print` 打印/存为 PDF。
 
 ---
 
@@ -140,12 +143,12 @@ uv run uvicorn app.main:create_app --factory --host 127.0.0.1 --port 7860
 
 ### 3. 全量测试与自动化评测
 ```powershell
-# 后端单测（98 passed）与静态检查
+# 后端单测（112 passed）与静态检查
 cd backend
 uv run pytest -q
 uv run ruff check .
 
-# 前端单测（9 文件 26 passed）
+# 前端单测（13 文件 40 passed）
 cd ../frontend
 npx.cmd vitest run
 
