@@ -111,7 +111,9 @@ async def _run_ws_stream(
 
     async def _watch_disconnect() -> None:
         while True:
-            await ws.receive()
+            msg = await ws.receive()
+            if msg.get("type") == "websocket.disconnect":
+                return
 
     hb_task = asyncio.create_task(_heartbeat())
     stream_task = asyncio.create_task(_stream_events())

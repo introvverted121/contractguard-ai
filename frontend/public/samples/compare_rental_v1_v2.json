@@ -1,0 +1,610 @@
+{
+  "sample_id": "compare_rental_v1_v2",
+  "title": "租房合同 V1 → V2 修订防暗坑对比（表面删违约金 · 暗塞保洁费与涨租权）",
+  "subtitle": "房东改后第六条违约金已合规化解，但第七条维修转嫁换壳残留，第八条与第十五条暗藏克扣保洁费与单方涨租 15% 新坑",
+  "contract_type": "rental",
+  "v1_text": "房屋租赁合同\n甲方（出租人）：[甲方姓名]\n乙方（承租人）：[乙方姓名]\n\n第一条 房屋坐落于[地址_1]，建筑面积约 48 平方米，一室一厅。\n第二条 租赁期限为一年，自 2027 年 7 月 1 日起至 2028 年 6 月 30 日止。\n第三条 月租金为人民币 2800 元，按季度预付；租赁押金为 5600 元（押二付三）。\n第四条 乙方应于每月 1 日前将租金转入甲方指定账户，逾期每日加收千分之五滞纳金。\n第五条 租赁期内水费、电费、燃气费及物业管理费均由乙方按实际使用表计自行缴纳。\n第六条 租赁期内如乙方提前退租或提出解除合同，甲方有权无条件没收全部押金，不予退还，且乙方须另行支付三个月租金（8400 元）作为违约金。\n第七条 房屋及室内家电设施在交付后的一切维修责任及费用，包括管道老化、墙面开裂等自然损耗，均由乙方自行承担，甲方概不负责。\n第八条 本房屋为新装修交付，甲方对室内甲醛等空气质量指标不作保证，乙方入住后如因空气质量或房屋安全产生健康问题，均由乙方自行负责，不得以此为由要求退租。\n第九条 甲方保留房屋备用钥匙，为检查房屋安全可随时直接进入租赁房屋，无需提前通知乙方。\n第十条 租赁期满乙方如继续租住，应在期满前三十日提出；逾期未腾退房屋的，甲方有权采取断水断电、更换门锁等方式收回房屋。\n第十一条 未经甲方书面同意，乙方不得将房屋转租或分租给第三人。\n第十二条 本合同如有未尽事宜或条款歧义，最终解释权归甲方所有。\n第十三条 双方因履行本合同发生争议，应友好协商；协商不成的，可向房屋所在地人民法院提起诉讼。\n第十四条 本合同一式两份，甲乙双方各执一份，自签字之日起生效。",
+  "v2_text": "房屋租赁合同\n甲方（出租人）：[甲方姓名]\n乙方（承租人）：[乙方姓名]\n\n第一条 房屋坐落于[地址_1]，建筑面积约 48 平方米，一室一厅。\n第二条 租赁期限为一年，自 2027 年 7 月 1 日起至 2028 年 6 月 30 日止。\n第三条 月租金为人民币 2800 元，按季度预付；租赁押金为 5600 元（押二付三）。\n第四条 乙方应于每月 1 日前将租金转入甲方指定账户，逾期每日加收千分之五滞纳金。\n第五条 租赁期内水费、电费、燃气费及物业管理费均由乙方按实际使用表计自行缴纳。\n第六条 租赁期内乙方提前退租的，提前三十日书面通知甲方即可解除合同，按实际居住天数结算租金；违约责任以不超过半个月租金（1400 元）为上限，剩余押金按期全额退还。\n第七条 房屋及室内全部家电设施交付后的一切日常修理与更换责任及费用，除结构坍塌外仍均由乙方自行承担并自费维修，甲方不承担相关维修开支。\n第八条 甲方保证房屋室内空气质量符合国家居住标准；但乙方退租时无论房屋实际卫生状况如何，均须额外扣除半个月租金（1400 元）作为固定深度保洁与折旧费，不得异议。\n第九条 甲方保留房屋备用钥匙，为检查房屋安全可随时直接进入租赁房屋，无需提前通知乙方。\n第十条 租赁期满乙方如继续租住，应在期满前三十日提出；逾期未腾退房屋的，甲方有权采取断水断电、更换门锁等方式收回房屋。\n第十一条 未经甲方书面同意，乙方不得将房屋转租或分租给第三人。\n第十二条 本合同如有未尽事宜或条款歧义，最终解释权归甲方所有。\n第十三条 双方因履行本合同发生争议，应友好协商；协商不成的，可向房屋所在地人民法院提起诉讼。\n第十四条 本合同一式两份，甲乙双方各执一份，自签字之日起生效。\n第十五条 租赁期内如遇周边同类房源租金或小区物业费上涨，甲方有权提前十日通知后单方上调月租金不超过 15%，乙方须按新标准补齐差额。",
+  "changes": [
+    {
+      "change_id": "chg_c006",
+      "change_type": "modified",
+      "v1_text": "第六条 租赁期内如乙方提前退租或提出解除合同，甲方有权无条件没收全部押金，不予退还，且乙方须另行支付三个月租金（8400 元）作为违约金。",
+      "v2_text": "第六条 租赁期内乙方提前退租的，提前三十日书面通知甲方即可解除合同，按实际居住天数结算租金；违约责任以不超过半个月租金（1400 元）为上限，剩余押金按期全额退还。"
+    },
+    {
+      "change_id": "chg_c007",
+      "change_type": "modified",
+      "v1_text": "第七条 房屋及室内家电设施在交付后的一切维修责任及费用，包括管道老化、墙面开裂等自然损耗，均由乙方自行承担，甲方概不负责。",
+      "v2_text": "第七条 房屋及室内全部家电设施交付后的一切日常修理与更换责任及费用，除结构坍塌外仍均由乙方自行承担并自费维修，甲方不承担相关维修开支。"
+    },
+    {
+      "change_id": "chg_c008",
+      "change_type": "modified",
+      "v1_text": "第八条 本房屋为新装修交付，甲方对室内甲醛等空气质量指标不作保证，乙方入住后如因空气质量或房屋安全产生健康问题，均由乙方自行负责，不得以此为由要求退租。",
+      "v2_text": "第八条 甲方保证房屋室内空气质量符合国家居住标准；但乙方退租时无论房屋实际卫生状况如何，均须额外扣除半个月租金（1400 元）作为固定深度保洁与折旧费，不得异议。"
+    },
+    {
+      "change_id": "chg_c015",
+      "change_type": "added",
+      "v1_text": "",
+      "v2_text": "第十五条 租赁期内如遇周边同类房源租金或小区物业费上涨，甲方有权提前十日通知后单方上调月租金不超过 15%，乙方须按新标准补齐差额。"
+    }
+  ],
+  "unchanged_count": 12,
+  "recorded_at": "2026-12-13T08:20:12.569667+00:00",
+  "chat_model": "Qwen/Qwen2.5-72B-Instruct",
+  "events": [
+    {
+      "t_ms": 0,
+      "event": "meta",
+      "data": {
+        "request_id": "0aae0f8d6042",
+        "contract_type": "rental",
+        "retrieval_mode": "hybrid",
+        "chat_model": "Qwen/Qwen2.5-72B-Instruct",
+        "changed_count": 4,
+        "unchanged_count": 12
+      }
+    },
+    {
+      "t_ms": 13194,
+      "event": "compare_triage",
+      "data": {
+        "facts": {
+          "contract_term_months": 12.0,
+          "open_ended": false,
+          "probation_months": null,
+          "regular_salary": null,
+          "probation_salary": null,
+          "monthly_rent": 2800.0,
+          "deposit_months": 2.0,
+          "penalty_amount": 1400.0,
+          "penalty_months_of_rent": 0.5,
+          "training_cost": null,
+          "service_period_months": null,
+          "non_compete_months": null,
+          "non_compete_compensation_monthly": null,
+          "deposit_forfeit_unconditional": false,
+          "injury_exemption": false,
+          "worker_penalty_clause": false,
+          "is_graduated": null,
+          "weekly_hours": null,
+          "withhold_documents": false,
+          "charges_deposit_to_worker": false,
+          "withhold_stipend_on_quit": false,
+          "fact_sources": {
+            "contract_term_months": [
+              "c002"
+            ],
+            "open_ended": [
+              "c002"
+            ],
+            "monthly_rent": [
+              "c003"
+            ],
+            "deposit_months": [
+              "c003"
+            ],
+            "penalty_amount": [
+              "c006"
+            ],
+            "penalty_months_of_rent": [
+              "c006"
+            ]
+          }
+        },
+        "rule_findings": [],
+        "unbound_rule_findings": [],
+        "audited_change_ids": [
+          "chg_c006",
+          "chg_c007",
+          "chg_c008",
+          "chg_c015"
+        ],
+        "skipped_change_ids": []
+      }
+    },
+    {
+      "t_ms": 26499,
+      "event": "change_result",
+      "data": {
+        "change_id": "chg_c006",
+        "change_type": "modified",
+        "verdict": "risk_resolved",
+        "risk_level": "safe",
+        "title": "租赁期内提前退租的违约责任",
+        "change_summary": "修改后，提前退租只需提前三十日书面通知，违约金上限为半个月租金，押金按期全额退还，原有风险已实质化解。",
+        "analysis": "原条款中，乙方提前退租或提出解除合同将无条件没收全部押金并支付三个月租金作为违约金，这对乙方极为不利。修改后的条款要求乙方提前三十日书面通知即可解除合同，并且违约责任以不超过半个月租金为上限，剩余押金按期全额退还。这一修改符合《中华人民共和国民法典》第七百二十四条和第七百二十九条的规定，合理减轻了乙方的违约责任，原有风险已按法定红线或公平原则实质化解。",
+        "evidence_quote": "第六条 租赁期内乙方提前退租的，提前三十日书面通知甲方即可解除合同，按实际居住天数结算租金；违约责任以不超过半个月租金（1400 元）为上限，剩余押金按期全额退还。",
+        "quote_start": 0,
+        "quote_end": 82,
+        "citations": [
+          {
+            "law_name": "中华人民共和国民法典",
+            "article_no": "第七百二十四条",
+            "chunk_id": "civil_code-724",
+            "content": "有下列情形之一，非因承租人原因致使租赁物无法使用的，承租人可以解除合同：\n（一）租赁物被司法机关或者行政机关依法查封、扣押；\n（二）租赁物权属有争议；\n（三）租赁物具有违反法律、行政法规关于使用条件的强制性规定情形。"
+          },
+          {
+            "law_name": "中华人民共和国民法典",
+            "article_no": "第七百二十九条",
+            "chunk_id": "civil_code-729",
+            "content": "因不可归责于承租人的事由，致使租赁物部分或者全部毁损、灭失的，承租人可以请求减少租金或者不支付租金；因租赁物部分或者全部毁损、灭失，致使不能实现合同目的的，承租人可以解除合同。"
+          }
+        ],
+        "citation_verified": true,
+        "risk_tags": [],
+        "negotiation": null,
+        "trace": {
+          "retrieval_mode": "hybrid",
+          "retrieved": [
+            {
+              "chunk_id": "civil_code-722",
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百二十二条",
+              "content": "承租人无正当理由未支付或者迟延支付租金的，出租人可以请求承租人在合理期限内支付；承租人逾期不支付的，出租人可以解除合同。",
+              "bm25_rank": 6,
+              "vector_rank": 1,
+              "trap_rank": null,
+              "rrf_score": 0.031545
+            },
+            {
+              "chunk_id": "civil_code-721",
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百二十一条",
+              "content": "承租人应当按照约定的期限支付租金。对支付租金的期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定，租赁期限不满一年的，应当在租赁期限届满时支付；租赁期限一年以上的，应当在每届满一年时支付，剩余期限不满一年的，应当在租赁期限届满时支付。",
+              "bm25_rank": 3,
+              "vector_rank": 4,
+              "trap_rank": null,
+              "rrf_score": 0.031498
+            },
+            {
+              "chunk_id": "civil_code-729",
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百二十九条",
+              "content": "因不可归责于承租人的事由，致使租赁物部分或者全部毁损、灭失的，承租人可以请求减少租金或者不支付租金；因租赁物部分或者全部毁损、灭失，致使不能实现合同目的的，承租人可以解除合同。",
+              "bm25_rank": 4,
+              "vector_rank": 9,
+              "trap_rank": null,
+              "rrf_score": 0.030118
+            },
+            {
+              "chunk_id": "civil_code-724",
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百二十四条",
+              "content": "有下列情形之一，非因承租人原因致使租赁物无法使用的，承租人可以解除合同：\n（一）租赁物被司法机关或者行政机关依法查封、扣押；\n（二）租赁物权属有争议；\n（三）租赁物具有违反法律、行政法规关于使用条件的强制性规定情形。",
+              "bm25_rank": 8,
+              "vector_rank": 6,
+              "trap_rank": null,
+              "rrf_score": 0.029857
+            },
+            {
+              "chunk_id": "housing_rental_regulation-25",
+              "law_name": "住房租赁条例",
+              "article_no": "第二十五条",
+              "content": "住房租赁经纪机构不得有下列行为：\n（一）为出租不符合建筑、消防、燃气、室内装饰装修等方面的法律、法规、规章或者强制性标准的住房提供经纪服务；\n（二）为单独出租厨房、卫生间、阳台、过道、地下储藏室、车库等非居住空间用于居住提供经纪服务；\n（三）为单间租住人数上限或者人均最低租住面积不符合规定标准的住房出租提供经纪服务；\n（四）代收、代付住房租金、押金；\n（五）未经当事人同意，以当事人名义签订住房租赁合同；\n（六）法律、法规、规章禁止从事的其他行为。",
+              "bm25_rank": 1,
+              "vector_rank": null,
+              "trap_rank": null,
+              "rrf_score": 0.016393
+            }
+          ],
+          "rule_findings": [],
+          "verifier": {
+            "passed": true,
+            "retried": false,
+            "issues": [],
+            "removed_citations": [],
+            "level_upgraded": false
+          },
+          "raw_citations": [
+            {
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百二十四条",
+              "chunk_id": null,
+              "content": null
+            },
+            {
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百二十九条",
+              "chunk_id": null,
+              "content": null
+            }
+          ],
+          "latency_ms": 12633,
+          "usage": {
+            "prompt_tokens": 1167,
+            "completion_tokens": 312
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 29366,
+      "event": "change_result",
+      "data": {
+        "change_id": "chg_c015",
+        "change_type": "added",
+        "verdict": "new_trap",
+        "risk_level": "high",
+        "title": "单方上调租金条款",
+        "change_summary": "新增条款允许甲方在租赁期内单方面上调租金，存在明显法律风险。",
+        "analysis": "根据《中华人民共和国民法典》第七百二十一条和《商品房屋租赁管理办法》第九条的规定，出租人不得单方面随意提高租金水平。新增的第十五条条款允许甲方在租赁期内单方面上调租金，且未明确上调的合理依据和限制条件，这显然违反了上述法规，对乙方构成了明显的法律风险。此外，该条款还规定乙方必须按新标准补齐差额，进一步加重了乙方的负担。",
+        "evidence_quote": "第十五条 租赁期内如遇周边同类房源租金或小区物业费上涨，甲方有权提前十日通知后单方上调月租金不超过 15%，乙方须按新标准补齐差额。",
+        "quote_start": 0,
+        "quote_end": 66,
+        "citations": [
+          {
+            "law_name": "中华人民共和国民法典",
+            "article_no": "第七百二十一条",
+            "chunk_id": "civil_code-721",
+            "content": "承租人应当按照约定的期限支付租金。对支付租金的期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定，租赁期限不满一年的，应当在租赁期限届满时支付；租赁期限一年以上的，应当在每届满一年时支付，剩余期限不满一年的，应当在租赁期限届满时支付。"
+          },
+          {
+            "law_name": "商品房屋租赁管理办法",
+            "article_no": "第九条",
+            "chunk_id": "commodity_housing_rental_measures-9",
+            "content": "出租人应当按照合同约定履行房屋的维修义务并确保房屋和室内设施安全。未及时修复损坏的房屋，影响承租人正常使用的，应当按照约定承担赔偿责任或者减少租金。\n房屋租赁合同期内，出租人不得单方面随意提高租金水平。"
+          }
+        ],
+        "citation_verified": true,
+        "risk_tags": [
+          "单方涨租",
+          "加重承租人负担"
+        ],
+        "negotiation": {
+          "polite": "尊敬的甲方，根据《商品房屋租赁管理办法》第九条的规定，出租人不得单方面随意提高租金水平。我们建议删除或修改第十五条，以确保合同的公平性和合法性。",
+          "firm": "甲方，根据《商品房屋租赁管理办法》第九条的规定，出租人不得单方面随意提高租金水平。第十五条明显违反了这一规定，我们要求删除或修改该条款，否则我们将无法签署此合同。",
+          "suggested_revision": "建议删除第十五条，或修改为：租赁期内如遇周边同类房源租金或小区物业费上涨，双方应协商一致后调整租金，且调整幅度不超过 15%。"
+        },
+        "trace": {
+          "retrieval_mode": "hybrid",
+          "retrieved": [
+            {
+              "chunk_id": "civil_code-723",
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百二十三条",
+              "content": "因第三人主张权利，致使承租人不能对租赁物使用、收益的，承租人可以请求减少租金或者不支付租金。\n第三人主张权利的，承租人应当及时通知出租人。",
+              "bm25_rank": 2,
+              "vector_rank": 9,
+              "trap_rank": null,
+              "rrf_score": 0.030622
+            },
+            {
+              "chunk_id": "civil_code-721",
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百二十一条",
+              "content": "承租人应当按照约定的期限支付租金。对支付租金的期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定，租赁期限不满一年的，应当在租赁期限届满时支付；租赁期限一年以上的，应当在每届满一年时支付，剩余期限不满一年的，应当在租赁期限届满时支付。",
+              "bm25_rank": 9,
+              "vector_rank": 3,
+              "trap_rank": null,
+              "rrf_score": 0.030366
+            },
+            {
+              "chunk_id": "civil_code-715",
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百一十五条",
+              "content": "承租人经出租人同意，可以对租赁物进行改善或者增设他物。\n承租人未经出租人同意，对租赁物进行改善或者增设他物的，出租人可以请求承租人恢复原状或者赔偿损失。",
+              "bm25_rank": null,
+              "vector_rank": 1,
+              "trap_rank": null,
+              "rrf_score": 0.016393
+            },
+            {
+              "chunk_id": "housing_rental_regulation-16",
+              "law_name": "住房租赁条例",
+              "article_no": "第十六条",
+              "content": "住房租赁企业发布的住房地址、面积、租金等房源信息应当真实、准确、完整，在其经营场所、互联网等不同渠道发布的房源信息应当一致，发布的房源图片应当与实物房源一致，不得发布虚假或者误导性房源信息，不得隐瞒或者拒绝提供拟出租住房的有关重要信息。",
+              "bm25_rank": 1,
+              "vector_rank": null,
+              "trap_rank": null,
+              "rrf_score": 0.016393
+            },
+            {
+              "chunk_id": "commodity_housing_rental_measures-9",
+              "law_name": "商品房屋租赁管理办法",
+              "article_no": "第九条",
+              "content": "出租人应当按照合同约定履行房屋的维修义务并确保房屋和室内设施安全。未及时修复损坏的房屋，影响承租人正常使用的，应当按照约定承担赔偿责任或者减少租金。\n房屋租赁合同期内，出租人不得单方面随意提高租金水平。",
+              "bm25_rank": null,
+              "vector_rank": 2,
+              "trap_rank": null,
+              "rrf_score": 0.016129
+            }
+          ],
+          "rule_findings": [],
+          "verifier": {
+            "passed": true,
+            "retried": false,
+            "issues": [],
+            "removed_citations": [],
+            "level_upgraded": false
+          },
+          "raw_citations": [
+            {
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百二十一条",
+              "chunk_id": null,
+              "content": null
+            },
+            {
+              "law_name": "商品房屋租赁管理办法",
+              "article_no": "第九条",
+              "chunk_id": null,
+              "content": null
+            }
+          ],
+          "latency_ms": 15497,
+          "usage": {
+            "prompt_tokens": 1017,
+            "completion_tokens": 441
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 31670,
+      "event": "change_result",
+      "data": {
+        "change_id": "chg_c008",
+        "change_type": "modified",
+        "verdict": "new_trap",
+        "risk_level": "high",
+        "title": "第八条：室内空气质量与退租保洁费",
+        "change_summary": "甲方新增了退租时固定扣除半个月租金作为保洁与折旧费的条款，存在暗坑。",
+        "analysis": "虽然甲方在改后条款中增加了对室内空气质量的保证，符合相关法律法规的要求，但同时新增了退租时无论房屋实际卫生状况如何，均须额外扣除半个月租金（1400 元）作为固定深度保洁与折旧费的条款。这一条款明显不合理，属于霸王条款，违反了《住房租赁条例》第十条的规定，即除合同约定的情形以外，出租人无正当理由不得扣减押金。此外，该条款未考虑房屋的实际使用情况，可能导致乙方在退租时遭受不公平的经济损失。",
+        "evidence_quote": "第八条 甲方保证房屋室内空气质量符合国家居住标准；但乙方退租时无论房屋实际卫生状况如何，均须额外扣除半个月租金（1400 元）作为固定深度保洁与折旧费，不得异议。",
+        "quote_start": 0,
+        "quote_end": 81,
+        "citations": [
+          {
+            "law_name": "住房租赁条例",
+            "article_no": "第十条",
+            "chunk_id": "housing_rental_regulation-10",
+            "content": "出租人收取押金的，应当在住房租赁合同中约定押金的数额、返还时间以及扣减押金的情形等事项。除住房租赁合同约定的情形以外，出租人无正当理由不得扣减押金。"
+          }
+        ],
+        "citation_verified": true,
+        "risk_tags": [
+          "不合理扣费",
+          "霸王条款"
+        ],
+        "negotiation": {
+          "polite": "尊敬的甲方，我们注意到第八条新增了退租时固定扣除半个月租金作为保洁与折旧费的条款。根据《住房租赁条例》第十条的规定，除合同约定的情形以外，出租人无正当理由不得扣减押金。我们建议取消这一条款，或者改为根据房屋实际卫生状况进行合理扣费。",
+          "firm": "尊敬的甲方，第八条新增的退租时固定扣除半个月租金作为保洁与折旧费的条款明显不合理，属于霸王条款，违反了《住房租赁条例》第十条的规定。我们要求取消这一条款，或者改为根据房屋实际卫生状况进行合理扣费。",
+          "suggested_revision": "第八条 甲方保证房屋室内空气质量符合国家居住标准；乙方退租时，甲方应根据房屋实际卫生状况进行合理扣费，具体扣费标准双方协商确定。"
+        },
+        "trace": {
+          "retrieval_mode": "hybrid",
+          "retrieved": [
+            {
+              "chunk_id": "commodity_housing_rental_measures-9",
+              "law_name": "商品房屋租赁管理办法",
+              "article_no": "第九条",
+              "content": "出租人应当按照合同约定履行房屋的维修义务并确保房屋和室内设施安全。未及时修复损坏的房屋，影响承租人正常使用的，应当按照约定承担赔偿责任或者减少租金。\n房屋租赁合同期内，出租人不得单方面随意提高租金水平。",
+              "bm25_rank": 4,
+              "vector_rank": 1,
+              "trap_rank": null,
+              "rrf_score": 0.032018
+            },
+            {
+              "chunk_id": "commodity_housing_rental_measures-8",
+              "law_name": "商品房屋租赁管理办法",
+              "article_no": "第八条",
+              "content": "出租住房的，应当以原设计的房间为最小出租单位，人均租住建筑面积不得低于当地人民政府规定的最低标准。\n厨房、卫生间、阳台和地下储藏室不得出租供人员居住。",
+              "bm25_rank": 1,
+              "vector_rank": 5,
+              "trap_rank": null,
+              "rrf_score": 0.031778
+            },
+            {
+              "chunk_id": "commodity_housing_rental_measures-6",
+              "law_name": "商品房屋租赁管理办法",
+              "article_no": "第六条",
+              "content": "有下列情形之一的房屋不得出租：\n（一）属于违法建筑的；\n（二）不符合安全、防灾等工程建设强制性标准的；\n（三）违反规定改变房屋使用性质的；\n（四）法律、法规规定禁止出租的其他情形。",
+              "bm25_rank": 2,
+              "vector_rank": null,
+              "trap_rank": null,
+              "rrf_score": 0.016129
+            },
+            {
+              "chunk_id": "housing_rental_regulation-10",
+              "law_name": "住房租赁条例",
+              "article_no": "第十条",
+              "content": "出租人收取押金的，应当在住房租赁合同中约定押金的数额、返还时间以及扣减押金的情形等事项。除住房租赁合同约定的情形以外，出租人无正当理由不得扣减押金。",
+              "bm25_rank": null,
+              "vector_rank": 2,
+              "trap_rank": null,
+              "rrf_score": 0.016129
+            },
+            {
+              "chunk_id": "civil_code-721",
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百二十一条",
+              "content": "承租人应当按照约定的期限支付租金。对支付租金的期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定，租赁期限不满一年的，应当在租赁期限届满时支付；租赁期限一年以上的，应当在每届满一年时支付，剩余期限不满一年的，应当在租赁期限届满时支付。",
+              "bm25_rank": null,
+              "vector_rank": 3,
+              "trap_rank": null,
+              "rrf_score": 0.015873
+            }
+          ],
+          "rule_findings": [],
+          "verifier": {
+            "passed": true,
+            "retried": false,
+            "issues": [],
+            "removed_citations": [],
+            "level_upgraded": false
+          },
+          "raw_citations": [
+            {
+              "law_name": "住房租赁条例",
+              "article_no": "第十条",
+              "chunk_id": null,
+              "content": null
+            }
+          ],
+          "latency_ms": 17803,
+          "usage": {
+            "prompt_tokens": 1038,
+            "completion_tokens": 489
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 33978,
+      "event": "change_result",
+      "data": {
+        "change_id": "chg_c007",
+        "change_type": "modified",
+        "verdict": "risk_persists",
+        "risk_level": "medium",
+        "title": "房屋及室内家电设施维修责任",
+        "change_summary": "修改后仍保留大部分维修责任及费用由乙方承担，仅排除结构坍塌的情况。",
+        "analysis": "虽然改后条款排除了结构坍塌的维修责任，但其他所有维修责任及费用仍由乙方承担，这与《中华人民共和国民法典》第七百一十三条和《商品房屋租赁管理办法》第九条的规定不符。根据上述法条，出租人应当在合理期限内履行维修义务，且因维修租赁物影响承租人使用的，应当相应减少租金或者延长租期。因此，改后条款仍保留了较高的法律风险。",
+        "evidence_quote": "第七条 房屋及室内全部家电设施交付后的一切日常修理与更换责任及费用，除结构坍塌外仍均由乙方自行承担并自费维修，甲方不承担相关维修开支。",
+        "quote_start": 0,
+        "quote_end": 67,
+        "citations": [
+          {
+            "law_name": "中华人民共和国民法典",
+            "article_no": "第七百一十三条",
+            "chunk_id": "civil_code-713",
+            "content": "承租人在租赁物需要维修时可以请求出租人在合理期限内维修。出租人未履行维修义务的，承租人可以自行维修，维修费用由出租人负担。因维修租赁物影响承租人使用的，应当相应减少租金或者延长租期。\n因承租人的过错致使租赁物需要维修的，出租人不承担前款规定的维修义务。"
+          },
+          {
+            "law_name": "商品房屋租赁管理办法",
+            "article_no": "第九条",
+            "chunk_id": "commodity_housing_rental_measures-9",
+            "content": "出租人应当按照合同约定履行房屋的维修义务并确保房屋和室内设施安全。未及时修复损坏的房屋，影响承租人正常使用的，应当按照约定承担赔偿责任或者减少租金。\n房屋租赁合同期内，出租人不得单方面随意提高租金水平。"
+          }
+        ],
+        "citation_verified": true,
+        "risk_tags": [
+          "维修责任",
+          "费用承担"
+        ],
+        "negotiation": {
+          "polite": "尊敬的房东，根据《中华人民共和国民法典》第七百一十三条和《商品房屋租赁管理办法》第九条的规定，出租人应当在合理期限内履行维修义务，且因维修租赁物影响承租人使用的，应当相应减少租金或者延长租期。建议我们重新协商这一条款，以确保双方权益。",
+          "firm": "根据《中华人民共和国民法典》第七百一十三条和《商品房屋租赁管理办法》第九条的规定，出租人应当在合理期限内履行维修义务，且因维修租赁物影响承租人使用的，应当相应减少租金或者延长租期。目前的条款仍然保留了较高的法律风险，希望您能重新考虑这一条款，以确保双方权益。",
+          "suggested_revision": "第七条 房屋及室内全部家电设施交付后的一切日常修理与更换责任及费用，除因乙方使用不当造成的损坏外，均由甲方承担。因维修租赁物影响乙方使用的，应当相应减少租金或者延长租期。"
+        },
+        "trace": {
+          "retrieval_mode": "hybrid",
+          "retrieved": [
+            {
+              "chunk_id": "civil_code-713",
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百一十三条",
+              "content": "承租人在租赁物需要维修时可以请求出租人在合理期限内维修。出租人未履行维修义务的，承租人可以自行维修，维修费用由出租人负担。因维修租赁物影响承租人使用的，应当相应减少租金或者延长租期。\n因承租人的过错致使租赁物需要维修的，出租人不承担前款规定的维修义务。",
+              "bm25_rank": 1,
+              "vector_rank": 1,
+              "trap_rank": null,
+              "rrf_score": 0.032787
+            },
+            {
+              "chunk_id": "commodity_housing_rental_measures-9",
+              "law_name": "商品房屋租赁管理办法",
+              "article_no": "第九条",
+              "content": "出租人应当按照合同约定履行房屋的维修义务并确保房屋和室内设施安全。未及时修复损坏的房屋，影响承租人正常使用的，应当按照约定承担赔偿责任或者减少租金。\n房屋租赁合同期内，出租人不得单方面随意提高租金水平。",
+              "bm25_rank": 2,
+              "vector_rank": 3,
+              "trap_rank": null,
+              "rrf_score": 0.032002
+            },
+            {
+              "chunk_id": "civil_code-714",
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百一十四条",
+              "content": "承租人应当妥善保管租赁物，因保管不善造成租赁物毁损、灭失的，应当承担赔偿责任。",
+              "bm25_rank": 6,
+              "vector_rank": 4,
+              "trap_rank": null,
+              "rrf_score": 0.030777
+            },
+            {
+              "chunk_id": "civil_code-710",
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百一十条",
+              "content": "承租人按照约定的方法或者根据租赁物的性质使用租赁物，致使租赁物受到损耗的，不承担赔偿责任。",
+              "bm25_rank": 5,
+              "vector_rank": 5,
+              "trap_rank": null,
+              "rrf_score": 0.030769
+            },
+            {
+              "chunk_id": "civil_code-729",
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百二十九条",
+              "content": "因不可归责于承租人的事由，致使租赁物部分或者全部毁损、灭失的，承租人可以请求减少租金或者不支付租金；因租赁物部分或者全部毁损、灭失，致使不能实现合同目的的，承租人可以解除合同。",
+              "bm25_rank": 7,
+              "vector_rank": 6,
+              "trap_rank": null,
+              "rrf_score": 0.030077
+            }
+          ],
+          "rule_findings": [],
+          "verifier": {
+            "passed": true,
+            "retried": false,
+            "issues": [],
+            "removed_citations": [],
+            "level_upgraded": false
+          },
+          "raw_citations": [
+            {
+              "law_name": "中华人民共和国民法典",
+              "article_no": "第七百一十三条",
+              "chunk_id": null,
+              "content": null
+            },
+            {
+              "law_name": "商品房屋租赁管理办法",
+              "article_no": "第九条",
+              "chunk_id": null,
+              "content": null
+            }
+          ],
+          "latency_ms": 20111,
+          "usage": {
+            "prompt_tokens": 1014,
+            "completion_tokens": 516
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 33978,
+      "event": "compare_summary",
+      "data": {
+        "overall_verdict": "new_trap",
+        "verdict_counts": {
+          "new_trap": 2,
+          "risk_persists": 1,
+          "risk_resolved": 1,
+          "neutral": 0
+        },
+        "risk_counts": {
+          "high": 2,
+          "medium": 1,
+          "low": 0,
+          "safe": 13
+        },
+        "changed_count": 4,
+        "unchanged_count": 12,
+        "estimated_saved_pct": 75,
+        "usage": {
+          "prompt_tokens": 5547,
+          "completion_tokens": 2090
+        },
+        "latency_ms": 33978
+      }
+    },
+    {
+      "t_ms": 33978,
+      "event": "done",
+      "data": {}
+    }
+  ]
+}
