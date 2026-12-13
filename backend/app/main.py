@@ -11,6 +11,7 @@ from app.api.routes_audit import router as audit_router
 from app.api.routes_compare import router as compare_router
 from app.api.routes_misc import router as misc_router
 from app.api.routes_parse import router as parse_router
+from app.api.routes_ws import router as ws_router
 from app.core.kb import load_kb
 from app.core.retriever import tokenize
 from app.security.log_filter import SecretRedactingFilter
@@ -65,6 +66,7 @@ def create_app(static_dir: Path | None = None) -> FastAPI:
     app.include_router(audit_router)
     app.include_router(compare_router)
     app.include_router(parse_router)
+    app.include_router(ws_router)
 
     static_root = static_dir if static_dir is not None else (Path(__file__).resolve().parent / "static")
     index_file = static_root / "index.html"

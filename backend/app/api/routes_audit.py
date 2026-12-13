@@ -42,6 +42,8 @@ async def audit_contract(
     await sem.acquire()
 
     async def event_stream() -> AsyncIterator[dict[str, str]]:
+        # 首包发送 4KB SSE 注释填充，冲刷反向代理首包缓冲
+        yield {"comment": " " * 4096}
         try:
             async for ev in run_audit(body.text, body.contract_type, gateway, kb):
                 yield {
@@ -65,7 +67,9 @@ async def audit_contract(
         ping=15,
         headers={
             "X-Accel-Buffering": "no",
-            "Cache-Control": "no-cache",
+            "Cache-Control": "no-cache, no-transform",
+            "Content-Encoding": "identity",
+            "Connection": "keep-alive",
         },
     )
 
@@ -105,6 +109,7 @@ async def followup_clause(
         )
 
     async def event_stream() -> AsyncIterator[dict[str, str]]:
+        yield {"comment": " " * 4096}
         try:
             async for ev in run_followup(body, gateway, kb):
                 yield {
@@ -127,6 +132,8 @@ async def followup_clause(
         ping=15,
         headers={
             "X-Accel-Buffering": "no",
-            "Cache-Control": "no-cache",
+            "Cache-Control": "no-cache, no-transform",
+            "Content-Encoding": "identity",
+            "Connection": "keep-alive",
         },
     )
