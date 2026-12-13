@@ -1,6 +1,13 @@
 from typing import Any
 
-from app.models import Clause, ContractType, GlobalFacts, RetrievedChunk, RuleFinding
+from app.models import (
+    Clause,
+    ClauseChangeInput,
+    ContractType,
+    GlobalFacts,
+    RetrievedChunk,
+    RuleFinding,
+)
 
 _CONTRACT_TYPE_LABELS: dict[ContractType, str] = {
     "rental": "租房合同",
@@ -154,4 +161,69 @@ def build_baseline_messages(text: str, contract_type: ContractType) -> list[dict
     return [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": text},
+    ]
+
+
+def build_compare_audit_messages(
+    change: ClauseChangeInput,
+    contract_type: ContractType,
+    facts: GlobalFacts,
+    retrieved: list[RetrievedChunk],
+    findings: list[RuleFinding],
+) -> list[dict[str, Any]]:
+    """构造 V1 vs V2 合同修订防暗坑单条变更条款增量复审提示词。"""
+    label = _CONTRACT_TYPE_LABELS[contract_type]
+    facts_compact = facts.model_dump(exclude_none=True, exclude={"fact_sources"})
+    kb_block = (
+        "\n".join(f"- {r.law_name} {r.article_no}：{r.content}" for r in retrieved)
+        if retrieved
+        else "（当前未召回参考法条）"
+    )
+    rule_block = (
+        "\n".join(
+            f"- [{f.severity}/{f.basis}] {f.rule_id}：{f.message}"
+            + (
+                "（绑定法条：" + "、".join(f"{c.law_name} {c.article_no}" for c in f.citations) + "）"
+                if f.citations
+                else ""
+            )
+            for f in findings
+        )
+        if findings
+        else "（无触发的确定性规则）"
+    )
+    intern_guard = (
+        "\n- 特别禁令：当前为在校生实习协议（internship），严禁援引《中华人民共和国劳动合同法》第十九条或第二十条试用期条款。"
+        if contract_type == "internship"
+        else ""
+    )
+    quote_source = "V1 原条款" if change.change_type == "removed" else "V2 修改后条款"
+    system_prompt = (
+        f"你是一名严谨的中国合同防暗坑复审专家，正在对照核验一份【{label}】的条款修订（变更类型：{change.change_type}）。\n"
+        "请严格识别对方是否「表面让步、暗地留坑或新增陷阱」，并严格输出单个 JSON 对象：\n"
+        "- verdict 必须从以下 4 项精确选择：\n"
+        '  1. "new_trap"：新增条款或对原本正常/表面让步条款暗改后引入新的法律风险或霸王陷阱（如改口合规但末尾加收保洁费、单方涨租等）；\n'
+        '  2. "risk_persists"：改后仍保留明显风险或换汤不换药（如删掉部分字眼但全额维修/违约负担仍在）；\n'
+        '  3. "risk_resolved"：原有风险点已按法定红线或公平原则实质化解（若[规则工具结论]仍有法定高/中危命中，严禁选此项）；\n'
+        '  4. "neutral"：仅格式、编号或中性表述微调，无新增或残留风险。\n'
+        f"- evidence_quote 必须一字不差摘自【{quote_source}】原文。\n"
+        "- 只能引用[参考法条]或[规则工具结论]中明确列出的法规名称与条号；均不适用则设 citations 为 []。\n"
+        "- 仅当 verdict 为 new_trap 或 risk_persists 且 risk_level 为 high/medium 时在 negotiation 给出二次协商话术；否则设为 null。"
+        f"{intern_guard}\n\n"
+        '输出 JSON 字段：{"verdict":"new_trap|risk_persists|risk_resolved|neutral",'
+        '"risk_level":"high|medium|low|safe","title":"...","change_summary":"一句话概括改了什么、有无暗坑",'
+        '"analysis":"...","evidence_quote":"...","citations":[{"law_name":"...","article_no":"..."}],'
+        '"risk_tags":["..."],"negotiation":{"polite":"...","firm":"...","suggested_revision":"..."}|null}'
+    )
+    user_prompt = (
+        f"[变更项 {change.change_id}（{change.change_type}）]\n"
+        f"V1 改前条款：\n{change.v1_text or '（无，本次新增）'}\n\n"
+        f"V2 改后条款：\n{change.v2_text or '（无，本次删除）'}\n\n"
+        f"[V2 合同全局要素]\n{facts_compact}\n\n"
+        f"[参考法条]\n{kb_block}\n\n"
+        f"[规则工具结论]\n{rule_block}"
+    )
+    return [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt},
     ]

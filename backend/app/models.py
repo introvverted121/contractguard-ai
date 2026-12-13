@@ -185,3 +185,51 @@ class FollowUpRequest(BaseModel):
     audit_summary: str = Field(max_length=2000)
     history: list[FollowUpMessage] = Field(default_factory=list, max_length=10)
     question: str = Field(max_length=500, min_length=1)
+
+
+CompareVerdict = Literal["new_trap", "risk_persists", "risk_resolved", "neutral"]
+ChangeType = Literal["modified", "added", "removed"]
+
+
+class ClauseChangeInput(BaseModel):
+    change_id: str = Field(min_length=1, max_length=64)
+    change_type: ChangeType
+    v1_text: str = Field(default="", max_length=3000)
+    v2_text: str = Field(default="", max_length=3000)
+
+
+class CompareAuditRequest(BaseModel):
+    contract_type: ContractType
+    v2_text: str = Field(min_length=20, max_length=30000)
+    changes: list[ClauseChangeInput] = Field(min_length=1, max_length=15)
+    unchanged_count: int = Field(default=0, ge=0)
+
+
+class CompareClauseLLM(BaseModel):
+    verdict: CompareVerdict
+    risk_level: RiskLevel
+    title: str
+    change_summary: str
+    analysis: str
+    evidence_quote: str
+    citations: list[CitationRef] = Field(default_factory=list)
+    risk_tags: list[str] = Field(default_factory=list)
+    negotiation: Negotiation | None = None
+
+
+class CompareClauseResult(BaseModel):
+    change_id: str
+    change_type: ChangeType
+    verdict: CompareVerdict
+    risk_level: RiskLevel
+    title: str
+    change_summary: str
+    analysis: str
+    evidence_quote: str
+    quote_start: int | None = None
+    quote_end: int | None = None
+    citations: list[CitationRef] = Field(default_factory=list)
+    citation_verified: bool
+    risk_tags: list[str] = Field(default_factory=list)
+    negotiation: Negotiation | None = None
+    trace: ClauseTrace
