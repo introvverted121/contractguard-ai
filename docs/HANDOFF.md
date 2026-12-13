@@ -1,31 +1,32 @@
 # ContractGuard AI（契盾 AI）跨会话交接文档
 
-> 本文档更新于 **2026-12-13**，用于新建会话时快速接续 **ContractGuard AI（契盾 AI）** 的线上收尾确认、模拟面试/简历打磨、GitHub 开源包装或后续功能迭代。**Week 1 ~ Week 4（Task 1 ~ Task 22）及 2026-12-13 页面包装 / WebSocket 防缓冲 / 自动模型识别 / 合同修订防暗坑对比升级已全部完成。**
+> 本文档更新于 **2026-12-13**，用于新建会话时快速接续 **ContractGuard AI（契盾 AI）** 的魔搭上线同步、简历/模拟面试、GitHub 开源包装或后续功能迭代。**Week 1 ~ Week 4（Task 1 ~ Task 22）及 2026-12-13 页面包装 / WebSocket+SSE 防缓冲双通道 / 12 厂商自动模型识别 / V1 vs V2 合同修订防暗坑对比升级已全部完成并在本地通过全量回归与生产形态实测（待推送到魔搭远程）。**
 
 ---
 
 ## 1. 项目定位、线上地址与硬性约束
 
 - **用户背景与求职目标**：和思倓，湘潭大学计算机科学与技术 2027 届本科生（广州、随时到岗），主投 **AI 应用开发**、次投 **测试开发**（冲刺 2027 年 1 月日常实习与春招），强调能逐行讲清核心工程代码与取舍原理。
-- **项目定位**：ContractGuard AI（契盾 AI）—— 面向应届生与打工人的「租房合同 / 正式劳动合同 / 在校生实习协议」签约前避坑审查 Agent。
+- **项目定位**：ContractGuard AI（契盾 AI）—— 面向应届生与打工人的「租房合同 / 正式劳动合同 / 在校生实习协议」签约前避坑审查与修订防暗坑核验 Agent。
 - **魔搭创空间线上地址**：
   - 创空间主页：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI`（状态：**运行中**，国内免登录 HTTPS 直连）
   - 全屏模式：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI?mode=full`
+  - `/compare` 修订防暗坑对比页：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI?mode=full&app_path=%2Fcompare`（推最新 `master` 后上线）
   - `/eval` 评测基准：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI?mode=full&app_path=%2Feval`
   - 应用运行子帧域：`https://introverted-contractguardai.ms.show`（仅作了解；魔搭直接访问会跳转回 `?mode=full` 嵌入页）
 - **独立仓库路径**：`d:\PROJECT\Antigravity\Works\contractguard-ai`
   > 注意：上级工作区根目录 `d:\PROJECT\Antigravity\Works` 本身不是 git 仓库，所有 `git` 命令必须在 `contractguard-ai` 下运行。
 - **语言规范**：全部回复、注释、文档、工具摘要、UI 文案和提交说明一律使用**简体中文**；代码标识符使用英文。
 - **安全与隐私红线**：
-  - API Key 仅经 HTTP 请求头（BYOK）传入并在单次请求内存中使用，**严禁**写入磁盘、数据库、日志、SSE 事件或 Trace；**严禁**在回复或 git 中输出、暂存或提交 `backend/.env` 及任何明文 API Key / 魔搭访问令牌。
-  - 自定义 `BaseURL` 严格走 SSRF 防护（`app/security/ssrf.py`），显式拦截 `100.64.0.0/10`（含 `100.100.100.200`）与 `169.254.0.0/16`，公网禁止 HTTP，仅本地 `ALLOW_INSECURE_LLM_URLS=true` 放行本地调试地址。
-  - 合同原文与上传图片完全无状态内存处理，绝不落盘。
+  - API Key 仅经 HTTP 请求头（BYOK）或 WebSocket 首帧 JSON 传入并在单次请求内存中使用，**严禁**放进 URL query string、写入磁盘、数据库、日志、SSE/WS 事件或 Trace；**严禁**在回复或 git 中输出、暂存或提交 `backend/.env` 及任何明文 API Key / 魔搭访问令牌。
+  - 自定义 `BaseURL`（含 `/api/v1/byok/models` 与 WS 首帧鉴权）严格走 SSRF 防护（`app/security/ssrf.py`），显式拦截 `100.64.0.0/10`（含 `100.100.100.200`）与 `169.254.0.0/16`，公网禁止 HTTP，仅本地 `ALLOW_INSECURE_LLM_URLS=true` 放行本地调试地址。
+  - 合同原文、对比双版文本与上传图片完全无状态内存处理，绝不落盘；前端对比双文档先过本地共享映射 PII 脱敏再发网。
 - **架构与法理红线**：
   - 后端**禁止引入** LangChain / LlamaIndex / LangGraph 等黑盒编排框架。
-  - 6 个核心模块（`splitter.py`、`retriever.py`、`rule_tools.py`、`verifier.py`、`orchestrator.py`、`eval/runner.py`）单文件均 **≤ 350 行**。
-  - `internship`（在校生实习）身份严格走 `check_internship_traps`，**绝不能**援引《劳动合同法》第 19/20 条试用期规定。
+  - 7 个核心 Python 模块（原 6 个 `splitter.py`、`retriever.py`、`rule_tools.py`、`verifier.py`、`orchestrator.py`、`eval/runner.py` + 新增对比引擎 `comparator.py` 310 行）单文件均 **≤ 350 行**。
+  - `internship`（在校生实习）身份在审查与对比复审中均严格走 `check_internship_traps`，**绝不能**援引《劳动合同法》第 19/20 条试用期规定。
   - 官方法条均来自 `backend/knowledge/sources/*.md`，禁止凭记忆编造。
-- **固定免责声明文案**（页面底部 & 导出报告首行必须保持一致）：
+- **固定免责声明文案**（页面底部、`.md` 导出首行、待谈清单与 `@media print` 报告必须一字不差保留）：
   > 本工具仅提供签约前风险初筛与法规检索参考，不构成法律意见；涉及重大权益请咨询专业律师，或拨打 12333（人社）/ 12345（政务服务）求助。
 
 ---
@@ -33,35 +34,40 @@
 ## 2. 权威文档索引（新会话优先按需读取）
 
 - **项目门面与部署指南**：[README.md](../README.md)
+- **2026-12-13 页面包装 / 流式防缓冲 / 自动模型发现 / `/compare` 规格与计划**：
+  - [2026-12-13-ui-packaging-and-compare-design.md](superpowers/specs/2026-12-13-ui-packaging-and-compare-design.md)
+  - [2026-12-13-ui-packaging-and-compare.md](superpowers/plans/2026-12-13-ui-packaging-and-compare.md)
 - **简历 STAR 与 15 道面试攻防（含数据出处核对表）**：[docs/resume-and-interview.md](resume-and-interview.md)
+  > ⚠️ 备注：`resume-and-interview.md` 与 `core-notes.md` 撰写于 Week 4 基线期，**尚未同步 2026-12-13 新增的 WebSocket 防缓冲双通道、12 厂商自动模型发现与 V1/V2 增量对比引擎（`comparator.py`）亮点**，下一会话如需做模拟面试或简历打磨，建议先同步补充。
 - **核心模块讲解与冒烟/线上实录**：[docs/core-notes.md](core-notes.md)
 - **自动化评测报告**：[backend/eval/reports/eval_report.md](../backend/eval/reports/eval_report.md) / [eval_report.json](../backend/eval/reports/eval_report.json)
-- **设计文档与实施计划**：[2026-12-09-contractguard-ai-design.md](superpowers/specs/2026-12-09-contractguard-ai-design.md) / [2026-12-09-contractguard-ai.md](superpowers/plans/2026-12-09-contractguard-ai.md)
+- **初版设计文档与实施计划**：[2026-12-09-contractguard-ai-design.md](superpowers/specs/2026-12-09-contractguard-ai-design.md) / [2026-12-09-contractguard-ai.md](superpowers/plans/2026-12-09-contractguard-ai.md)
 
 ---
 
-## 3. 全量完成进度与最新验证基线（Task 1 ~ 22 全部完成）
+## 3. 全量完成进度与最新验证基线
 
-### Week 4 Git 提交进展（紧接 Week 1~3 基线 `91cde3f`，最新 `972b640`）
+### Week 4 Git 提交进展（紧接 Week 1~3 基线 `91cde3f` 至 `972b640`，均已推魔搭）
 - `6daba56` `fix(eval): 修正 labor_trap_01 期望规则 ID 笔误（illegal_worker_penalty）`
 - `d232db1` `feat(eval): 黄金/对抗评测集与三组消融`（27 份数据集、`eval/{metrics,baselines,runner,run}.py`、4 轮 Badcase 迭代、发布 `eval_report.json` 并重录 `labor_trap_01.json`）
-- `4025db6` `feat(web): 评测基准展示页`（`EvalPage.tsx`、`MetricBars.tsx`、`EvalPage.test.tsx` 及 `WorkspacePage.tsx` 左侧 `lg:sticky` 优化）
-- `2e4a37b` `chore(deploy): Docker 镜像与魔搭创空间部署`（`Dockerfile`、`.dockerignore`、`main.py` 启动 `jieba` 预热与本地生产形态全量验收）
+- `4025db6` `feat(web): 评测基准展示页`（`EvalPage.tsx`、`MetricBars.tsx`、`EvalPage.test.tsx`）
+- `2e4a37b` `chore(deploy): Docker 镜像与魔搭创空间部署`（`Dockerfile`、`.dockerignore`、`main.py` 启动 `jieba` 预热）
 - `481539b` `docs: README、核心讲解与简历面试材料`
-- `e9e9c5c` `Merge remote-tracking branch 'modelscope/master'`（合入魔搭初始化仓库记录）
-- `bce279b` `fix(deploy): 前端生产构建排除测试夹具依赖并直接调用虚拟环境 uvicorn`（新增 `frontend/tsconfig.build.json`，解决魔搭 Docker 构建期 `TS2307`）
+- `e9e9c5c` `Merge remote-tracking branch 'modelscope/master'`
+- `bce279b` `fix(deploy): 前端生产构建排除测试夹具依赖并直接调用虚拟环境 uvicorn`
 - `972b640` `docs: 回填魔搭创空间公网地址与线上验收实录`
 
-### 2026-12-13 页面包装、流式防缓冲、自动模型发现与 `/compare` 升级提交
+### 2026-12-13 页面包装、流式防缓冲、自动模型发现与 `/compare` 升级提交（当前位于本地 `master`，待推送至 `modelscope`）
 - `0802df2` `docs: 新增页面包装、防缓冲流式、自动模型发现与合同对比设计及计划文档`
 - `3a274ba` `feat(api): 新增 /api/v1/byok/models 自动模型列表拉取与智能分类接口`
 - `8e1c3e1` `feat(backend): 新增合同修订防暗坑增量复审引擎 comparator 与 /api/v1/compare/audit 接口`（`comparator.py` 310 行，跨条款 `fact_sources` 归因 + Verifier 防洗白）
 - `e8dbc1d` `feat(streaming): 新增无状态 WebSocket 零缓冲主推通道并加固 SSE 防代理缓冲`（`/api/v1/ws/{audit,compare/audit,followup}` + SSE `no-transform`/4KB padding）
-- `b00705a` `feat(samples): 真实录制租房合同 V1 vs V2 修订防暗坑 0-Key 对比演示样例`（`compare_rental_v1_v2.json`，4 条变动覆盖 `risk_resolved`/`risk_persists`/`new_trap`，省约 75% 开销）
+- `b00705a` `feat(samples): 真实录制租房合同 V1 vs V2 修订防暗坑 0-Key 对比演示样例`（同步修补 `routes_ws.py` 断开监听 + `compare_rental_v1_v2.json`）
 - `35b304b` `feat(web-core): 新增双文档共享脱敏、本地条款 Diff、WS+SSE 双保险传输与 12 厂商配置`（`redactPair`、12 家主流厂商预设、百炼诚实降级说明）
 - `dfc544d` `feat(ui): 建立现代法务科技风 AppShell、全局 BYOK 状态与自动识别模型选择器`
 - `a1f8ad9` `feat(web): 升级首页 Hero、工作台实时进度条、移动端双 Tab、打印报告与 /eval 看板`
 - `89f7ae4` `feat(compare): 实现 /compare 合同修订防暗坑对比页与 0-Key 流式回放`
+- `58051d7` `docs: 同步 README 与 HANDOFF 交接文档并完成全量回归验收`
 
 ### 最新本地回归验证基线（2026-12-13）
 - **后端单测**：`cd backend; uv run pytest -q` → **112 passed**
@@ -79,7 +85,7 @@
 | `backend/app/core/retriever.py` | 法条级 BM25 + 静态向量 + 陷阱图谱 RRF 融合与单 Key 降级 | 229 |
 | `backend/app/core/rule_tools.py` | 租房 / 正式劳动 / 在校实习三域确定性法规规则引擎 | 298 |
 | `backend/app/core/verifier.py` | 法条白名单、原文子串偏移与规则冲突三重校验及定向重试 | 200 |
-| `backend/app/core/orchestrator.py` | 两阶段粗筛 + 并发精审状态机与单条故障隔离 SSE 推送 | 324 |
+| `backend/app/core/orchestrator.py` | 两阶段粗筛 + 并发精审状态机与单条故障隔离 SSE/WS 推送 | 324 |
 | `backend/app/core/comparator.py` | V1 vs V2 增量防暗坑复审、跨条款 `fact_sources` 归因与防洗白 | 310 |
 | `backend/eval/runner.py` | 三组消融评测编排、逐用例指标采集与 `.raw.jsonl` 归因导出 | 245 |
 | **合计** | **7 个核心 Python 模块** | **1,792** |
@@ -99,53 +105,76 @@
 
 - **迭代轨迹（4 轮）**：Round 0 (`F1=0.9474`, `rule_acc=0.9400`) → Round 1 修复 `rule_tools.py` 跨条款竞业误屏蔽与正常期限条款误锚定 (`P=1.0000`, `F1=0.9458`) → Round 2 优化 `prompts.py` `training_cost` 口径与三域粗筛 (`R=0.9701`, `F1=0.9848`, `rule_acc=0.9608`) → Round 3/3b 精细化押金没收/必填 `fact_sources`/`injury_exemption` 口径 (**`F1=1.0000`**, **`rule_acc=1.0000`**)。全部 4 份实习协议 + `adversarial_04` 对《劳动合同法》19/20 条误援引数为 **0**。
 
-### 4.2 重录样例、单能力冒烟与本地/线上验收实测
-- **4 份离线样例**：`rental_trap_01`（`10,139` Tokens / `35,044 ms` / 6/6 校验通过）、`labor_trap_01`（**重录后** `high=5, medium=1, safe=5` / `c006` 检出 `illegal_worker_penalty` / `9,313` Tokens / `35,149 ms` / 6/6 校验通过）、`internship_trap_01`（`7,418` Tokens / `29,139 ms` / 4/4 校验通过）、`clean_rental_01`（`1,036` Tokens / `8,881 ms` / 0 误报）。
+### 4.2 真实录制样例、单能力冒烟与本地/线上实测
+- **4 份审查离线样例**：`rental_trap_01`（`10,139` Tokens / `35,044 ms` / 6/6 校验通过）、`labor_trap_01`（`high=5, medium=1, safe=5` / `c006` 检出 `illegal_worker_penalty` / `9,313` Tokens / `35,149 ms` / 6/6 校验通过）、`internship_trap_01`（`7,418` Tokens / `29,139 ms` / 4/4 校验通过）、`clean_rental_01`（`1,036` Tokens / `8,881 ms` / 0 误报）。
+- **1 份修订对比离线样例（`compare_rental_v1_v2`）**：硅基流动 `Qwen/Qwen2.5-72B-Instruct` + `BAAI/bge-m3` 真实录制；4 条变更命中 `chg_c006` (`risk_resolved`, `safe`)、`chg_c007` (`risk_persists`, `medium`)、`chg_c008` & `chg_c015` (`new_trap`, `high`)，**4/4 通过法条校验**，跳过 12 条未改动条款（`estimated_saved_pct = 75%`）。
+- **自动模型发现（`POST /api/v1/byok/models`）**：本机 `127.0.0.1:7860` 用真实 `SILICONFLOW_API_KEY` 实测返回 `supported=True`，自动分类 `chat=67`、`vision=6`、`embed=8`、`indexed=['BAAI/bge-m3']`。
 - **视觉解析（`Qwen/Qwen3-VL-32B-Instruct`）**：`623` Tokens，`3,667 ms`，100% 逐字还原。
 - **单条款追问（`Qwen/Qwen2.5-72B-Instruct`）**：触发 1 次 `search_legal_kb`，流式 `453` 字，`2,145` Tokens，`27,006 ms`。
-- **本地生产形态（`127.0.0.1:7860`）**：`jieba` 启动预热 `0.354 s`，`POST /api/v1/audit` `X-Accel-Buffering: no` 逐条事件 `0.43s → 27.14s` 流式到达，浏览器验证首页回放、`sticky` 滚动、双向联动及 `/eval` 刷新 200 零报错。
-- **魔搭创空间线上验收**：主页免登录 HTTP `200`（`domcontentloaded` `1132ms`~`3004ms`），`/eval`（`?mode=full&app_path=%2Feval`）刷新 HTTP `200`。
+- **魔搭创空间线上验收（Week 4 基线）**：主页免登录 HTTP `200`（`domcontentloaded` `1132ms`~`3004ms`），`/eval`（`?mode=full&app_path=%2Feval`）刷新 HTTP `200`。
 
 ---
 
-## 5. 已知坑点、部署经验与安全待办
+## 5. 已知坑点、工程约定与安全待办
 
 1. **Shell 与本机环境**：Windows 11 + **Windows PowerShell 5.1**（命令间用 `;` 并检查 `$LASTEXITCODE`，禁止 `&&`/`||`）；Node v24.20.0 / npm 11.19.0；`uv` 管理 Python 3.12；**本机未安装 Docker**。
-2. **可用 Key 情况**：`backend/.env` 配有 `SILICONFLOW_API_KEY`；`DASHSCOPE_API_KEY` 仍为空（因此百炼 `text-embedding-v3` 静态向量暂未预计算）。
-3. **测试文件噪声**：跑完 `pytest` 后 `tests/test_orchestrator.py::test_write_contract_fixture` 会修改 `backend/tests/fixtures/sample_events.json` 的动态字段，提交前用 `git checkout -- backend/tests/fixtures/sample_events.json` 还原。
-4. **魔搭 Docker 构建与运行特性**：
-   - 前端单测引用了被 `.dockerignore` 排除的 `backend/tests/fixtures/sample_events.json`，生产构建必须走 `npm run build`（即 `tsc -p tsconfig.build.json --noEmit && vite build`）。
-   - 魔搭创空间运行在跨域 `iframe`（`*.ms.show`）内且启用防 SDK 直连网关策略（外部脚本直连 `*.ms.show/api/v1/health` 返回 `403`、`api-inference.modelscope.net` 需 Token 返回 `401`），自动化浏览器代理在通配符 `"*"` 授权下无法操作跨域子帧 DOM。
-5. **⚠️ 待用户优先处理的安全收尾项**：
-   - 前一会话截图中曾暴露过魔搭个人 Git 访问令牌（`ms-...`），请用户前往魔搭 **个人中心 → 访问令牌** 删除/重置该旧令牌，并在本地执行：
-     `git remote set-url modelscope https://www.modelscope.cn/studios/Introverted/ContractGuardAI.git` 清理远程配置中的明文令牌。
+2. **可用 Key 与百炼向量现状**：`backend/.env` 配有 `SILICONFLOW_API_KEY`；`DASHSCOPE_API_KEY` 为空（百炼 `text-embedding-v3` 静态向量暂未预计算）。`providers.ts` 中百炼预设已诚实清空默认 `embedModel` 并提示自动走增强 BM25（高级选项仍支持手动覆盖）。
+3. **测试文件噪声**：跑完 `pytest` 后 `tests/test_orchestrator.py::test_write_contract_fixture` 会修改 `backend/tests/fixtures/sample_events.json` 的动态字段，提交前须用 `git checkout -- backend/tests/fixtures/sample_events.json` 还原。
+4. **魔搭反代缓冲与双通道流式约定**：
+   - 此前魔搭 `*.ms.show` 反代缓冲导致 SSE 尾部一次性弹出；现已升级为 **WebSocket 优先（`/api/v1/ws/*`，首帧传 `auth`+`payload`、15s `ping` 心跳）+ 加固 SSE（`Cache-Control: no-cache, no-transform`、`Content-Encoding: identity` + 首包 4KB comment padding）**。
+   - 前端 `streamViaWsOrSse` 严格保证：**仅在未收到首个业务事件且非服务端显式拒绝（401/400/429/`fatal`）前降级 SSE**，防止重复扣费。
+5. **对比模式（`/compare`）4 项核心约定**：
+   - 跨条款规则归因：`comparator.py` 对 V2 全文跑 `GlobalFacts` + `run_rules()`，再经 `finding.inputs` 反查 `facts.fact_sources` 将改动诱发违法挂载到对应 `change_id` 并阻止 Verifier 洗白（未破坏 `rule_tools.py` 与 Eval F1=1.0000 基线）；无关存量违法展示在顶部警示横幅。
+   - 双文档共享脱敏：`redactPair(v1, v2)` 共用占位符映射与编号计数器，避免 V2 前部增删 PII 导致后文 `[手机号_N]` 编号漂移制造假 Diff。
+   - 防一字暗改：12 条上限内全部变更都精审，不让 Stage 1 跳过微调；超 12 条由用户勾选或转全量审查。
+   - 演示回放映射：`ComparePage` 按标准化条款文本将录制样例中的 `chg_c006` 等 ID 对齐到 `diffContracts` 生成的 `chg_001`..`chg_004`。
+6. **隔离测试兼容性**：`useByok()` 在无 `<ByokProvider>` 包裹时自动返回安全空壳，确保 `EvalPage.test.tsx` 等孤立组件测试不报错；`npm run build` 使用 `tsconfig.build.json` 排除测试夹具。
+7. **⚠️ 待用户优先确认的安全收尾项**：
+   - 如此前暴露过的魔搭个人 Git 访问令牌（`ms-...`）尚未重置，请前往魔搭 **个人中心 → 访问令牌** 删除/重置旧令牌，并确保本地 `git remote set-url modelscope https://www.modelscope.cn/studios/Introverted/ContractGuardAI.git` 不含明文令牌。
 
 ---
 
 ## 6. 待人工确认项与下一会话可衔接方向
 
-### 待用户在自己浏览器完成的手点收尾（约 30 秒）
-1. 推送含线上公网地址的最新文档 commit 到魔搭：`git push modelscope master:master`（重置令牌后用新令牌认证）。
-2. 无痕浏览器访问 `https://www.modelscope.cn/studios/Introverted/ContractGuardAI` 手点确认：
-   - 点击经典样例离线回放及左右定位联动正常；
-   - 打开「配置模型 Key (BYOK)」抽屉确认 iframe 与全屏模式下的存储/降级提示正确；
-   - 填入真实 Key 提交短合同审查，确认右侧风险卡片**逐条流式**出现而非尾部一次性弹出（核实魔搭反代未缓冲 SSE）。
+### 待用户推送魔搭与线上验证清单（约 1 分钟）
+1. 推送本次 2026-12-13 全量升级到魔搭创空间（确认新令牌后执行）：
+   ```powershell
+   cd "d:\PROJECT\Antigravity\Works\contractguard-ai"
+   git push modelscope master:master
+   ```
+2. 等待创空间重新构建并进入 `运行中` 后，在浏览器（桌面 + 手机端）手点核验 4 项：
+   - **WS 实时逐条弹出**：填入真实 Key 提交短合同审查，确认右侧风险卡片逐条流式出现（不再尾部一次性弹出）；
+   - **自动模型发现**：在 BYOK 抽屉切换厂商并填 Key，确认自动拉取可用对话/视觉/向量模型列表；
+   - **`/compare` 对比页**：体验 0-Key「V1→V2 修订防暗坑演示」及从审查结果页点「导入改后 V2 核验 →」跳转；
+   - **移动端体验**：窄屏查看粘性「风险分析 / 脱敏全文」双 Tab 自动切换与「打印 / 存 PDF」排版。
 
 ### 下一会话推荐接续方向（按需选择）
-- **方向 A（求职冲刺 / 面试模拟）**：基于 [docs/resume-and-interview.md](resume-and-interview.md) 对照你的个人简历排版（Word/LaTeX），做 1v1 模拟深挖面试或补充真实项目截图/GIF。
-- **方向 B（GitHub 开源包装）**：如后续准备同步推送至 GitHub，可补录演示动图/截图、添加 GitHub Actions CI（跑 `pytest`、`ruff`、`vitest` 与 `eval --fake`），并再次确认不含 `.env` 与个人令牌。
-- **方向 C（功能/能力扩展）**：如获取百炼 `DASHSCOPE_API_KEY` 后补跑 `text-embedding-v3` 静态向量；或扩展合同对比模式/移动端细节打磨。
+- **方向 A（求职冲刺 / 面试模拟 — 最推荐）**：将 2026-12-13 新增的「WebSocket 防反代缓冲双通道 + 12 厂商自动模型发现 + V1/V2 增量对比跨条款归因」亮点同步更新到 [docs/resume-and-interview.md](resume-and-interview.md) 与 [docs/core-notes.md](core-notes.md)，然后对照个人简历做 1v1 AI 应用开发 / 测试开发模拟深挖面试。
+- **方向 B（GitHub 开源仓库整理 + CI）**：新建 GitHub 仓库并推送，补全 `.github/workflows/ci.yml`（自动跑 `pytest`、`ruff`、`vitest`、`npm run build` 与 `eval --fake`），录制首页与 `/compare` 演示 GIF/截图嵌入 `README.md`。
+- **方向 C（百炼静态向量 / 线上反馈微调）**：若拿到 `DASHSCOPE_API_KEY`，执行 `uv run python scripts/build_kb.py --provider dashscope` 补齐 `text-embedding-v3` `.npz` 并恢复 [providers.ts](file:///d:/PROJECT/Antigravity/Works/contractguard-ai/frontend/src/config/providers.ts) 百炼混合检索配置；或根据魔搭线上实测反馈继续打磨细节。
 
 ---
 
 ## 7. 常用本地命令速查
 
 ```powershell
-# 1. 本地单进程生产形态预览（访问 http://127.0.0.1:7860/ 与 /eval）
+# 1. 本地单进程生产形态预览（访问 http://127.0.0.1:7860/ 、/compare 与 /eval）
 cd "d:\PROJECT\Antigravity\Works\contractguard-ai\backend"
 uv run uvicorn app.main:create_app --factory --host 127.0.0.1 --port 7860
 
-# 2. 全量测试与静态检查
+# 2. 全量测试、静态检查与生产构建
 cd "d:\PROJECT\Antigravity\Works\contractguard-ai\backend"; uv run pytest -q; uv run ruff check .
 cd "d:\PROJECT\Antigravity\Works\contractguard-ai\frontend"; npx.cmd vitest run; npm run build
+
+# 3. 提交前还原动态测试夹具噪声
+cd "d:\PROJECT\Antigravity\Works\contractguard-ai"
+git checkout -- backend/tests/fixtures/sample_events.json
+```
+
+---
+
+## 8. 新会话一键开场白（可直接复制）
+
+```text
+请先阅读 d:\PROJECT\Antigravity\Works\contractguard-ai\docs\HANDOFF.md 了解 ContractGuard AI（契盾 AI）的完整交付状态与最新约束，然后帮我继续推进：【在此填写目标，例如：把 2026-12-13 新亮点同步到 resume-and-interview.md 并进行 1v1 模拟面试 / 同步整理 GitHub 开源仓库并配置 Actions CI / 补充阿里云百炼 text-embedding-v3 静态向量】。
 ```
