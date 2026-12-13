@@ -191,3 +191,82 @@ export interface ByokTestResult {
   retrieval_mode: RetrievalMode;
   error: string | null;
 }
+
+export interface ByokModelsResult {
+  supported: boolean;
+  chat_models: string[];
+  vision_models: string[];
+  embed_models: string[];
+  indexed_embed_models: string[];
+  all_models: string[];
+  error: string | null;
+}
+
+export type CompareVerdict = "new_trap" | "risk_persists" | "risk_resolved" | "neutral";
+export type ChangeType = "modified" | "added" | "removed";
+
+export interface ClauseChangeInput {
+  change_id: string;
+  change_type: ChangeType;
+  v1_text: string;
+  v2_text: string;
+}
+
+export interface CompareMetaData {
+  request_id: string;
+  contract_type: ContractType;
+  retrieval_mode: RetrievalMode;
+  chat_model: string;
+  changed_count: number;
+  unchanged_count: number;
+}
+
+export interface CompareTriageData {
+  facts: GlobalFacts;
+  rule_findings: RuleFinding[];
+  unbound_rule_findings: RuleFinding[];
+  audited_change_ids: string[];
+  skipped_change_ids: string[];
+}
+
+export interface CompareClauseResult {
+  change_id: string;
+  change_type: ChangeType;
+  verdict: CompareVerdict;
+  risk_level: RiskLevel;
+  title: string;
+  change_summary: string;
+  analysis: string;
+  evidence_quote: string;
+  quote_start: number | null;
+  quote_end: number | null;
+  citations: CitationRef[];
+  citation_verified: boolean;
+  risk_tags: string[];
+  negotiation: Negotiation | null;
+  trace: ClauseTrace;
+}
+
+export interface CompareSummaryData {
+  overall_verdict: CompareVerdict;
+  verdict_counts: Record<CompareVerdict, number>;
+  risk_counts: {
+    high: number;
+    medium: number;
+    low: number;
+    safe: number;
+  };
+  changed_count: number;
+  unchanged_count: number;
+  estimated_saved_pct: number;
+  usage: Usage;
+  latency_ms: number;
+}
+
+export type CompareEvent =
+  | { event: "meta"; data: CompareMetaData }
+  | { event: "compare_triage"; data: CompareTriageData }
+  | { event: "change_result"; data: CompareClauseResult }
+  | { event: "compare_summary"; data: CompareSummaryData }
+  | { event: "error"; data: ErrorEventData & { change_id?: string; fatal?: boolean } }
+  | { event: "done"; data: Record<string, never> };

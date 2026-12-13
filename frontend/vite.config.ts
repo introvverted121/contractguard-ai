@@ -6,7 +6,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
-      "/api": "http://127.0.0.1:7860",
+      "/api": {
+        target: "http://127.0.0.1:7860",
+        ws: true,
+      },
     },
   },
   build: {

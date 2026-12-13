@@ -3,6 +3,7 @@ import {
   applyRedaction,
   detectPii,
   luhn,
+  redactPair,
   validateTextLength,
 } from "./redact";
 
@@ -102,5 +103,18 @@ describe("pii redaction", () => {
     expect(validateTextLength("租".repeat(30001)).ok).toBe(false);
     expect(validateTextLength("太短了").ok).toBe(false);
     expect(validateTextLength("第一条 租期一年，每月租金两千五百元整。").ok).toBe(true);
+  });
+
+  test("redactPair keeps stable placeholder numbering when v2 inserts new PII earlier", () => {
+    const v1 = "第一条 联系手机：13812345678。\n第二条 租金按月支付。";
+    const v2 = "首部 紧急联系电话：13900001111。\n第一条 联系手机：13812345678。\n第二条 租金按月支付。";
+    const res = redactPair(v1, v2, new Set(["phone"]));
+    expect(res.v1Redacted).toContain("[手机号_1]");
+    // V2 前部虽新增手机，但 V1 原手机号在 V2 依然映射为 [手机号_1]，新增手机号映射为 [手机号_2]
+    expect(res.v2Redacted).toContain("第一条 联系手机：[手机号_1]。");
+    expect(res.v2Redacted).toContain("紧急联系电话：[手机号_2]。");
+    expect(res.v1Redacted).not.toContain("13812345678");
+    expect(res.v2Redacted).not.toContain("13812345678");
+    expect(res.v2Redacted).not.toContain("13900001111");
   });
 });

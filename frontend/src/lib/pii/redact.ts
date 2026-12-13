@@ -177,17 +177,25 @@ export function detectPii(text: string, customTerms: string[] = []): PiiHit[] {
     custom: 0,
   };
 
-  const labelPrefix: Record<Exclude<PiiKind, "party_name">, string> = {
-    id_card: "身份证号",
-    phone: "手机号",
-    bank_card: "银行卡号",
-    email: "邮箱",
-    wechat: "微信号",
-    address: "地址",
-    custom: "自定义",
-  };
+  return _assignPlaceholders(nonOverlapping, placeholderMap, counters);
+}
 
-  return nonOverlapping.map((m) => {
+const _LABEL_PREFIX: Record<Exclude<PiiKind, "party_name">, string> = {
+  id_card: "身份证号",
+  phone: "手机号",
+  bank_card: "银行卡号",
+  email: "邮箱",
+  wechat: "微信号",
+  address: "地址",
+  custom: "自定义",
+};
+
+function _assignPlaceholders(
+  rawList: RawMatch[],
+  placeholderMap: Map<string, string>,
+  counters: Record<PiiKind, number>,
+): PiiHit[] {
+  return rawList.map((m) => {
     const cacheKey =
       m.kind === "party_name"
         ? `${m.kind}:${m.rolePrefix ?? ""}:${m.original}`
@@ -201,7 +209,7 @@ export function detectPii(text: string, customTerms: string[] = []): PiiHit[] {
             : `[${m.rolePrefix ?? "当事人"}姓名]`;
       } else {
         counters[m.kind] += 1;
-        placeholder = `[${labelPrefix[m.kind]}_${counters[m.kind]}]`;
+        placeholder = `[${_LABEL_PREFIX[m.kind]}_${counters[m.kind]}]`;
       }
       placeholderMap.set(cacheKey, placeholder);
     }
@@ -213,6 +221,125 @@ export function detectPii(text: string, customTerms: string[] = []): PiiHit[] {
       placeholder,
     };
   });
+}
+
+function _detectRaw(text: string, customTerms: string[] = []): RawMatch[] {
+  const raw: RawMatch[] = [];
+
+  const collect = (
+    re: RegExp,
+    kind: PiiKind,
+    groupIdx = 0,
+    extraFilter?: (val: string, m: RegExpExecArray) => boolean,
+    roleGetter?: (m: RegExpExecArray) => string | undefined,
+  ) => {
+    re.lastIndex = 0;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(text)) !== null) {
+      const full = m[0];
+      const val = m[groupIdx];
+      if (!val) {
+        continue;
+      }
+      if (extraFilter && !extraFilter(val, m)) {
+        continue;
+      }
+      const rel = groupIdx === 0 ? 0 : full.lastIndexOf(val);
+      const start = m.index + (rel >= 0 ? rel : 0);
+      const end = start + val.length;
+      raw.push({
+        kind,
+        start,
+        end,
+        original: val,
+        rolePrefix: roleGetter ? roleGetter(m) : undefined,
+      });
+    }
+  };
+
+  collect(
+    /(?<!\d)[1-9]\d{5}(?:18|19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx](?!\d)/g,
+    "id_card",
+  );
+  collect(/(?<!\d)1[3-9]\d{9}(?!\d)/g, "phone");
+  collect(/(?<!\d)\d{16,19}(?!\d)/g, "bank_card", 0, (val) => luhn(val));
+  collect(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "email");
+  collect(/微信(?:号)?[:：]\s*([A-Za-z][-_A-Za-z0-9]{5,19})/g, "wechat", 1);
+  collect(/(?:地址|住址|坐落于|房屋位于)[:：]?\s*([^\n，。]{4,60})/g, "address", 1, (val) => !/^\[.+\]$/.test(val));
+  collect(
+    /(甲方|乙方|出租人|承租人|出租方|承租方|用人单位|劳动者|实习生)(?:（[^）]*）)?[:：]\s*([^\s，。\n]{2,20})/g,
+    "party_name",
+    2,
+    (val) => !/^\[.+\]$/.test(val),
+    (m) => m[1],
+  );
+
+  for (const term of customTerms) {
+    const clean = term.trim();
+    if (!clean) {
+      continue;
+    }
+    collect(new RegExp(escapeRegExp(clean), "g"), "custom");
+  }
+
+  raw.sort((a, b) => {
+    if (a.start !== b.start) return a.start - b.start;
+    const lenDiff = b.end - b.start - (a.end - a.start);
+    if (lenDiff !== 0) return lenDiff;
+    return KIND_PRIORITY[a.kind] - KIND_PRIORITY[b.kind];
+  });
+
+  const nonOverlapping: RawMatch[] = [];
+  for (const item of raw) {
+    const prev = nonOverlapping[nonOverlapping.length - 1];
+    if (!prev || item.start >= prev.end) {
+      nonOverlapping.push(item);
+      continue;
+    }
+    const prevLen = prev.end - prev.start;
+    const curLen = item.end - item.start;
+    if (curLen > prevLen && item.start === prev.start) {
+      nonOverlapping[nonOverlapping.length - 1] = item;
+    }
+  }
+  return nonOverlapping;
+}
+
+/**
+ * 对对比两版合同共享同一张占位符映射表与编号计数器，避免后文相同 PII 编号漂移造成假 Diff。
+ */
+export function redactPair(
+  v1Text: string,
+  v2Text: string,
+  enabledKinds: Set<PiiKind>,
+  customTerms: string[] = [],
+): {
+  v1Redacted: string;
+  v2Redacted: string;
+  v1Hits: PiiHit[];
+  v2Hits: PiiHit[];
+  totalHits: number;
+} {
+  const placeholderMap = new Map<string, string>();
+  const counters: Record<PiiKind, number> = {
+    id_card: 0,
+    phone: 0,
+    bank_card: 0,
+    email: 0,
+    wechat: 0,
+    address: 0,
+    party_name: 0,
+    custom: 0,
+  };
+  const v1Hits = _assignPlaceholders(_detectRaw(v1Text, customTerms), placeholderMap, counters);
+  const v2Hits = _assignPlaceholders(_detectRaw(v2Text, customTerms), placeholderMap, counters);
+  return {
+    v1Redacted: applyRedaction(v1Text, v1Hits, enabledKinds),
+    v2Redacted: applyRedaction(v2Text, v2Hits, enabledKinds),
+    v1Hits,
+    v2Hits,
+    totalHits: v1Hits.length + v2Hits.length,
+  };
 }
 
 /**
