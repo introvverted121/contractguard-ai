@@ -11,7 +11,14 @@ license: mit
 
 # ContractGuard AI（契盾 AI）
 
-> 面向应届生与职场打工人的**租房合同 / 正式劳动合同 / 在校生实习协议**签约前避坑审查 Agent：浏览器本地解析与 PII 脱敏、法条级 Hybrid RAG、确定性三域规则引擎、程序化 Citation Verifier（0% 法条编造）与全链路 LLM Eval 回归基准。
+[![ModelScope Studio](https://img.shields.io/badge/ModelScope-在线体验-10b981?style=flat-square)](https://www.modelscope.cn/studios/Introverted/ContractGuardAI)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](backend/pyproject.toml)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](frontend/package.json)
+[![Eval F1](https://img.shields.io/badge/Eval%20F1-100.0%25-16a34a?style=flat-square)](backend/eval/reports/eval_report.md)
+[![Hallucination](https://img.shields.io/badge/最终法条编造-0.0%25-16a34a?style=flat-square)](backend/eval/reports/eval_report.md)
+
+> 面向应届生与职场打工人的**租房合同 / 正式劳动合同 / 在校生实习协议**签约前避坑审查与修订防暗坑核验 Agent：浏览器本地解析与 PII 脱敏、法条级 Hybrid RAG、确定性三域规则引擎、程序化 Citation Verifier（0% 法条编造）、V1 vs V2 增量防暗坑对比及全链路 LLM Eval 回归基准。
 
 ---
 
@@ -21,6 +28,16 @@ license: mit
 - **4+1 零 Key 离线回放**：无需配置任何 API Key，首页内置 **4 份真实录制经典审查样例**（黑心中介租房陷阱、应届生高危劳动合同、在校生高危实习协议、规范合规租房对照组）+ **1 组 V1→V2 修订防暗坑对比样例**（`compare_rental_v1_v2`），按真实流式节奏离线重演原文高亮、法条溯源、Trace 证据链与防暗坑判定。
 - **V1 vs V2 合同修订防暗坑对比（`/compare`）**：支持从审查结果页一键带入 V1、导入对方修改版 V2 进行本地毫秒级条款对齐与字符级红删绿增 Diff，并仅针对变动/新增条款触发 AI 增量复审（跨条款规则全量保真，示例省约 75% 精审开销）。
 - **评测基准看板**：访问 `/eval`（创空间直达：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI?mode=full&app_path=%2Feval`）可查看 27 份黄金/对抗/负样本评测集上的三组消融对比与 4 轮 Badcase 迭代轨迹。
+
+---
+
+## 界面与核心能力预览
+
+| 首页工作台与 4+1 零 Key 演示 | 合同逐条审查与 AI 证据链 |
+| :---: | :---: |
+| ![首页工作台与 4+1 零 Key 演示](docs/assets/preview-home.png) | ![合同逐条审查与 AI 证据链](docs/assets/preview-audit.png) |
+| **V1 vs V2 修订防暗坑对比（`/compare`）** | **自动化消融评测看板（`/eval`）** |
+| ![V1 vs V2 修订防暗坑对比](docs/assets/preview-compare.png) | ![自动化消融评测看板](docs/assets/preview-eval.png) |
 
 ---
 
@@ -40,32 +57,36 @@ license: mit
 
 ```mermaid
 flowchart TD
-    subgraph Client["前端工作台 (React + TS + Vite + TailwindCSS)"]
+    subgraph Client["前端工作台 (React 19 + TS + Vite + TailwindCSS)"]
         U1["粘贴文本 / 文本型 PDF / DOCX"]
         U2["扫描件 PDF / 手机拍照"]
-        U3["4 份经典样例 (0 Token 本地 SSE 回放)"]
+        U3["4+1 经典样例 (0 Token 离线流式回放)"]
         LocalParse["浏览器本地解析 (pdfjs-dist / mammoth)"]
-        PII["统一原文审校 & 本地 PII 脱敏确认台 + 合同身份选择"]
-        BYOK["BYOK 配置 (兼容 iframe 内存降级)"]
-        UI["分屏工作台: 左侧原文粘性高亮 | 右侧 SSE 风险卡片 + Trace 证据链 + 追问"]
+        PII["统一原文审校 & 本地 PII 脱敏 (单文档 / redactPair 双文档)"]
+        DiffLocal["本地条款对齐与字符级红删绿增 Diff"]
+        BYOK["BYOK 抽屉 (12 家厂商预设 + 自动识别模型 + iframe 内存降级)"]
+        UI["分屏工作台: 左侧原文粘性高亮 | 右侧逐条卡片 + 证据链 + 追问"]
+        ComparePage["/compare 修订防暗坑对比页 (增量复审省约 75% 开销)"]
         EvalPage["/eval 自动化评测基准展示页"]
     end
 
     subgraph Backend["FastAPI 后端 (无状态 / 零留存 / 防 SSRF)"]
+        ModelsAPI["/api/v1/byok/models (自动拉取与智能分类可用模型)"]
         VisionAPI["/api/v1/parse/vision (无状态 VLM 提取文本)"]
         Split["条款结构化切分器 (保留字符 Offset 映射)"]
         Triage["Stage 1: 全局要素抽取 + 疑似粗筛 + 规则全量预扫"]
+        Comparator["comparator.py: V2 全文跨条款 fact_sources 归因 + 增量复审"]
 
         subgraph AuditLoop["Stage 2: 并发深审 (asyncio.Semaphore)"]
             RAG["法条级 Hybrid RAG (BM25 + 静态向量 + 陷阱信号 + RRF)"]
             Tools["确定性 Python 规则工具 (三域独立分支)"]
             LLM["LLM 结构化深度分析 (Pydantic JSON)"]
-            Guard["Citation Verifier (白名单 + 子串偏移 + 1 次定向重试)"]
+            Guard["Citation Verifier (白名单 + 子串偏移 + 防洗白 + 定向重试)"]
         end
 
         Missing["Stage 3: 缺失必备条款核查"]
         Chat["单条款多轮追问 & 按需话术 Agent"]
-        SSE["SSE 流式网关 (X-Accel-Buffering: no + 心跳)"]
+        StreamGW["双通道流式网关 (WebSocket 优先 + 加固 SSE 4KB Padding)"]
     end
 
     subgraph KB["静态法律知识库 (87 法条 / 32 陷阱 / 13 必备)"]
@@ -75,16 +96,45 @@ flowchart TD
     U1 --> LocalParse --> PII
     U2 -->|"二次确认后提取"| VisionAPI -->|"纯文本返回本地脱敏"| PII
     U3 --> UI
-    PII -->|"脱敏纯文本 + 身份 + BYOK Header"| Split --> Triage --> AuditLoop
+    U3 --> ComparePage
+    BYOK -->|"Probe"| ModelsAPI
+    PII -->|"单份脱敏全文 + BYOK"| Split --> Triage --> AuditLoop
+    PII -->|"redactPair 共享脱敏"| DiffLocal -->|"仅变更条款 + V2 全文"| Comparator --> AuditLoop
     KB --> RAG
     RAG --> LLM
     Tools --> Triage
+    Tools --> Comparator
     Tools --> LLM
     LLM --> Guard
-    AuditLoop --> Missing --> SSE --> UI
+    AuditLoop --> Missing --> StreamGW --> UI
+    Comparator --> StreamGW --> ComparePage
     UI <--> Chat
     KB --> Chat
     Tools --> Chat
+```
+
+---
+
+## 项目结构
+
+```text
+contractguard-ai/
+├── .github/                  # GitHub Actions CI 工作流与中文 PR/Issue 模板
+├── backend/
+│   ├── app/
+│   │   ├── api/              # FastAPI 路由（审查、对比、模型发现、视觉解析、WebSocket）
+│   │   ├── core/             # 核心引擎：splitter/retriever/rule_tools/verifier/orchestrator/comparator
+│   │   ├── security/         # SSRF 防护与日志敏感凭据擦除
+│   │   └── main.py           # 应用入口、jieba 预热与 SPA 托管
+│   ├── eval/                 # 27 份评测集、消融脚本与 Eval 报告生成器
+│   ├── knowledge/            # 9 部法规原文（87 法条）、32 陷阱信号图谱与静态 .npz 向量
+│   ├── scripts/              # 离线知识库构建与 0-Key 样例录制脚本
+│   └── tests/                # 后端单元测试（112 passed）
+├── frontend/
+│   └── src/                  # React 19 + TS 前端工作台、/compare、/eval 与 12 厂商 BYOK 抽屉
+├── docs/                     # 交接文档、设计规格、预览截图与面试总结
+├── Dockerfile                # 多阶段生产构建（Node 22 + Python 3.12 uv）
+└── LICENSE                   # MIT 开源协议
 ```
 
 ---
@@ -162,6 +212,16 @@ uv run python -m eval.run --configs baseline,v1_bm25,v2_full --provider siliconf
 
 ---
 
+## CI/CD 质量门禁
+
+仓库已配置 [GitHub Actions CI](.github/workflows/ci.yml)，在 `push` 与 `pull_request`（`master` / `main`）时自动执行三阶段流水线：
+
+1. **Backend 门禁**：`uv sync --frozen` → `ruff check .` → `pytest -q` → **7 个核心 Python 模块单文件行数 `≤ 350` 行校验** → `eval.run --fake`（27 份数据集全流程离线回归与 `citation_hallucination_final == 0.0` 门禁）。
+2. **Frontend 门禁**：`npm ci` → `vitest run`（13 个测试文件 40 用例） → `npm run build`（TypeScript + Vite 构建产物完整校验）。
+3. **Docker 冒烟验证**：在前两项通过后构建多阶段 `Dockerfile`，启动容器并轮询验证 `/api/v1/health`（`status=ok`、`kb_chunks=87`）及 `/compare`、`/eval` SPA 路由 HTTP `200`。
+
+---
+
 ## 魔搭创空间（Docker）部署指南
 
 仓库根目录已包含多阶段 `Dockerfile`（`node:22-alpine` 构建前端 → `python:3.12-slim` 运行 `uv` + `uvicorn` 监听 `${PORT:-7860}`）与 `.dockerignore`，且已在 `README.md` 头部声明 `sdk: docker` 与 `app_port: 7860`。
@@ -177,13 +237,15 @@ uv run python -m eval.run --configs baseline,v1_bm25,v2_full --provider siliconf
 
 ### 线上验收清单（5 项）
 1. **公网直连**：HTTPS 地址在国内网络无需代理可直接打开。
-2. **零 Key 演示**：无痕浏览器窗口打开首页，4 份经典样例离线回放全部正常。
-3. **SSE 无缓冲流式推送**：填入真实 BYOK Key 提交审查后，右侧风险卡片应**逐条流式**出现，而非等到最后一次性全部弹出。
-4. **SPA 路由刷新**：直接访问并刷新 `https://<创空间地址>/eval` 返回正常页面而非 404。
+2. **零 Key 演示**：无痕浏览器窗口打开首页与 `/compare`，**4+1** 份经典审查与修订对比样例离线回放全部正常。
+3. **WS + 加固 SSE 逐条流式弹出**：填入真实 BYOK Key 提交审查后，右侧风险卡片应**逐条流式**出现，而非等到最后一次性全部弹出。
+4. **自动模型发现与路由直达**：BYOK 抽屉支持自动识别可用 Chat / Vision / Embedding 模型；直接访问并刷新 `/compare` 与 `/eval` 返回正常页面而非 404。
 5. **iframe 与新标签页兼容**：在魔搭嵌入 iframe 与独立新标签页两种打开方式下，BYOK 存储或内存态降级提示均工作正常。
 
 ---
 
-## 免责声明
+## 开源协议与免责声明
+
+- 本项目基于 [MIT License](LICENSE) 开源（仅限合法合规研究与辅助初筛用途）。
 
 > 本工具仅提供签约前风险初筛与法规检索参考，不构成法律意见；涉及重大权益请咨询专业律师，或拨打 12333（人社）/ 12345（政务服务）求助。

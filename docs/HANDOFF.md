@@ -1,6 +1,6 @@
 # ContractGuard AI（契盾 AI）跨会话交接文档
 
-> 本文档更新于 **2026-12-13**，用于新建会话时快速接续 **ContractGuard AI（契盾 AI）** 的魔搭上线同步、简历/模拟面试、GitHub 开源包装或后续功能迭代。**Week 1 ~ Week 4（Task 1 ~ Task 22）及 2026-12-13 页面包装 / WebSocket+SSE 防缓冲双通道 / 12 厂商自动模型识别 / V1 vs V2 合同修订防暗坑对比升级已全部完成并在本地通过全量回归与生产形态实测（待推送到魔搭远程）。**
+> 本文档更新于 **2026-12-13**，用于新建会话时快速接续 **ContractGuard AI（契盾 AI）** 的简历/模拟面试、GitHub 建仓推送或后续功能迭代。**Week 1 ~ Week 4（Task 1 ~ Task 22）、2026-12-13 全量升级已成功推送至魔搭创空间（`eeab31a`）并通过线上 0-Key 与真实 Key 验收；随后已于本地完成 GitHub 开源仓库整理（MIT `LICENSE`、3 阶段 `Actions CI`、PR/Issue 模板、4 张无水印高清预览图与 `README.md` 架构升级），待登录 GitHub / 绑定 `origin` 后推送。**
 
 ---
 
@@ -111,7 +111,9 @@
 - **自动模型发现（`POST /api/v1/byok/models`）**：本机 `127.0.0.1:7860` 用真实 `SILICONFLOW_API_KEY` 实测返回 `supported=True`，自动分类 `chat=67`、`vision=6`、`embed=8`、`indexed=['BAAI/bge-m3']`。
 - **视觉解析（`Qwen/Qwen3-VL-32B-Instruct`）**：`623` Tokens，`3,667 ms`，100% 逐字还原。
 - **单条款追问（`Qwen/Qwen2.5-72B-Instruct`）**：触发 1 次 `search_legal_kb`，流式 `453` 字，`2,145` Tokens，`27,006 ms`。
-- **魔搭创空间线上验收（Week 4 基线）**：主页免登录 HTTP `200`（`domcontentloaded` `1132ms`~`3004ms`），`/eval`（`?mode=full&app_path=%2Feval`）刷新 HTTP `200`。
+- **魔搭创空间线上验收（2026-12-13 `eeab31a` 上线实测）**：
+  - **0-Key 公开项**：首页 4+1 样例回放（`35.0s / 10,139 Tokens`）及「导入改后 V2 核验 →」带入 704 字 V1 跳 `/compare` 正常；`?mode=full&app_path=%2Fcompare` 直达 HTTP `200`，0-Key 对比演示展示 32 `<del>` / 42 `<ins>` Diff、`2 暗改新坑 / 1 风险残留 / 1 风险化解`、跳过 12 条约省 75% 开销、4/4 通过校验；`?mode=full&app_path=%2Feval` 直达 HTTP `200`，三组消融与 Round 0~4 轨迹正常；应用 iframe 内 Console 报错 **0 条**。（备注：魔搭 `?mode=full` 外层壳窄屏时锁定 iframe 宽为 `1280px`，故窄屏双 Tab 断点在独立标签页/本地 `127.0.0.1:7860` 下生效。）
+  - **真实 Key（DeepSeek 官方）**：BYOK 抽屉点击 `读取可用模型` 自动展示 `已识别 2 个对话模型`（`deepseek-flash`、`deepseek-v4-pro` 实测可用 + 2 推荐）并显示 `自动降级增强 BM25`；提交 4 条测试租房合同（`deepseek-flash · bm25_enhanced_fallback`）实时流式观测：`T+1.4s`（26%）→ `T+10.4s`（40%）→ `T+14.2s`（56% 第 1 张卡）→ `T+15.5s`（72% 第 2 张卡）→ `T+18.1s`（100% 第 3 张卡汇总完成，`HIGH`，`16.9s / 9,354 Tokens`，**3/3 通过原文校验 ✓**），实证逐卡流式弹出、不再尾部一次性吐出。
 
 ---
 
@@ -134,24 +136,17 @@
 
 ---
 
-## 6. 待人工确认项与下一会话可衔接方向
+## 6. 开源整理进展与下一会话可衔接方向
 
-### 待用户推送魔搭与线上验证清单（约 1 分钟）
-1. 推送本次 2026-12-13 全量升级到魔搭创空间（确认新令牌后执行）：
-   ```powershell
-   cd "d:\PROJECT\Antigravity\Works\contractguard-ai"
-   git push modelscope master:master
-   ```
-2. 等待创空间重新构建并进入 `运行中` 后，在浏览器（桌面 + 手机端）手点核验 4 项：
-   - **WS 实时逐条弹出**：填入真实 Key 提交短合同审查，确认右侧风险卡片逐条流式出现（不再尾部一次性弹出）；
-   - **自动模型发现**：在 BYOK 抽屉切换厂商并填 Key，确认自动拉取可用对话/视觉/向量模型列表；
-   - **`/compare` 对比页**：体验 0-Key「V1→V2 修订防暗坑演示」及从审查结果页点「导入改后 V2 核验 →」跳转；
-   - **移动端体验**：窄屏查看粘性「风险分析 / 脱敏全文」双 Tab 自动切换与「打印 / 存 PDF」排版。
+### 已完成（2026-12-13 收尾）
+1. **魔搭创空间上线与远程清理**：`modelscope` remote URL 已清理为无明文凭据纯净地址，最新升级已推送并完成线上 0-Key + 真实 Key 验收。
+2. **GitHub 开源仓库与 Actions CI 就绪**：新增 MIT [LICENSE](../LICENSE)、[.github/workflows/ci.yml](../.github/workflows/ci.yml)（`backend` Ruff/Pytest/350 行门禁/`eval --fake` + `frontend` Vitest/Vite Build + `docker` 镜像构建与 `/api/v1/health` 冒烟）、中文 PR/Issue 模板、4 张本地无水印高清预览图（[docs/assets/](assets/)）以及升级版 [README.md](../README.md)。
+   - **待用户对接 GitHub**：本机 `gh` 尚未登录，待执行 `gh auth login` 建仓或提供 GitHub 空仓 URL 作为 `origin` 推送即可触发首次 CI 流水线（并可顺手在 `README.md` 补充实时 CI 状态徽章，同步推一份到 `modelscope`）。
 
 ### 下一会话推荐接续方向（按需选择）
-- **方向 A（求职冲刺 / 面试模拟 — 最推荐）**：将 2026-12-13 新增的「WebSocket 防反代缓冲双通道 + 12 厂商自动模型发现 + V1/V2 增量对比跨条款归因」亮点同步更新到 [docs/resume-and-interview.md](resume-and-interview.md) 与 [docs/core-notes.md](core-notes.md)，然后对照个人简历做 1v1 AI 应用开发 / 测试开发模拟深挖面试。
-- **方向 B（GitHub 开源仓库整理 + CI）**：新建 GitHub 仓库并推送，补全 `.github/workflows/ci.yml`（自动跑 `pytest`、`ruff`、`vitest`、`npm run build` 与 `eval --fake`），录制首页与 `/compare` 演示 GIF/截图嵌入 `README.md`。
-- **方向 C（百炼静态向量 / 线上反馈微调）**：若拿到 `DASHSCOPE_API_KEY`，执行 `uv run python scripts/build_kb.py --provider dashscope` 补齐 `text-embedding-v3` `.npz` 并恢复 [providers.ts](file:///d:/PROJECT/Antigravity/Works/contractguard-ai/frontend/src/config/providers.ts) 百炼混合检索配置；或根据魔搭线上实测反馈继续打磨细节。
+- **方向 A（求职冲刺 / 面试模拟 — 最推荐）**：将 2026-12-13 新增的「WebSocket 防反代缓冲双通道 + 12 厂商自动模型发现 + V1/V2 增量对比跨条款归因 + GitHub Actions CI 门禁」亮点同步更新到 [docs/resume-and-interview.md](resume-and-interview.md) 与 [docs/core-notes.md](core-notes.md)，然后对照个人简历做 1v1 AI 应用开发 / 测试开发模拟深挖面试。
+- **方向 B（GitHub 首次推送 & 徽章补全）**：登录 `gh` 后创建 GitHub 仓库、推送 `master`、跟踪首次 Actions CI 全绿并回填 CI 徽章。
+- **方向 C（百炼静态向量 / 线上反馈微调）**：若拿到 `DASHSCOPE_API_KEY`，执行 `uv run python scripts/build_kb.py --provider dashscope` 补齐 `text-embedding-v3` `.npz` 并恢复 [providers.ts](file:///d:/PROJECT/Antigravity/Works/contractguard-ai/frontend/src/config/providers.ts) 百炼混合检索配置；或根据线上反馈继续打磨细节。
 
 ---
 
