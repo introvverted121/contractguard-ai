@@ -8,4 +8,5 @@ node_modules/
 backend/app/static/
 frontend/dist/
 backend/eval/reports/*.raw.jsonl
+backend/eval/reports/_ci_tmp/
 .superpowers/
