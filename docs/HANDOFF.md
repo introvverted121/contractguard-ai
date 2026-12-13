@@ -13,8 +13,8 @@
   - 全屏模式：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI?mode=full`
   - `/eval` 评测基准：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI?mode=full&app_path=%2Feval`
   - 应用运行子帧域：`https://introverted-contractguardai.ms.show`（仅作了解；魔搭直接访问会跳转回 `?mode=full` 嵌入页）
-- **独立仓库路径**：`d:\PROJECT\Antigravity\plugins exploration\contractguard-ai`
-  > 注意：上级工作区根目录 `d:\PROJECT\Antigravity\plugins exploration` 本身不是 git 仓库，所有 `git` 命令必须在 `contractguard-ai` 下运行。
+- **独立仓库路径**：`d:\PROJECT\Antigravity\Works\contractguard-ai`
+  > 注意：上级工作区根目录 `d:\PROJECT\Antigravity\Works` 本身不是 git 仓库，所有 `git` 命令必须在 `contractguard-ai` 下运行。
 - **语言规范**：全部回复、注释、文档、工具摘要、UI 文案和提交说明一律使用**简体中文**；代码标识符使用英文。
 - **安全与隐私红线**：
   - API Key 仅经 HTTP 请求头（BYOK）传入并在单次请求内存中使用，**严禁**写入磁盘、数据库、日志、SSE 事件或 Trace；**严禁**在回复或 git 中输出、暂存或提交 `backend/.env` 及任何明文 API Key / 魔搭访问令牌。
@@ -129,10 +129,10 @@
 
 ```powershell
 # 1. 本地单进程生产形态预览（访问 http://127.0.0.1:7860/ 与 /eval）
-cd "d:\PROJECT\Antigravity\plugins exploration\contractguard-ai\backend"
+cd "d:\PROJECT\Antigravity\Works\contractguard-ai\backend"
 uv run uvicorn app.main:create_app --factory --host 127.0.0.1 --port 7860
 
 # 2. 全量测试与静态检查
-cd "d:\PROJECT\Antigravity\plugins exploration\contractguard-ai\backend"; uv run pytest -q; uv run ruff check .
-cd "d:\PROJECT\Antigravity\plugins exploration\contractguard-ai\frontend"; npx.cmd vitest run; npm run build
+cd "d:\PROJECT\Antigravity\Works\contractguard-ai\backend"; uv run pytest -q; uv run ruff check .
+cd "d:\PROJECT\Antigravity\Works\contractguard-ai\frontend"; npx.cmd vitest run; npm run build
 ```

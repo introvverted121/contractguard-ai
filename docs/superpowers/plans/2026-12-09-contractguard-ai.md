@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-contractguard-ai-design.md`（已获用户批准；原件在 `C:\Users\rog12\.gemini\antigravity\brain\2abd078d-b601-4476-8450-18d717053d70\contractguard-ai-design.md`，Task 1 复制入库）。
 
-**项目位置：** `d:\PROJECT\Antigravity\plugins exploration\contractguard-ai\`（新建，独立 `git init`；工作区根目录本身不是 git 仓库，不要在根目录 init）。
+**项目位置：** `d:\PROJECT\Antigravity\Works\contractguard-ai\`（原建于 `d:\PROJECT\Antigravity\plugins exploration\contractguard-ai\`，已于 2026-12-13 整体迁移至此；独立 `git init`，工作区根目录本身不是 git 仓库，不要在根目录 init）。
 
 ## Global Constraints
 
