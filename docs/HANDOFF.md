@@ -1,6 +1,6 @@
 # ContractGuard AI（契盾 AI）跨会话交接文档
 
-> 本文档更新于 **2026-12-14**，用于新建会话时快速接续 **ContractGuard AI（契盾 AI）** 的简历/模拟面试或后续功能迭代。**Week 1 ~ Week 4（Task 1 ~ Task 22）、2026-12-13 全量升级已推送至魔搭创空间（`eeab31a`）并通过线上 0-Key 与真实 Key 验收；已完成 GitHub 开源仓库整理（MIT `LICENSE`、3 阶段 `Actions CI`、PR/Issue 模板、4 张无水印高清预览图与 `README.md` 架构升级）并对接 `introvverted121/contractguard-ai` 触发首次 CI。**
+> 本文档更新于 **2026-12-14**，用于新建会话时快速接续 **ContractGuard AI（契盾 AI）** 的简历/模拟面试或后续功能迭代。**Week 1 ~ Week 4（Task 1 ~ Task 22）及 2026-12-13 全量升级已推送至魔搭创空间（`eeab31a`）并通过线上 0-Key 与真实 Key 验收；GitHub 公开仓库 `https://github.com/introvverted121/contractguard-ai` 已建仓推送，首次 GitHub Actions CI（`Run #49255564731`）三阶段流水线一次全绿通过。**
 
 ---
 
@@ -9,12 +9,12 @@
 - **用户背景与求职目标**：和思倓，湘潭大学计算机科学与技术 2027 届本科生（广州、随时到岗），主投 **AI 应用开发**、次投 **测试开发**（冲刺 2027 年 1 月日常实习与春招），强调能逐行讲清核心工程代码与取舍原理。
 - **项目定位**：ContractGuard AI（契盾 AI）—— 面向应届生与打工人的「租房合同 / 正式劳动合同 / 在校生实习协议」签约前避坑审查与修订防暗坑核验 Agent。
 - **GitHub 开源仓库与 CI**：
-  - 仓库主页：`https://github.com/introvverted121/contractguard-ai`
-  - Actions CI：`https://github.com/introvverted121/contractguard-ai/actions`
+  - 仓库主页：`https://github.com/introvverted121/contractguard-ai`（已配置 10 个主题标签与实时 CI 徽章）
+  - Actions CI：`https://github.com/introvverted121/contractguard-ai/actions`（首次流水线 `Run #49255564731` 三阶段全绿）
 - **魔搭创空间线上地址**：
   - 创空间主页：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI`（状态：**运行中**，国内免登录 HTTPS 直连）
   - 全屏模式：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI?mode=full`
-  - `/compare` 修订防暗坑对比页：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI?mode=full&app_path=%2Fcompare`（推最新 `master` 后上线）
+  - `/compare` 修订防暗坑对比页：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI?mode=full&app_path=%2Fcompare`（已上线运行中）
   - `/eval` 评测基准：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI?mode=full&app_path=%2Feval`
   - 应用运行子帧域：`https://introverted-contractguardai.ms.show`（仅作了解；魔搭直接访问会跳转回 `?mode=full` 嵌入页）
 - **独立仓库路径**：`d:\PROJECT\Antigravity\Works\contractguard-ai`
@@ -41,7 +41,7 @@
   - [2026-12-13-ui-packaging-and-compare-design.md](superpowers/specs/2026-12-13-ui-packaging-and-compare-design.md)
   - [2026-12-13-ui-packaging-and-compare.md](superpowers/plans/2026-12-13-ui-packaging-and-compare.md)
 - **简历 STAR 与 15 道面试攻防（含数据出处核对表）**：[docs/resume-and-interview.md](resume-and-interview.md)
-  > ⚠️ 备注：`resume-and-interview.md` 与 `core-notes.md` 撰写于 Week 4 基线期，**尚未同步 2026-12-13 新增的 WebSocket 防缓冲双通道、12 厂商自动模型发现与 V1/V2 增量对比引擎（`comparator.py`）亮点**，下一会话如需做模拟面试或简历打磨，建议先同步补充。
+  > ⚠️ 备注：`resume-and-interview.md` 与 `core-notes.md` 撰写于 Week 4 基线期，**尚未同步 2026-12-13/14 新增的 WebSocket+SSE 防缓冲双通道、12 厂商自动模型发现、V1/V2 增量对比引擎（`comparator.py`）、GitHub Actions 三阶段 CI 与容器冒烟门禁亮点**，下一会话如需做模拟面试或简历打磨，建议先同步补充。
 - **核心模块讲解与冒烟/线上实录**：[docs/core-notes.md](core-notes.md)
 - **自动化评测报告**：[backend/eval/reports/eval_report.md](../backend/eval/reports/eval_report.md) / [eval_report.json](../backend/eval/reports/eval_report.json)
 - **初版设计文档与实施计划**：[2026-12-09-contractguard-ai-design.md](superpowers/specs/2026-12-09-contractguard-ai-design.md) / [2026-12-09-contractguard-ai.md](superpowers/plans/2026-12-09-contractguard-ai.md)
@@ -60,10 +60,10 @@
 - `bce279b` `fix(deploy): 前端生产构建排除测试夹具依赖并直接调用虚拟环境 uvicorn`
 - `972b640` `docs: 回填魔搭创空间公网地址与线上验收实录`
 
-### 2026-12-13 页面包装、流式防缓冲、自动模型发现与 `/compare` 升级提交（当前位于本地 `master`，待推送至 `modelscope`）
+### 2026-12-13 页面包装、流式防缓冲、自动模型发现与 `/compare` 升级提交（已推送至 `modelscope` 与 `origin` 并在线上运行）
 - `0802df2` `docs: 新增页面包装、防缓冲流式、自动模型发现与合同对比设计及计划文档`
 - `3a274ba` `feat(api): 新增 /api/v1/byok/models 自动模型列表拉取与智能分类接口`
-- `8e1c3e1` `feat(backend): 新增合同修订防暗坑增量复审引擎 comparator 与 /api/v1/compare/audit 接口`（`comparator.py` 310 行，跨条款 `fact_sources` 归因 + Verifier 防洗白）
+- `8e1c3e1` `feat(backend): 新增合同修订防暗坑增量复审引擎 comparator 与 /api/v1/compare/audit 接口`（`comparator.py` 311 行，跨条款 `fact_sources` 归因 + Verifier 防洗白）
 - `e8dbc1d` `feat(streaming): 新增无状态 WebSocket 零缓冲主推通道并加固 SSE 防代理缓冲`（`/api/v1/ws/{audit,compare/audit,followup}` + SSE `no-transform`/4KB padding）
 - `b00705a` `feat(samples): 真实录制租房合同 V1 vs V2 修订防暗坑 0-Key 对比演示样例`（同步修补 `routes_ws.py` 断开监听 + `compare_rental_v1_v2.json`）
 - `35b304b` `feat(web-core): 新增双文档共享脱敏、本地条款 Diff、WS+SSE 双保险传输与 12 厂商配置`（`redactPair`、12 家主流厂商预设、百炼诚实降级说明）
@@ -71,27 +71,37 @@
 - `a1f8ad9` `feat(web): 升级首页 Hero、工作台实时进度条、移动端双 Tab、打印报告与 /eval 看板`
 - `89f7ae4` `feat(compare): 实现 /compare 合同修订防暗坑对比页与 0-Key 流式回放`
 - `58051d7` `docs: 同步 README 与 HANDOFF 交接文档并完成全量回归验收`
+- `eeab31a` `docs: 完善 2026-12-13 跨会话交接文档与新会话开场白模板`
 
-### 最新本地回归验证基线（2026-12-13）
+### 2026-12-14 GitHub 开源仓库整理与 Actions CI 提交（已推送至 `origin`，领先 `modelscope` 纯文档/CI 提交）
+- `61b987b` `chore(opensource): 新增 MIT 协议、GitHub Actions CI 门禁与 PR/Issue 模板`
+- `8707f62` `docs: 补充四张功能预览截图并升级 README 架构图与交接文档`
+- `35573b9` `docs: 绑定 GitHub 仓库地址与 Actions CI 实时状态徽章`
+
+### 最新本地与 GitHub Actions CI 验证基线（2026-12-14）
 - **后端单测**：`cd backend; uv run pytest -q` → **112 passed**
 - **后端检查**：`cd backend; uv run ruff check .` → **All checks passed!**
-- **Eval 离线回归**：`cd backend; uv run python -m eval.run --configs baseline,v1_bm25,v2_full --fake ...` → **三组 27 份全通**
+- **Eval 离线回归**：`cd backend; uv run python -m eval.run --configs baseline,v1_bm25,v2_full --fake ...` → **三组 27 份全通**（`v2_full` 零编造 `0.0`、Schema 合规 `1.0`、`F1=0.5544`、`rule_acc=0.6863`）
 - **前端单测**：`cd frontend; npx.cmd vitest run` → **13 个测试文件 40 passed**
 - **前端构建**：`cd frontend; npm run build` → `tsc -p tsconfig.build.json --noEmit && vite build` 通过，产物输出到 `backend/app/static/`
-- **本地生产形态实测（`127.0.0.1:7860`）**：`/`、`/compare`、`/eval`、`/api/v1/health` 均 HTTP `200`；真实 `SILICONFLOW_API_KEY` 实测 `POST /api/v1/byok/models` 返回 `supported=True, chat=67, vision=6, embed=8, indexed=['BAAI/bge-m3']`；浏览器桌面（`1280×800`）与移动（`390×844`）视口实测首页 4+1 样例回放、12 厂商 BYOK 抽屉、`/compare?demo=compare_rental_v1_v2` 省 75% 开销演示、`/eval` 看板与窄屏粘性双 Tab 全通，0 Console/网络报错、0 横向溢出。
+- **GitHub Actions CI 首次线上全绿（[`Run #49255564731`](https://github.com/introvverted121/contractguard-ai/actions/runs/49255564731)）**：
+  - `Backend (Lint · Test · 350-Line Gate · Eval)`：**`success`**（21s，含 7 核心模块 `<= 350` 行门禁与离线 Eval 门禁）
+  - `Frontend (Vitest · TypeScript · Vite Build)`：**`success`**（23s，含构建产物完整性校验）
+  - `Docker Build & Health Smoke`：**`success`**（1m21s，Linux Runner 构建多阶段生产镜像并启动容器校验 `/api/v1/health` `kb_chunks=87`、`/compare`、`/eval` HTTP `200`）
+- **本地生产形态实测（`127.0.0.1:7860`）**：`/`、`/compare`、`/eval`、`/api/v1/health` 均 HTTP `200`；真实 `SILICONFLOW_API_KEY` 实测 `POST /api/v1/byok/models` 返回 `supported=True, chat=67, vision=6, embed=8, indexed=['BAAI/bge-m3']`；浏览器桌面（`1280×800`）与移动（`390×844`）视口实测全通，并已截取 4 张高清预览图保存至 `docs/assets/`。
 
-### 6 大原核心模块 + 新增对比引擎行数统计（全部 ≤ 350 行）
+### 6 大原核心模块 + 新增对比引擎行数统计（全部 ≤ 350 行，已纳入 CI 门禁）
 
 | 模块路径 | 职责摘要 | 实际行数 |
 |---|---|---:|
-| `backend/app/core/splitter.py` | 四级中文条款切分与绝对偏移不变式 | 186 |
+| `backend/app/core/splitter.py` | 四级中文条款切分与绝对偏移不变式 | 187 |
 | `backend/app/core/retriever.py` | 法条级 BM25 + 静态向量 + 陷阱图谱 RRF 融合与单 Key 降级 | 229 |
 | `backend/app/core/rule_tools.py` | 租房 / 正式劳动 / 在校实习三域确定性法规规则引擎 | 298 |
 | `backend/app/core/verifier.py` | 法条白名单、原文子串偏移与规则冲突三重校验及定向重试 | 200 |
-| `backend/app/core/orchestrator.py` | 两阶段粗筛 + 并发精审状态机与单条故障隔离 SSE/WS 推送 | 324 |
-| `backend/app/core/comparator.py` | V1 vs V2 增量防暗坑复审、跨条款 `fact_sources` 归因与防洗白 | 310 |
+| `backend/app/core/orchestrator.py` | 两阶段粗筛 + 并发精审状态机与单条故障隔离 SSE/WS 推送 | 328 |
+| `backend/app/core/comparator.py` | V1 vs V2 增量防暗坑复审、跨条款 `fact_sources` 归因与防洗白 | 311 |
 | `backend/eval/runner.py` | 三组消融评测编排、逐用例指标采集与 `.raw.jsonl` 归因导出 | 245 |
-| **合计** | **7 个核心 Python 模块** | **1,792** |
+| **合计** | **7 个核心 Python 模块** | **1,798** |
 
 ---
 
@@ -134,20 +144,21 @@
    - 防一字暗改：12 条上限内全部变更都精审，不让 Stage 1 跳过微调；超 12 条由用户勾选或转全量审查。
    - 演示回放映射：`ComparePage` 按标准化条款文本将录制样例中的 `chg_c006` 等 ID 对齐到 `diffContracts` 生成的 `chg_001`..`chg_004`。
 6. **隔离测试兼容性**：`useByok()` 在无 `<ByokProvider>` 包裹时自动返回安全空壳，确保 `EvalPage.test.tsx` 等孤立组件测试不报错；`npm run build` 使用 `tsconfig.build.json` 排除测试夹具。
-7. **⚠️ 待用户优先确认的安全收尾项**：
-   - 如此前暴露过的魔搭个人 Git 访问令牌（`ms-...`）尚未重置，请前往魔搭 **个人中心 → 访问令牌** 删除/重置旧令牌，并确保本地 `git remote set-url modelscope https://www.modelscope.cn/studios/Introverted/ContractGuardAI.git` 不含明文令牌。
+7. **安全收尾与双远程同步状态**：
+   - 本地 `modelscope` remote URL 已清理为无明文凭据纯净地址（`https://www.modelscope.cn/studios/Introverted/ContractGuardAI.git`）；若魔搭 **个人中心 → 访问令牌** 中此前暴露过的旧令牌（`ms-...`）尚未删除/重置，请确认重置完成。
+   - 双远程现状：`origin`（GitHub `introvverted121/contractguard-ai`）已同步至最新 `master`；`modelscope` 运行着功能代码完全一致的 `eeab31a`，`origin` 领先的 `61b987b`~最新提交均为纯开源包装/CI/文档更新，按需执行 `git push modelscope master:master` 即可同步最新 `README.md` 与截图。
 
 ---
 
 ## 6. 开源整理进展与下一会话可衔接方向
 
-### 已完成（2026-12-13 收尾）
-1. **魔搭创空间上线与远程清理**：`modelscope` remote URL 已清理为无明文凭据纯净地址，最新升级已推送并完成线上 0-Key + 真实 Key 验收。
-2. **GitHub 开源仓库与 Actions CI 就绪**：新增 MIT [LICENSE](../LICENSE)、[.github/workflows/ci.yml](../.github/workflows/ci.yml)（`backend` Ruff/Pytest/350 行门禁/`eval --fake` + `frontend` Vitest/Vite Build + `docker` 镜像构建与 `/api/v1/health` 冒烟）、中文 PR/Issue 模板、4 张本地无水印高清预览图（[docs/assets/](assets/)）以及升级版 [README.md](../README.md)，并对接公开仓库 `introvverted121/contractguard-ai`（`origin`）推送 `master` 与配置 CI 状态徽章。
+### 已完成（2026-12-13 ~ 2026-12-14 收尾）
+1. **魔搭创空间上线与远程清理**：`modelscope` remote URL 已清理为无明文凭据纯净地址，`eeab31a` 已推送并完成线上 0-Key + 真实 Key 验收。
+2. **GitHub 开源仓库、CI 与首次全绿验收**：新增 MIT [LICENSE](../LICENSE)、[.github/workflows/ci.yml](../.github/workflows/ci.yml)（`backend`、`frontend`、`docker` 三阶段门禁）、中文 PR/Issue 模板、4 张本地无水印高清预览图（[docs/assets/](assets/)）以及升级版 [README.md](../README.md)；已创建公开仓库 `introvverted121/contractguard-ai`（`origin`）并推送 `master`，首次 CI（[`Run #49255564731`](https://github.com/introvverted121/contractguard-ai/actions/runs/49255564731)）三个 Job 一次全部 `success`。
 
 ### 下一会话推荐接续方向（按需选择）
-- **方向 A（求职冲刺 / 面试模拟 — 最推荐）**：将 2026-12-13 新增的「WebSocket 防反代缓冲双通道 + 12 厂商自动模型发现 + V1/V2 增量对比跨条款归因 + GitHub Actions CI 门禁」亮点同步更新到 [docs/resume-and-interview.md](resume-and-interview.md) 与 [docs/core-notes.md](core-notes.md)，然后对照个人简历做 1v1 AI 应用开发 / 测试开发模拟深挖面试。
-- **方向 B（百炼静态向量 / 线上反馈微调）**：若拿到 `DASHSCOPE_API_KEY`，执行 `uv run python scripts/build_kb.py --provider dashscope` 补齐 `text-embedding-v3` `.npz` 并恢复 [providers.ts](file:///d:/PROJECT/Antigravity/Works/contractguard-ai/frontend/src/config/providers.ts) 百炼混合检索配置；或根据线上反馈继续打磨细节。
+- **方向 A（求职冲刺 / 面试模拟 — 最推荐）**：将 2026-12-13/14 新增的「WebSocket 防反代缓冲双通道 + 12 厂商自动模型发现 + V1/V2 增量对比跨条款归因 + GitHub Actions 三阶段 CI 门禁与容器冒烟」亮点同步更新到 [docs/resume-and-interview.md](resume-and-interview.md) 与 [docs/core-notes.md](core-notes.md)，然后对照个人简历做 1v1 AI 应用开发 / 测试开发模拟深挖面试。
+- **方向 B（双远程文档对齐 / 百炼静态向量）**：按需执行 `git push modelscope master:master` 将最新 `README.md` 同步到魔搭创空间；或若拿到 `DASHSCOPE_API_KEY`，执行 `uv run python scripts/build_kb.py --provider dashscope` 补齐 `text-embedding-v3` `.npz` 并恢复 [providers.ts](file:///d:/PROJECT/Antigravity/Works/contractguard-ai/frontend/src/config/providers.ts) 百炼混合检索配置。
 
 ---
 
@@ -172,5 +183,5 @@ git checkout -- backend/tests/fixtures/sample_events.json
 ## 8. 新会话一键开场白（可直接复制）
 
 ```text
-请先阅读 d:\PROJECT\Antigravity\Works\contractguard-ai\docs\HANDOFF.md 了解 ContractGuard AI（契盾 AI）的完整交付状态与最新约束，然后帮我继续推进：【在此填写目标，例如：把 2026-12-13 新亮点同步到 resume-and-interview.md 并进行 1v1 模拟面试 / 同步整理 GitHub 开源仓库并配置 Actions CI / 补充阿里云百炼 text-embedding-v3 静态向量】。
+请先阅读 d:\PROJECT\Antigravity\Works\contractguard-ai\docs\HANDOFF.md 了解 ContractGuard AI（契盾 AI）的完整交付状态与最新约束，然后帮我继续推进：【在此填写目标，例如：把 2026-12-13/14 新亮点与 CI 门禁同步到 resume-and-interview.md / core-notes.md 并进行 1v1 模拟面试 / 将最新 README 与预览图同步到魔搭创空间 / 补充阿里云百炼 text-embedding-v3 静态向量】。
 ```
