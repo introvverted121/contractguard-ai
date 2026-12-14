@@ -11,6 +11,7 @@ license: mit
 
 # ContractGuard AI（契盾 AI）
 
+[![CI](https://github.com/introvverted121/contractguard-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/introvverted121/contractguard-ai/actions/workflows/ci.yml)
 [![ModelScope Studio](https://img.shields.io/badge/ModelScope-在线体验-10b981?style=flat-square)](https://www.modelscope.cn/studios/Introverted/ContractGuardAI)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](backend/pyproject.toml)

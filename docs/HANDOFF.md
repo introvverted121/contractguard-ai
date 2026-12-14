@@ -1,6 +1,6 @@
 # ContractGuard AI（契盾 AI）跨会话交接文档
 
-> 本文档更新于 **2026-12-13**，用于新建会话时快速接续 **ContractGuard AI（契盾 AI）** 的简历/模拟面试、GitHub 建仓推送或后续功能迭代。**Week 1 ~ Week 4（Task 1 ~ Task 22）、2026-12-13 全量升级已成功推送至魔搭创空间（`eeab31a`）并通过线上 0-Key 与真实 Key 验收；随后已于本地完成 GitHub 开源仓库整理（MIT `LICENSE`、3 阶段 `Actions CI`、PR/Issue 模板、4 张无水印高清预览图与 `README.md` 架构升级），待登录 GitHub / 绑定 `origin` 后推送。**
+> 本文档更新于 **2026-12-14**，用于新建会话时快速接续 **ContractGuard AI（契盾 AI）** 的简历/模拟面试或后续功能迭代。**Week 1 ~ Week 4（Task 1 ~ Task 22）、2026-12-13 全量升级已推送至魔搭创空间（`eeab31a`）并通过线上 0-Key 与真实 Key 验收；已完成 GitHub 开源仓库整理（MIT `LICENSE`、3 阶段 `Actions CI`、PR/Issue 模板、4 张无水印高清预览图与 `README.md` 架构升级）并对接 `introvverted121/contractguard-ai` 触发首次 CI。**
 
 ---
 
@@ -8,6 +8,9 @@
 
 - **用户背景与求职目标**：和思倓，湘潭大学计算机科学与技术 2027 届本科生（广州、随时到岗），主投 **AI 应用开发**、次投 **测试开发**（冲刺 2027 年 1 月日常实习与春招），强调能逐行讲清核心工程代码与取舍原理。
 - **项目定位**：ContractGuard AI（契盾 AI）—— 面向应届生与打工人的「租房合同 / 正式劳动合同 / 在校生实习协议」签约前避坑审查与修订防暗坑核验 Agent。
+- **GitHub 开源仓库与 CI**：
+  - 仓库主页：`https://github.com/introvverted121/contractguard-ai`
+  - Actions CI：`https://github.com/introvverted121/contractguard-ai/actions`
 - **魔搭创空间线上地址**：
   - 创空间主页：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI`（状态：**运行中**，国内免登录 HTTPS 直连）
   - 全屏模式：`https://www.modelscope.cn/studios/Introverted/ContractGuardAI?mode=full`
@@ -140,13 +143,11 @@
 
 ### 已完成（2026-12-13 收尾）
 1. **魔搭创空间上线与远程清理**：`modelscope` remote URL 已清理为无明文凭据纯净地址，最新升级已推送并完成线上 0-Key + 真实 Key 验收。
-2. **GitHub 开源仓库与 Actions CI 就绪**：新增 MIT [LICENSE](../LICENSE)、[.github/workflows/ci.yml](../.github/workflows/ci.yml)（`backend` Ruff/Pytest/350 行门禁/`eval --fake` + `frontend` Vitest/Vite Build + `docker` 镜像构建与 `/api/v1/health` 冒烟）、中文 PR/Issue 模板、4 张本地无水印高清预览图（[docs/assets/](assets/)）以及升级版 [README.md](../README.md)。
-   - **待用户对接 GitHub**：本机 `gh` 尚未登录，待执行 `gh auth login` 建仓或提供 GitHub 空仓 URL 作为 `origin` 推送即可触发首次 CI 流水线（并可顺手在 `README.md` 补充实时 CI 状态徽章，同步推一份到 `modelscope`）。
+2. **GitHub 开源仓库与 Actions CI 就绪**：新增 MIT [LICENSE](../LICENSE)、[.github/workflows/ci.yml](../.github/workflows/ci.yml)（`backend` Ruff/Pytest/350 行门禁/`eval --fake` + `frontend` Vitest/Vite Build + `docker` 镜像构建与 `/api/v1/health` 冒烟）、中文 PR/Issue 模板、4 张本地无水印高清预览图（[docs/assets/](assets/)）以及升级版 [README.md](../README.md)，并对接公开仓库 `introvverted121/contractguard-ai`（`origin`）推送 `master` 与配置 CI 状态徽章。
 
 ### 下一会话推荐接续方向（按需选择）
 - **方向 A（求职冲刺 / 面试模拟 — 最推荐）**：将 2026-12-13 新增的「WebSocket 防反代缓冲双通道 + 12 厂商自动模型发现 + V1/V2 增量对比跨条款归因 + GitHub Actions CI 门禁」亮点同步更新到 [docs/resume-and-interview.md](resume-and-interview.md) 与 [docs/core-notes.md](core-notes.md)，然后对照个人简历做 1v1 AI 应用开发 / 测试开发模拟深挖面试。
-- **方向 B（GitHub 首次推送 & 徽章补全）**：登录 `gh` 后创建 GitHub 仓库、推送 `master`、跟踪首次 Actions CI 全绿并回填 CI 徽章。
-- **方向 C（百炼静态向量 / 线上反馈微调）**：若拿到 `DASHSCOPE_API_KEY`，执行 `uv run python scripts/build_kb.py --provider dashscope` 补齐 `text-embedding-v3` `.npz` 并恢复 [providers.ts](file:///d:/PROJECT/Antigravity/Works/contractguard-ai/frontend/src/config/providers.ts) 百炼混合检索配置；或根据线上反馈继续打磨细节。
+- **方向 B（百炼静态向量 / 线上反馈微调）**：若拿到 `DASHSCOPE_API_KEY`，执行 `uv run python scripts/build_kb.py --provider dashscope` 补齐 `text-embedding-v3` `.npz` 并恢复 [providers.ts](file:///d:/PROJECT/Antigravity/Works/contractguard-ai/frontend/src/config/providers.ts) 百炼混合检索配置；或根据线上反馈继续打磨细节。
 
 ---
 
