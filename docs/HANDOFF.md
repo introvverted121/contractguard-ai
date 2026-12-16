@@ -40,9 +40,9 @@
 - **2026-12-13 页面包装 / 流式防缓冲 / 自动模型发现 / `/compare` 规格与计划**：
   - [2026-12-13-ui-packaging-and-compare-design.md](superpowers/specs/2026-12-13-ui-packaging-and-compare-design.md)
   - [2026-12-13-ui-packaging-and-compare.md](superpowers/plans/2026-12-13-ui-packaging-and-compare.md)
-- **简历 STAR 与 15 道面试攻防（含数据出处核对表）**：[docs/resume-and-interview.md](resume-and-interview.md)
-  > ⚠️ 备注：`resume-and-interview.md` 与 `core-notes.md` 撰写于 Week 4 基线期，**尚未同步 2026-12-13/14 新增的 WebSocket+SSE 防缓冲双通道、12 厂商自动模型发现、V1/V2 增量对比引擎（`comparator.py`）、GitHub Actions 三阶段 CI 与容器冒烟门禁亮点**，下一会话如需做模拟面试或简历打磨，建议先同步补充。
-- **核心模块讲解与冒烟/线上实录**：[docs/core-notes.md](core-notes.md)
+- **简历 STAR 与 19 道面试攻防（含数据出处核对表）**：[docs/resume-and-interview.md](resume-and-interview.md)
+  > ✅ 已于 2026-12-16 同步最新 7 模块规模（1,798 行）、WS+SSE 防缓冲双通道、12 厂商自动模型发现、V1/V2 对比引擎（`comparator.py`）与 GitHub Actions 三阶段 CI 门禁亮点（扩展至 19 道高频面试题）。
+- **核心模块讲解与冒烟/线上实录**：[docs/core-notes.md](core-notes.md)（已同步第 7~8 节架构详解与第 8~9 节线上/CI 验收实录）
 - **自动化评测报告**：[backend/eval/reports/eval_report.md](../backend/eval/reports/eval_report.md) / [eval_report.json](../backend/eval/reports/eval_report.json)
 - **初版设计文档与实施计划**：[2026-12-09-contractguard-ai-design.md](superpowers/specs/2026-12-09-contractguard-ai-design.md) / [2026-12-09-contractguard-ai.md](superpowers/plans/2026-12-09-contractguard-ai.md)
 
@@ -157,7 +157,7 @@
 2. **GitHub 开源仓库、CI 与首次全绿验收**：新增 MIT [LICENSE](../LICENSE)、[.github/workflows/ci.yml](../.github/workflows/ci.yml)（`backend`、`frontend`、`docker` 三阶段门禁）、中文 PR/Issue 模板、4 张本地无水印高清预览图（[docs/assets/](assets/)）以及升级版 [README.md](../README.md)；已创建公开仓库 `introvverted121/contractguard-ai`（`origin`）并推送 `master`，首次 CI（[`Run #49255564731`](https://github.com/introvverted121/contractguard-ai/actions/runs/49255564731)）三个 Job 一次全部 `success`。
 
 ### 下一会话推荐接续方向（按需选择）
-- **方向 A（求职冲刺 / 面试模拟 — 最推荐）**：将 2026-12-13/14 新增的「WebSocket 防反代缓冲双通道 + 12 厂商自动模型发现 + V1/V2 增量对比跨条款归因 + GitHub Actions 三阶段 CI 门禁与容器冒烟」亮点同步更新到 [docs/resume-and-interview.md](resume-and-interview.md) 与 [docs/core-notes.md](core-notes.md)，然后对照个人简历做 1v1 AI 应用开发 / 测试开发模拟深挖面试。
+- **方向 A（求职冲刺 / 面试模拟 — 进行中）**：已完成将 2026-12-13/14 新亮点同步至 [docs/resume-and-interview.md](resume-and-interview.md) 与 [docs/core-notes.md](core-notes.md)，当前可直接继续开展 1v1 AI 应用开发 / 测试开发模拟深挖面试。
 - **方向 B（双远程文档对齐 / 百炼静态向量）**：按需执行 `git push modelscope master:master` 将最新 `README.md` 同步到魔搭创空间；或若拿到 `DASHSCOPE_API_KEY`，执行 `uv run python scripts/build_kb.py --provider dashscope` 补齐 `text-embedding-v3` `.npz` 并恢复 [providers.ts](file:///d:/PROJECT/Antigravity/Works/contractguard-ai/frontend/src/config/providers.ts) 百炼混合检索配置。
 
 ---

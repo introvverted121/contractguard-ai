@@ -1,18 +1,19 @@
 # ContractGuard AI 核心模块讲解与面试笔记
 
-本文档沉淀 6 个核心模块的工程原理、关键设计取舍、面试高频追问及真实冒烟数据记录。
+本文档沉淀 7 个核心模块的工程原理、关键设计取舍、生产级传输/CI 门禁设计、面试高频追问及真实冒烟数据记录。
 
-## 0. 6 大核心模块代码规模统计（全部 ≤ 350 行）
+## 0. 7 大核心模块代码规模统计（全部 ≤ 350 行，已纳入 CI 门禁）
 
 | 模块路径 | 职责摘要 | 实际行数 |
 |---|---|---:|
-| `backend/app/core/splitter.py` | 四级中文条款结构化切分与绝对偏移不变式 | 186 |
+| `backend/app/core/splitter.py` | 四级中文条款结构化切分与绝对偏移不变式 | 187 |
 | `backend/app/core/retriever.py` | 法条级 BM25 + 静态向量 + 陷阱图谱 RRF 融合与单 Key 降级 | 229 |
 | `backend/app/core/rule_tools.py` | 租房 / 正式劳动 / 在校实习三域确定性法规规则引擎 | 298 |
 | `backend/app/core/verifier.py` | 法条白名单、原文子串偏移与规则冲突三重校验及定向重试 | 200 |
-| `backend/app/core/orchestrator.py` | 两阶段粗筛 + 并发精审状态机与单条故障隔离 SSE 推送 | 324 |
+| `backend/app/core/orchestrator.py` | 两阶段粗筛 + 并发精审状态机与单条故障隔离 WS/SSE 推送 | 328 |
+| `backend/app/core/comparator.py` | V1 vs V2 增量防暗坑复审、跨条款 `fact_sources` 归因与防洗白 | 311 |
 | `backend/eval/runner.py` | 三组消融评测编排、逐用例指标采集与 `.raw.jsonl` 归因导出 | 245 |
-| **合计** | **6 个核心 Python 模块** | **1,482** |
+| **合计** | **7 个核心 Python 模块** | **1,798** |
 
 ---
 
@@ -96,7 +97,7 @@
 
 ### 面试高频追问
 - **Q1：为什么不用 LangGraph / LangChain 来编排这个状态机？**
-  - 本业务流程是清晰的有向无环流水线 + 单条款并发扇出（Fan-out），原生 `asyncio` + `Pydantic v2` 仅 ~270 行代码即可全量掌控并发信号量、超时兜底、校验重试与 `raw_citations` 埋点，没有黑盒抽象和隐式 Prompt 开销，也方便排查性能瓶颈和做消融开关。
+  - 本业务流程是清晰的有向无环流水线 + 单条款并发扇出（Fan-out），原生 `asyncio` + `Pydantic v2` 仅 **328 行**代码即可全量掌控并发信号量、超时兜底、校验重试、WS/SSE 双通道流式事件与 `raw_citations` 埋点，没有黑盒抽象和隐式 Prompt 开销，也方便排查性能瓶颈和做消融开关。
 - **Q2：如果合同长达 40 条且全都有问题，怎么防止 BYOK 账单失控？**
   - 状态机设硬上限 `max_deep=12`，超出部分记入 `triage.skipped_suspect_ids` 透明告知用户与前端，同时入口 `AuditRequest` 限制上限 30,000 字符。
 
@@ -143,6 +144,48 @@
   - 本项目制定三项铁律：1）任何调优每轮只允许改动单一维度（如第 1 轮修 `rule_tools.py` 跨条款屏蔽，第 2~3 轮修 `prompts.py` 通用语义口径），禁止写针对具体公司/地址的特判逻辑；2）严禁改动已有正确标注的预期等级来刷分（仅允许单独提交并公开声明客观笔误，如 `illegal_worker_penalty`）；3）每轮指标与改动摘要全部追加入 `iterations.json` 公示。
 - **Q3：为什么在单份标准合同中还要测 `clean_negatives` 的 `clean_fpr` 和 `clean_doc_fpr`？**
   - 合同审查助手如果变成“狼来了”把合规条款也标红，用户要么忽略真正的高危陷阱，要么对每条正常合同都去和房东/HR 争吵。将条款级 `clean_fpr` 与文档级 `clean_doc_fpr` 作为与 F1 并列的一等指标，才能验证系统既能抓高危，又足够克制。
+
+---
+
+## 7. `comparator.py` — V1/V2 合同修订防暗坑增量复审引擎
+
+### 核心设计决策
+1. **前端本地共享脱敏 `redactPair` + 加权保序 DP 条款对齐**：
+   - 双文档先在浏览器端过 `redactPair`（共用 `placeholderMap` 与类别计数器 `counters`），保证 V2 前部增删手机号或姓名时后文相同 PII 占位符编号不漂移，杜绝“假 Diff”。
+   - `diffContracts` 采用与后端对齐的四级中文条款切分器（`splitLocalClauses`），以字符 bigram Jaccard 相似度叠加同标题前缀加权（`+0.36`，配对阈值 `>= 0.35`）运行加权 LCS 动态规划，准确识别 `modified`、`added`、`removed` 与 `unchanged`，避免中间插入一条新条款造成后续所有条款整体错位；`diffInline` 在超过 260 字时降级为中文标点短语切分、超过 `m * n > 90000` 时退化为公共前后缀高亮，保障浏览器零卡顿。
+2. **12 条上限内全变更精审（防“一字暗改”）**：
+   - 合同修订最常见的暗坑是“退还”改“不退还”或互换甲乙方主体；`run_compare_audit` 按 `modified → added → removed` 优先级在 `max_deep=12` 上限内对全部变更执行精审，不让 Stage 1 粗筛跳过微调。
+3. **V2 全文 `GlobalFacts` + `fact_sources` 跨条款归因**：
+   - 即使改动只发生在第 2 条（例如把合同期从 3 年改为 1 年，导致第 9 条 6 个月试用期瞬间变成违法），`comparator.py` 仍对 `v2_text` 全文跑 `GlobalFacts` 与 `run_rules()`；
+   - 通过 `_map_v2_clauses_to_changes` 与 `_bind_findings_to_changes`，沿 `finding.clause_ids` 与 `finding.inputs` 反查 `facts.fact_sources` 将改动诱发的违法挂载到对应 `change_id`（并针对删除竞业补偿条款特判归属 `non_compete_no_compensation`）；与本次改动无关的存量违法归入 `unbound_rule_findings` 在顶部横幅独立警示，不混淆归因。
+4. **对比专用规则防洗白与演示 ID 对齐**：
+   - `_collect_compare_issues` 在复用 `verify()` 基础上补充判定：非 `removed` 项只要仍命中法定红线（`statute` / `judicial_interpretation`），严禁模型输出 `verdict` 为 `risk_resolved` 或 `neutral`，否则触发 1 次定向重试并由 `finalize` 强制矫正为 `risk_persists` / `new_trap`。
+
+### 面试高频追问
+- **Q1：为什么对比模式不在后端对 V1/V2 做 Diff，而要放在前端先算再传 `changes`？**
+  - V1 与 V2 两版合同里包含双方身份证、手机号、银行卡与住址；在浏览器端完成共享 PII 脱敏与条款对齐后，只把脱敏后的 `v2_text` 与 `changes` 发送至无状态接口，明文个人隐私永不出浏览器，也减轻服务端 Diff 计算压力。
+- **Q2：如果把第 2 条合同期缩短，导致第 9 条未改动的试用期变违法，增量审查怎么不漏报？**
+  - 增量复审“跳过精审”的只是未变动条款的 LLM 调用，并未跳过 V2 全文的确定性全局事实抽取与规则引擎；通过 `facts.fact_sources` 溯源，系统能精确识别“第 2 条修改了 `contract_term_months` 从而触发 `probation_too_long`”，并将其绑定回第 2 条变更卡片的规则结果与白名单中，同时阻止模型将其洗白。
+
+---
+
+## 8. 生产级传输、自动模型发现与三阶段 CI 门禁
+
+### 核心设计决策
+1. **抗魔搭反代缓冲双通道流式架构（`routes_ws.py` + `routes_audit.py` + `client.ts`）**：
+   - **WebSocket 优先（`/api/v1/ws/{audit,compare/audit,followup}`）**：直接走全双工长连接绕过 HTTP 反代缓冲；首帧 JSON 传入 `{auth, payload}` 守住 Key 不进 URL query 红线；15 秒发送 `ping` 心跳保活，并通过 `_watch_disconnect` 并发监听连接断开，一旦用户关闭页面或点击停止立即 `cancel()` 下游推理任务，避免白白扣费。
+   - **加固 SSE 兜底**：响应头显式设置 `X-Accel-Buffering: no`、`Cache-Control: no-cache, no-transform`、`Content-Encoding: identity`，首包发送 4KB 空格注释填充（`{"comment": " " * 4096}`）主动冲刷上游代理缓冲；前端 `fetchEventSource` 在 `onerror` 直接重抛禁止自动重连。
+   - **防重复扣费降级（`streamViaWsOrSse`）**：仅在 WebSocket 握手失败且 `receivedAny === false`（未收到任何业务事件）且非 `ApiError`（非服务端 `401/400/429`/`fatal` 拒绝）时，才回退到 SSE。
+2. **12 厂商 BYOK 预设与 `/api/v1/byok/models` 自动模型发现**：
+   - 复用 `get_base_endpoint` 统一执行 SSRF 校验（拦截 `127.0.0.0/8`、`169.254.0.0/16`、`100.64.0.0/10` 等段且公网强制 HTTPS）与无状态 Header 透传；`_classify_models` 过滤非文本/生图/音频模型后拆分 `chat_models`、`vision_models` 与 `embed_models`（内置 `.npz` 模型置顶），同时针对未开放 `/models` 接口的厂商优雅降级为 `supported: false` 保留推荐与手动输入。
+3. **GitHub Actions 三阶段质量门禁（`.github/workflows/ci.yml`）**：
+   - `Backend`（Ruff + 112 条 Pytest + 7 核心模块 `<= 350` 行硬门禁 + `--fake` 27 份 Eval 指标门禁）与 `Frontend`（13 文件 40 条 Vitest + TypeScript/Vite Build + 静态构建产物完整性校验）并行通过后，触发 `Docker` Job 在 Linux Runner 上构建生产镜像并启动容器，实测 `/api/v1/health`（`kb_chunks=87`）、`/compare` 与 `/eval` 均返回 HTTP `200`。
+
+### 面试高频追问
+- **Q1：为什么不能在 WebSocket 断连时直接无条件自动降级到 SSE？**
+  - 一旦 WebSocket 已开始推送 `triage` 或首张 `clause_result`，说明后端状态机已经向用户的 BYOK 厂商发起了计费 LLM 请求；此时若断线再自动降级重跑 SSE 会导致用户被双倍扣费。因此 `streamViaWsOrSse` 严守 `if (receivedAny || err instanceof ApiError) throw err`，只允许在首包尚未到达的纯握手阶段无缝切换。
+- **Q2：本地开发机没有安装 Docker，怎样确保容器化上线和魔搭创空间不会因为路径或依赖炸掉？**
+  - 通过 GitHub Actions 的 `Docker Build & Health Smoke` Job 在每次 `push`/`PR` 时由 `ubuntu-latest` Runner 自动执行多阶段 `Dockerfile` 构建与真实容器启动冒烟，把“前端产物是否准确打入 `backend/app/static/`、后端 `uvicorn` 是否能拉起知识库 `87` 条法条、SPA History 路由是否回退 `200`”全部前置为硬门禁。
 
 ---
 
@@ -213,7 +256,21 @@
   - 创空间状态显示为 **运行中**，国内网络免登录、无验证码直接打开，返回 HTTP `200`（`domcontentloaded` 实测 `1132ms`~`3004ms`）；
   - 直接访问与刷新 `/eval`（跳转至 `?mode=full&app_path=%2Feval` 并由内部 iframe 加载 `/eval`）均返回 HTTP `200`，不出现 404，可观测到 `v2_full`（`100.0%`）等渲染元素。
 - **自动化工具限制项（需在用户端浏览器人工点验）**：
-  - 魔搭创空间将应用运行在跨域 `iframe`（`*.ms.show`）内且开启了防 SDK 直连网关策略（直连 `/api/v1/health` 返回 `403`，专用 `api-inference.modelscope.net` 需 ModelScope Token 返回 `401`）；浏览器沙箱在通配符授权下屏蔽了跨域子帧交互，因此“无痕窗口点击样例回放”“真 Key 下公网 SSE 是否被魔搭反代缓冲”与“iframe 内 BYOK 存储降级提示”需由用户在浏览器中实机点验。
+  - 魔搭创空间将应用运行在跨域 `iframe`（`*.ms.show`）内且开启了防 SDK 直连网关策略（直连 `/api/v1/health` 返回 `403`，专用 `api-inference.modelscope.net` 需 ModelScope Token 返回 `401`）；浏览器沙箱在通配符授权下屏蔽了跨域子帧交互，因此“无痕窗口点击样例回放”“真 Key 下公网 SSE 是否被魔搭反代缓冲”与“iframe 内 BYOK 存储降级提示”需由用户在浏览器中实机点验（该项已于 2026-12-13 第 8 节通过 WS+SSE 双通道升级与线上真 Key 实机点验闭环）。
+
+### 8. 2026-12-13 页面升级、自动模型发现、`/compare` 录制与魔搭线上 WS 实时流式验收
+- **自动模型发现（`POST /api/v1/byok/models`）**：本机 `127.0.0.1:7860` 使用真实 `SILICONFLOW_API_KEY` 实测返回 `supported=True`，自动过滤与分类结果为 `chat=67`、`vision=6`、`embed=8`、`indexed=['BAAI/bge-m3']`。
+- **对比演示真实录制（`compare_rental_v1_v2.json`）**：硅基流动 `Qwen/Qwen2.5-72B-Instruct` + `BAAI/bge-m3` 真实录制 4 条修改/增删条款与 12 条未改动条款，精准命中 `chg_c006`（`risk_resolved / safe`）、`chg_c007`（`risk_persists / medium`）、`chg_c008` 与 `chg_c015`（`new_trap / high`），**4/4 通过法条校验**，跳过 12 条未改动条款（`estimated_saved_pct = 75%`），总消耗 **`7,637` Tokens**（`5,547 + 2,090`），端到端耗时 **`33,978 ms`**。
+- **魔搭创空间线上验收（`eeab31a`）**：
+  - **0-Key 公开项**：首页 4+1 样例回放、「导入改后 V2 核验 →」带入 704 字 V1 跳 `/compare`、`?mode=full&app_path=%2Fcompare` 与 `?mode=full&app_path=%2Feval` 均返回 HTTP `200`，iframe 内 Console 报错 **0 条**；
+  - **DeepSeek 真 Key 实时流式验收**：提交 4 条测试租房合同（`deepseek-flash · bm25_enhanced_fallback`），实时观测到 `T+1.4s`（26%）→ `T+10.4s`（40%）→ `T+14.2s`（56% 第 1 张卡）→ `T+15.5s`（72% 第 2 张卡）→ `T+18.1s`（100% 第 3 张卡完成，`HIGH`，`16.9s / 9,354 Tokens`，**3/3 通过原文校验 ✓**），实证 WebSocket 主推通道彻底解决魔搭反代缓冲问题。
+
+### 9. 2026-12-14 GitHub 开源仓库与 Actions 三阶段 CI 门禁验收
+- **公开仓库**：`https://github.com/introvverted121/contractguard-ai`（MIT 协议、中文 PR/Issue 模板、10 个主题标签、4 张本地无水印高清预览图及实时 CI 徽章）。
+- **本地全量回归基线**：后端 `uv run pytest -q` **112 passed**、`uv run ruff check .` 全通；前端 `npx.cmd vitest run` **13 个测试文件 40 passed**、`npm run build` 通过。
+- **GitHub Actions CI 线上双次全绿实录**：
+  - 首次全量 CI（`Run #49255564731`，提交 `35573b9`，总计 `1m51s`）：`Backend (Lint · Test · 350-Line Gate · Eval)` `21s` `success`、`Frontend (Vitest · TypeScript · Vite Build)` `23s` `success`、`Docker Build & Health Smoke` `1m21s` `success`（容器内实测 `/api/v1/health` `kb_chunks=87`、`/compare`、`/eval` HTTP `200`）；
+  - 交接文档更新 CI（`Run #49259104161`，提交 `8e1984e`，总计 `56s`）：三阶段再次全部 `success`（`18s` / `20s` / `29s`）。
 
 ---
 
